@@ -31,7 +31,7 @@ Read on 2026-11-10 at about 21:35 AKST. Check each line against the live state b
 | Pass 3, standards | `glw907/standards#18` ready at `e651bf8f`, CI green. Executor `standards-refinement-3` idle | The close packet |
 | Pass 3, Survey | `glw907/survey#11` draft at `6b446abe`. Executor `survey-refinement-3` idle | Survey 1.6.0, which Pass 2b releases. This session then messages the executor |
 | Pass 3, workstation | Planned and reviewed, not launched. Prompt: `2026-11-10-pass-3-workstation-prompt.txt` | Pass 2's cutover and the Survey pull request's new head. Re-anchor the plan on the new `origin/main` first |
-| Stack pilots, design | `../specs/2026-11-10-stack-pilots-design.md`, queued as item `20261110T213118-454936` with two asks | Geoff's decision. A dead waiter is picked up with `approval-queue collect <id>` |
+| Stack pilots, design | `../specs/2026-11-10-stack-pilots-design.md`, approved in the queue on 2026-11-10 at 22:15 AKST, item `20261110T213118-454936`. Ask 1: the Fastmail rollback goes on or after 2026-11-21. Ask 2: the plugin pilot is dropped | Pass 3's three merges, then the two plans |
 
 The queue commands for this record run with
 `APPROVAL_QUEUE_PROJECTS=~/.local/state/workstation-refinement/projects`, since the record is

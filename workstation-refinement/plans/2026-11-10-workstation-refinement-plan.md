@@ -217,7 +217,7 @@ Each pilot is small and stays only if its measure moves.
 | Change | Layer | Measure |
 |---|---|---|
 | Enable `typescript-lsp`; try `svelteserver` through a custom LSP entry | workstation | Bash `grep` calls per session |
-| Enable the cloudflare and `tui-design` plugins per project | workstation | About 1,500 tokens outside the site repos |
+| ~~Enable the cloudflare and `tui-design` plugins per project~~ Dropped by Geoff, 2026-11-10 (queue item `20261110T213118-454936`, ask 2): both stay at user level | workstation | About 1,500 tokens outside the site repos |
 | Pin the Playwright server; try the Playwright CLI in one site pass | workstation | Tool calls and tokens for one check |
 | Run `docs-fact-checker` on Sonnet against the docs evals | cairn-cms | Recall on the eval set |
 | Remove dead hookify files and a duplicate server entry; align Node versions | site repos | None; cleanup |
@@ -241,7 +241,7 @@ Each pilot is small and stays only if its measure moves.
 | Add `--changed` and `--leg` lanes and per-leg timing to the workstation `check.sh` | workstation | Median gate time, 112 s today |
 | Lint bash with `shellcheck` and `shfmt` | workstation | None; correctness |
 | Split `bluefin-admin.md` and the Cloudflare inventory by topic | workstation | Tokens per sysadmin read |
-| Retire the `mx-switch.sh fastmail` path | servers | None; cleanup |
+| Retire the `mx-switch.sh fastmail` path, on or after 2026-11-21 with a decisions entry that Fastmail ended (Geoff, 2026-11-10, same item, ask 1) | servers | None; cleanup |
 
 ## Handed to other initiatives
 
