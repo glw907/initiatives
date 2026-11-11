@@ -1,8 +1,9 @@
 # Workstation refinement: state and next actions
 
 Written 2026-11-10 by the initiatives session that ran the audit and the queue redesign
-(`initiatives-workstation-refinement`). No session manages the initiative. This record holds its
-state, and a fresh session reads this file when there is a next step to take.
+(`initiatives-workstation-refinement`). Since the evening of 2026-11-10 the session
+`start-claude-session` conducts the initiative, by Geoff's word in that session. A fresh session
+reads this file first, then "Conductor's state" below.
 
 The record is local and unpushed by Geoff's ruling of 2026-11-10. It sits on two branches until
 step 1 below: `workstation-refinement` in the worktree of that name, and
@@ -18,6 +19,31 @@ step 1 below: `workstation-refinement` in the worktree of that name, and
 
 Each pass ends in a close packet in the Approval Queue. Passes 2a and 2b share one.
 
+## Conductor's state
+
+Read on 2026-11-10 at about 21:35 AKST. Check each line against the live state before acting on it.
+
+| Work | State | Waits for |
+| --- | --- | --- |
+| Pass 2a | `glw907/approval-queue#14` open at `e3b59f59`, PR-ready. `conductor-approval-queue` still conducts Pass 2 and sends this session one line at each milestone | Pass 2b |
+| Pass 2b | Not launched | `cairn-cms-setup-tooling-3b` to end |
+| Pass 3, design | Approved in the queue, item `20261110T203103-151901` | Nothing |
+| Pass 3, standards | `glw907/standards#18` ready at `e651bf8f`, CI green. Executor `standards-refinement-3` idle | The close packet |
+| Pass 3, Survey | `glw907/survey#11` draft at `6b446abe`. Executor `survey-refinement-3` idle | Survey 1.6.0, which Pass 2b releases. This session then messages the executor |
+| Pass 3, workstation | Planned and reviewed, not launched. Prompt: `2026-11-10-pass-3-workstation-prompt.txt` | Pass 2's cutover and the Survey pull request's new head. Re-anchor the plan on the new `origin/main` first |
+| Stack pilots, design | `../specs/2026-11-10-stack-pilots-design.md`, queued as item `20261110T213118-454936` with two asks | Geoff's decision. A dead waiter is picked up with `approval-queue collect <id>` |
+
+The queue commands for this record run with
+`APPROVAL_QUEUE_PROJECTS=~/.local/state/workstation-refinement/projects`, since the record is
+not in the main checkout.
+
+Pass 3 closes with one packet for its three pull requests, and nothing merges before Geoff
+approves it. The order after the approve: Survey, the 1.7.0 release, standards, the workstation
+pull request's `## Before merge` check, the workstation merge, then the plan's "Hosts" steps.
+
+One step is Geoff's: `claude auth login` in Ptyxis before 2026-11-14. An executor launch on or
+after 2026-11-13 waits for it.
+
 ## Next, in order
 
 1. When Pass 1 and both halves of Pass 2 have merged, merge `workstation-refinement-pass-1` into
@@ -29,7 +55,8 @@ Each pass ends in a close packet in the Approval Queue. Passes 2a and 2b share o
    section. It trims files that Pass 1 edits. The Pass 1 planner sent it three items: the
    `vhs-cli-demos` removal, which belongs to Pass 3's `standards` pass because the skill lives in
    `glw907/standards`, and workstation backlog items #9 and #27.
-4. Plan the stack pilots after Pass 3, from the refinement plan's "Stack pilots" section.
+4. Once Geoff approves the stack pilots design and Pass 3 has merged, plan and launch its two
+   passes (standards, then workstation) and file its backlog items.
 5. Hand `dev-speed` and `monthly-model-review` their findings (the refinement plan's "Handed to
    other initiatives"). Their records are public, so this waits for Geoff's word on publishing, or
    goes by pointing a session at this record.
