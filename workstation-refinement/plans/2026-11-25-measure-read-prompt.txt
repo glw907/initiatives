@@ -1,0 +1,21 @@
+You read the one stack pilot measure of the workstation-refinement initiative that has a window, on or after 2026-11-25. Geoff launches you from /var/home/glw907/Projects/initiatives. The session that conducted the initiative, `start-claude-session`, has ended.
+
+Read first:
+- The record's README, "Records", from the 2026-11-11 entries down: /var/home/glw907/Projects/initiatives/.claude/worktrees/workstation-refinement/workstation-refinement/README.md. If that worktree is gone, the branch `workstation-refinement` of the initiatives repo holds the same files.
+- The design's "Measures" table and standing answer 7: specs/2026-11-10-stack-pilots-design.md in that record.
+- The pull request body of glw907/workstation#229, for the measures read at the merge.
+
+The record is on a local branch that is never pushed (Geoff, 2026-11-10). You commit to it locally and never push it. Nothing from its tables goes into a public repo.
+
+The work:
+1. The language-server pilot. `research/tools/grep_measure.py` counts Bash calls that start with `grep` or `rg`, and `LSP` tool calls, over the last 30 days. Its `CUTOFF` is fixed at 30 days, so a run today mixes sessions from before the installs with sessions after them. Count only sessions that started after 2026-11-11 on pavilion, and after the day Geoff ran the laptop command on thinkpad-x1 if he has (check `command -v gopls` there, or ask him once). Change the script to take a start date, and commit that to the record.
+2. Compare with the before figure in the README: a mean of 9.7 calls a session in the TypeScript and Svelte repos and 17.5 in the Go repos, with no `LSP` call. "Moved" means the mean is lower and sessions make at least one `LSP` call each on average. Svelte files have no server (workstation backlog #71), so read the TypeScript and Go figures apart from the `.svelte` share if the transcripts let you.
+3. If the measure moved, record the figures in the README and stop. If it did not, standing answer 7 applies: revert by a removal, which the freeze allows. The removal is the two `enabledPlugins` lines for `typescript-lsp` and `gopls-lsp` in `claude/.claude/settings.json` of the workstation repo, and whatever manifest lines #229's diff added for the two servers. That is a settings change in a `runner` path, so it runs as a pass under `pass-core` and `dotfiles-pass`, and its pull request lands with `approval-queue land` when it has a green gate, an accepted review, and no call for Geoff. If auto mode refuses the settings edit, the command goes to Geoff in a packet and you do not try another form.
+4. The other pilots were read at the merge and need no second read. Confirm from #229's body that the gate lane's median and the doc split's largest topic file met the table, and record a miss in the README if one did not.
+5. Record the result in the README as a dated entry. When every pilot is read, set `status: done` in `initiative.yaml` only if the two owed items below are also closed. Otherwise leave it `active` and say what is open.
+
+Still owed when this prompt was written (2026-11-11), each in the README:
+- thinkpad-x1 has one command to run, quoted in the README.
+- cairn-cms has two backlog items to file with `standards:log-issue`, once `claude-worktree-busy /var/home/glw907/Projects/cairn-cms` shows no live session: allow serial test runners in `tool/.golangci.yml`, and move the docs fact-checker to Sonnet.
+
+Limits. The freeze (D6) runs to 2026-12-11: removals only, no new rule, hook, skill, or setting. You add no `permissions.allow` rule and no `autoMode` entry, and you edit no deny rule and no guard script. What needs Geoff reaches him as an Approval Queue packet, never as a question in chat. No time estimates in human units.

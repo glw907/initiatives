@@ -140,6 +140,32 @@ none of 670 routine rows.
   Fastmail rollback removal, on or after 2026-11-21). **Owed:** cairn-cms had a live session, so
   its two items are not filed: allow serial test runners in `tool/.golangci.yml`, and move the
   docs fact-checker to Sonnet. thinkpad-x1 owes one command, which carries Pass 3 and the pilots.
-- **Next:** the freeze (D6, removals only) runs to 2026-12-11. On or after 2026-11-25, rerun
-  `research/tools/grep_measure.py`, read each pilot's measure against the design's table, and
-  revert a pilot whose measure did not move.
+- 2026-11-11: the conducting session, `start-claude-session`, cleaned up and closed at Geoff's word.
+  Every executor and conductor of this initiative has ended. Their worktrees and branches are
+  removed, including `refinement-1` and `pass-2b` in the workstation repo and the Pass 1 plan
+  worktree and branch of this record. `approval-queue-pass-2a` is idle in its worktree of the
+  `approval-queue` repo with its work merged, and it is left for Geoff to stop.
+- 2026-11-11: found and filed in the workstation backlog (`7a62abe`): #72, `claude-launch-guard`
+  matches a plan only under `docs/plans/`, so a launch from a plan in this record went unchecked,
+  and #73, `docs/STATUS.md` is 95 lines against the 60-line cap. Found and not filed: the queue
+  refuses a close or stop packet that names no pull request, so a stop with none went to Geoff as
+  a design amendment (the `approval-queue` checkout was not this session's to edit); the `dotfiles-pass` path map names `claude/.claude/workflows/**`, a
+  directory that does not exist; `907-life-legacy` is archived, so it did not take
+  `delete_branch_on_merge`.
+- **Owed, thinkpad-x1.** One command carries Pass 3 and the pilots:
+  `git -C ~/.dotfiles pull --ff-only && cd ~/.dotfiles && stow -R bin claude && brew install gopls
+  && mise install && { claude mcp remove -s user playwright || true; } && claude-tooling-sync apply
+  && claude plugin install typescript-lsp@claude-plugins-official && claude plugin install
+  gopls-lsp@claude-plugins-official && claude-tooling-sync verify`. Check: `verify` is clean,
+  `command -v gopls typescript-language-server` prints two paths, and `command -v
+  claude-clock-stop` prints nothing. The laptop's first session after it still runs the Pass 2
+  queue rebuild in the workstation repo's `docs/STATUS.md`.
+- **Open for Geoff:** whether this record is published; whether the `dev-speed` and
+  `monthly-model-review` findings go into those public records; the reminder-hook row of the plan;
+  and the scratch at `~/Projects/cairn-scratch` and `~/.claude/jobs/1f0ec485/tmp/`, which this
+  session did not make and did not remove.
+- **Next:** the freeze (D6, removals only) runs to 2026-12-11. On or after 2026-11-25, a fresh
+  session launched with `plans/2026-11-25-measure-read-prompt.txt` reads the language-server
+  pilot's measure against the design's table and reverts the pilot if it did not move. The other
+  pilots were read at their merges. `initiative.yaml` stays `active` until that read and the owed
+  items are done.
