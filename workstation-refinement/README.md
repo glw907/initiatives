@@ -124,3 +124,22 @@ none of 670 routine rows.
   session is one top-level transcript under `~/.claude/projects/` for the repo or one of its
   worktrees, with its subagent transcripts counted in. `research/tools/grep_measure.py` reruns it.
   The read after 14 days is due on or after 2026-11-25, counted from the installs.
+- 2026-11-11: both stack pilot passes are merged under D1, each with a digest line and no packet:
+  `glw907/standards#19` (`896f819`) and `glw907/workstation#229` (`2362886`). Measures at the merge:
+  the Go skill is 1,394 words (from 2,147), the cobra description 484 characters (from 720), and a
+  small terminal edit takes one screenshot. On pavilion the TypeScript and Go language servers are
+  installed and answer an `LSP` call, and the Playwright server is pinned at 0.0.85.
+  `conductor-workstation-refinement` conducted both and has ended.
+- 2026-11-11: the Svelte language server is removed (workstation `f87a952`, backlog #71 there).
+  mise 2026.11.6 refuses `svelte-language-server@0.18.6` on a trust downgrade for `svelte@4.2.20`,
+  which has no provenance attestation while the earlier `svelte@5.0.0` has one. The session added
+  no trust exception. Bringing the server back waits on a server release built on Svelte 5 or on
+  Geoff's ruling on a version-scoped exception.
+- 2026-11-11: backlog items are filed as one local, unpushed commit in each of poplar (#79),
+  dubplate (#128), ecxc-ski (#42), 907-life (#6), aksailingclub-org (#13), and servers (#66, the
+  Fastmail rollback removal, on or after 2026-11-21). **Owed:** cairn-cms had a live session, so
+  its two items are not filed: allow serial test runners in `tool/.golangci.yml`, and move the
+  docs fact-checker to Sonnet. thinkpad-x1 owes one command, which carries Pass 3 and the pilots.
+- **Next:** the freeze (D6, removals only) runs to 2026-12-11. On or after 2026-11-25, rerun
+  `research/tools/grep_measure.py`, read each pilot's measure against the design's table, and
+  revert a pilot whose measure did not move.
