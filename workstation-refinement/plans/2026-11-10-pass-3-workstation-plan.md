@@ -80,9 +80,10 @@ The conducting session checks before launch, each as its own command:
   `approval-packet` and corrected where Pass 2b's text differs. Read on 2026-11-11: both stand,
   and planner key 1 now says "design packet", the new skill's word.
 
-### Anchors, as of `8021d10`
+### Anchors, as of `f711e99`
 
-Re-read on 2026-11-11 against `origin/main` at `8021d10`, after Pass 2b merged as #227.
+Re-read on 2026-11-11 against `origin/main` at `f711e99`: Pass 2b merged as #227 (`8021d10`), and
+one commit after it closes Pass 2's backlog folds and records the cutover in `docs/STATUS.md`.
 
 - `pass-core/SKILL.md`: 5,775 words; headings at `:23` Lifecycle, `:101` Direct changes, `:120`
   Models, `:135` Execute, `:182` Judgment calls, `:206` Pairs, `:221` Gates, `:249` Clock stop,
@@ -114,9 +115,9 @@ Re-read on 2026-11-11 against `origin/main` at `8021d10`, after Pass 2b merged a
   The Survey pull request's head, `cab258d` on branch `worktree-refinement-3`, differs from that
   tag under `skills/survey` only in `writing/writing-voice.md`, which is 600 words there.
 - `docs/model-review/prompt.txt`: Pass 2b edited it, and it holds no "Planning misses" line.
-- `BACKLOG.md`: #68 `:14`, #44 `:29`, #42 `:33`, #38 `:36`, #27 `:51`, #25 `:58`, #8 `:85`, #9
-  `:88`, #57 `:94`, #61 `:106`, #62 `:109`, #63 `:112`, #66 `:115`, #47 `:130`, #12 `:147`, #15
-  `:156`, #39 `:7`.
+- `BACKLOG.md`: #39 `:7`, #68 `:12`, #44 `:26`, #42 `:30`, #38 `:33`, #27 `:48`, #25 `:55`, #8
+  `:82`, #9 `:85`, #57 `:91`, #61 `:99`, #62 `:102`, #63 `:105`, #66 `:108`, #47 `:123`, #12
+  `:141`, #15 `:149`. `## Done` starts at `:170`.
 
 ## Outcome
 
@@ -147,8 +148,8 @@ Three things, all in the pull request body:
 
 ## Backlog sweep
 
-The design's scoped sweep, read at `7e05869`, is landed by T11. `BACKLOG.md` has not changed
-since. This pass folds #68 (in part), #9,
+The design's scoped sweep, read at `7e05869`, is landed by T11. The cutover commit moved
+five other items to `## Done` and changed none of the seventeen the sweep read. This pass folds #68 (in part), #9,
 #27, #25, #47, #44, #15, #61, and #62. The standards pass folds #42 and the Survey pass #66, and
 T11 closes both here once those pull requests are named. #63, #8, #38, #39, and #57 keep. #12 is
 reworded and kept.
