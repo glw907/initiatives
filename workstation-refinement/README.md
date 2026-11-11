@@ -73,6 +73,12 @@ none of 670 routine rows.
   figures, so the same measurement reruns.
 - Plan: `plans/2026-11-10-workstation-refinement-plan.md` orders the work into three passes and a set
   of stack pilots, and lists the decisions that are Geoff's.
+- Design: `specs/2026-11-10-approval-queue-redesign-design.md` covers when a packet is sent, the
+  packet page, notes on any text, and how a packet's text is written. The prototype beside it is the
+  reference for layout and behavior.
+- Research for that design: `research/2026-11-10-packet-writing-test.md` records two runs of a fresh
+  agent writing a packet from the new brief, and `research/2026-11-10-writing-corpus.md` lists
+  published rule sets and examples with their reuse terms.
 - Seams: `dev-speed` takes the gate-lane and CI findings. `monthly-model-review` takes the model and
   effort proposal. dubplate tracks its side as BACKLOG #109.
 - 2026-11-10: proposed, from an initiatives session that ran the audit at Geoff's request.
