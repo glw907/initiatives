@@ -1,0 +1,96 @@
+Warning: this sign-in can end at any time from now until 2026-11-14. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Skills loaded this session
+
+  skill                                 source           context  7d tokens   uses  last used
+  google-sheets                         userSettings        ~150          -     0×  never
+  proton-pass                           userSettings        ~130          -     0×  never
+  cloudflare:agents-sdk                 cloudflare           ~40          -     0×  never
+  cloudflare:basin                      cloudflare          ~110          -     0×  never
+  cloudflare:cf-cli                     cloudflare          ~120          -     0×  never
+  cloudflare:cloudflare                 cloudflare          ~100          -     0×  never
+  cloudflare:cloudflare-email-service   cloudflare           ~50          -     0×  never
+  cloudflare:cloudflare-one             cloudflare           ~60          -     0×  never
+  cloudflare:cloudflare-one-migrations  cloudflare           ~60          -     0×  never
+  cloudflare:durable-objects            cloudflare           ~40          -     0×  never
+  cloudflare:k2                         cloudflare           ~70          -     0×  never
+  cloudflare:nextjs-on-cloudflare       cloudflare          ~150          -     0×  never
+  cloudflare:sandbox-migrate-to-next    cloudflare           ~70          -     0×  never
+  cloudflare:sandbox-next               cloudflare           ~60          -     0×  never
+  cloudflare:sandbox-stable             cloudflare           ~70          -     0×  never
+  cloudflare:turnstile-spin             cloudflare           ~60          -     0×  never
+  cloudflare:web-perf                   cloudflare           ~50          -     0×  never
+  cloudflare:workers-profiling          cloudflare           ~60          -     0×  never
+  cloudflare:wrangler                   cloudflare          ~100          -     0×  never
+  standards:cairn-figure                standards           ~100          -     0×  never
+  standards:content-draft               standards           ~130          -     0×  never
+  standards:content-review              standards           ~130          -     0×  never
+  standards:go-ship                     standards              -          -     0×  never
+  standards:svelte-check                standards           ~150          -     0×  never
+  standards:vale-ci                     standards            ~70          -     0×  never
+  standards:vale-fix                    standards            ~90          -     0×  never
+  standards:vale-triage                 standards            ~80          -     0×  never
+  standards:vale-vocab                  standards            ~80          -     0×  never
+  standards:vhs-cli-demos               standards            ~80          -     0×  never
+  anthropic-skills:built-in-browser     claude.ai sync      < 20          -     0×  never
+  anthropic-skills:chrome-browser       claude.ai sync      < 20          -     0×  never
+  anthropic-skills:computer-use         claude.ai sync      < 20          -     0×  never
+  anthropic-skills:docs                 claude.ai sync      < 20          -     0×  never
+  anthropic-skills:docx                 claude.ai sync      < 20          -     0×  never
+  anthropic-skills:import-memory        claude.ai sync       ~60          -     0×  never
+  anthropic-skills:morning              claude.ai sync      < 20          -     0×  never
+  anthropic-skills:pdf                  claude.ai sync      < 20          -     0×  never
+  anthropic-skills:pptx                 claude.ai sync      < 20          -     0×  never
+  anthropic-skills:skill-creator        claude.ai sync      < 20          -     0×  never
+  anthropic-skills:xlsx                 claude.ai sync      < 20          -     0×  never
+  anthropic-skills:deep-research        claude.ai sync      ~200          -     1×  28 days
+  cloudflare:workers-best-practices     cloudflare           ~50          -     1×  23 days
+  vps-conventions                       userSettings        ~160          -     5×  16 days
+  mail-tend                             userSettings        ~160          -     1×  14 days
+  anthropic-skills:google-workspace     claude.ai sync      < 20          -     1×  13 days
+  maintenance-mode                      userSettings        ~120          -     1×  9 days
+  standards:design-refinement           standards           ~130          -     1×  9 days
+  standards:svelte-conventions          standards           ~130          -     1×  8 days
+  engine-consult                        userSettings        ~130          -     1×  3 days
+  retire-project                        userSettings        ~110       8.4m     1×  3 days
+  site-pass                             userSettings        ~140       1.1m     7×  2 days
+  tui-design:tui-design                 tui-design          ~180     300.1k     8×  2 days
+  standards:dependency-upgrade          standards           ~170       5.9m     7×  2 days
+  register-check                        userSettings        ~100         5m     3×  1 day
+  standards:bubbletea-design            standards           ~100          -     8×  1 day
+  standards:receiving-code-review       standards            ~90          -    16×  1 day
+  standards:ts-conventions              standards           ~120          -     2×  1 day
+  standards:tui-visual-verify           standards           ~160         1m     4×  1 day
+  approval-packet                       userSettings        ~150        43m   100×  today
+  cairn-pass                            userSettings        ~110       2.7m   225×  today
+  claude-infra                          userSettings        ~130        46m    49×  today
+  log-project                           userSettings         ~80       2.6m    11×  today
+  pass-core                             userSettings        ~130      48.1m   392×  today
+  survey                                userSettings        ~110         3m    73×  today
+  writing-voice                         userSettings        ~100      11.7m    38×  today
+  dotfiles-pass                         projectSettings     ~110       7.7m    33×  today
+  frontend-design:frontend-design       frontend-design      ~80          -     3×  today
+  standards:backlog-sweep               standards           ~150        29m    26×  today
+  standards:brainstorming               standards           ~100       1.6m     8×  today
+  standards:daisyui                     standards            ~50       1.3m     4×  today
+  standards:elm-conventions             standards           ~120       2.5m    12×  today
+  standards:go-conventions              standards           ~150        43m    61×  today
+  standards:golang-spf13-cobra          standards           ~250          -     7×  today
+  standards:log-issue                   standards           ~140      12.5m    18×  today
+  standards:python-conventions          standards           ~120       5.3m     5×  today
+  standards:running-passes              standards            ~90      59.9m    40×  today
+  standards:spec-plan-review            standards           ~160      96.2m    32×  today
+  standards:vale-setup                  standards            ~80     216.8k     1×  today
+  standards:visual-fidelity             standards           ~130       7.4m     3×  today
+
+  context = this skill's one-line listing in the system prompt, included every turn
+  (dash = not in the current listing, costs nothing; full SKILL.md loads only when it runs)
+  7d tokens = tokens attributed to the skill over the last 7 days of sessions on this machine
+
+2 skills loaded but never invoked. Each one adds to the system prompt every turn. Disable in /skills, or remove from .claude/skills.
+11 skills synced from claude.ai loaded but never invoked. Each one adds to the system prompt every turn. Disable in /skills, or turn them off on claude.ai — a deleted synced copy is re-downloaded on the next sync.
+
+Plugins not used recently
+
+  cloudflare  last used 23 days ago
+
+  Manage these in /plugin

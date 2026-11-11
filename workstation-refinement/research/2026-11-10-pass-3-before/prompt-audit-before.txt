@@ -1,0 +1,127 @@
+Warning: this sign-in can end at any time from now until 2026-11-14. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+## Prompt audit: Claude Code configuration for `~/.dotfiles`
+
+**Assumptions**
+
+- **Scope:** the configuration that loads in this project. `~/.claude/CLAUDE.md`, `rules/`, `agents/`, `output-styles/` and `skills/` are symlinks into `~/.dotfiles/claude/.claude/`, so one set of files serves both. I added the project skill `.claude/skills/dotfiles-pass/SKILL.md`. Edits under `~/.claude` affect every project.
+- **Target model:** Claude Sonnet 5.5, the model this session runs on. Agent files that pin `claude-opus-5-5` or `sonnet` were read against those models.
+- **Not audited:**
+  - There is no root, ancestor or nested `CLAUDE.md`, `CLAUDE.local.md` or `AGENTS.md`, no `commands/`, and no managed-policy file.
+  - `instructions/ai-operational-rules.md` and `instructions/fastmail-api.md` are not imported by anything, so I skipped them.
+  - Plugin and synced skills (`skills/synced/…`, the `cloudflare:`, `standards:` and `anthropic-skills:` skills) were not read in depth, and I propose no edits to them.
+  - The `.claude/worktrees/*` copies are duplicates and were skipped.
+  - I read no settings files, `.mcp.json` or `~/.claude.json`.
+- **Not run:** Step 7 behavioral probes. The Group 2 findings were checked by reading files and git history.
+
+**Inventory**
+
+- `CLAUDE.md` (12 KB)
+- `rules/vale.md`
+- Agents: `cairn-register-editor`, `prose-voice-reviewer`, `site-implementer`
+- Output style: `writing-voice`
+- 16 skills: `approval-packet`, `cairn-pass`, `claude-infra`, `engine-consult`, `google-sheets` (plus 3 reference files), `log-project`, `mail-tend`, `maintenance-mode`, `pass-core`, `proton-pass`, `register-check`, `retire-project`, `site-pass`, `survey` (plus 8 writing files), `vps-conventions`, `writing-voice`
+- Project skill: `dotfiles-pass`
+
+I read `rules/vale.md`, two agents, the output style, `dotfiles-pass`, `claude-infra`, `cairn-pass`, `pass-core` and `CLAUDE.md`. The other files got greps for the Group 1 signals only, and I did not read them.
+
+### Summary
+
+The surface is mostly in good shape for Sonnet 5.5. The greps found no pressure language, no "think step by step" or `budget_tokens` scaffolds, no update suppressors, no anti-formatting rules and no retired model names. Every named path I checked exists. The findings are one real conflict, two stale references and one garbled sentence, plus a few low-confidence flags.
+
+The most useful finding is that `CLAUDE.md` still says Geoff approves the design "in chat", while `pass-core` has required a packet since 2026-10-28. The second is that `claude-infra` tells sessions to run a `/skill-doctor` that nothing defines.
+
+Counts: Group 1 has 0 findings, Group 2 has 5, Group 3 has 0, and Group 4 is not applicable because there is no request-building code.
+
+### Findings
+
+**1. `claude-infra/SKILL.md:50`: a command that does not exist** (Group 2, volatile specifics)
+
+- Evidence: "**Audit** with `/doctor prompt-audit`, `/skill-doctor`, and Anthropic's `skill-creator`."
+- Why obsolete: no `skill-doctor` is on PATH, in `~/.claude/commands/`, in the skill list, or in `claude/.claude/tooling/` or `claude-tooling.md`. `docs/record/2026-09-19-docs-infra-audit.md:59` lists whether it exists as unconfirmed.
+- Confidence: high. Action: `rewrite`.
+
+**2. `CLAUDE.md:13` against `pass-core/SKILL.md:31`: where the design is approved** (Group 2, conflict)
+
+- Quote 1, `CLAUDE.md:13`: "Geoff's touchpoints are the design in chat, its pre-flight sitting, and one packet per hand-over".
+- Quote 2, `pass-core:31`: "Geoff approves it as a design part in an approval-queue packet, never through a question in chat".
+- Why obsolete: `CLAUDE.md:13` dates from 2026-10-10 (`bb41823`). The `pass-core` rule was added 2026-10-31 (`1dcb296`), carries a `(Geoff, 2026-10-28)` ruling, and matches `approval-packet`. I assume the newer file wins. `CLAUDE.md` loads every turn, so a session can still start a chat approval.
+- Confidence: medium, since the sentence could also mean the brainstorm happens in chat. Action: `rewrite` `CLAUDE.md`. This affects all projects.
+
+**3. `pass-core/SKILL.md:255`: migration-relative phrasing** (Group 1d)
+
+- Evidence: "The git dir is no longer the home: a worktree-isolated session's guard refuses the Write tool there and many Bash forms, and the hook honors `pass-task-clock` in it only for a run already under way."
+- Why obsolete: it is a diff against an earlier version of the clock file's location. The sentence before it already states the current rule.
+- Confidence: medium. Action: `rewrite`.
+
+**4. `output-styles/writing-voice.md:27`: garbled sentence** (Group 2, stale fact)
+
+- Evidence: "The em dash is banned in code comments, a keyboard, grep, and monospace medium where it does not belong, and the comment linter enforces that."
+- Why obsolete: the list is unparseable. `CLAUDE.md` states the rule as "banned in code comments (linter-enforced)", and the rest of the file says the dash is allowed in developer docs.
+- Confidence: medium. The same text is in `skills/survey/writing/writing-voice.md:27`, which is byte-identical, so the edit must go to both.
+- Action: `rewrite`. This affects all projects.
+
+**5. `dotfiles-pass/SKILL.md:19-22`: measured figures with no date** (Group 2, volatile specifics)
+
+- Evidence: "its measured peak is 105 MB", "It takes about 76 seconds, so no narrower lane exists", and "(ruling 11; BACKLOG carries the item)".
+- Why obsolete: nothing re-checks these as `scripts/check.sh` grows. The lane choice depends on them, but the 105 MB peak, which sits under the light lane's 3G cap, is the only figure that carries the reasoning. I could not contradict any of them.
+- Confidence: low. Action: `flag`.
+
+**Low-confidence flags (no edit proposed)**
+
+- `pass-core:213-219`: the git-in-isolated-subagent paragraph is a dated probe story ("probe of 2026-11-04, cairn-cms pass release-process-b"). The forms that run and the forms that are refused are load-bearing, so only the archaeology is removable.
+- `pass-core:388` and `:393`: pass-specific incident citations in the pre-flight list. They carry the provenance the repo's convention asks for.
+- Duplicated Anthropic quotes (`pass-core:40-56`, `claude-infra:31-46`, and repeated one-liners): the same text appears in two files but the copies agree. The keep list protects working redundancy.
+- The `claude-opus-5-5` pins in `agents/*.md`, `engine-consult:77` and `pass-core:122,132` match the current model. Re-check them at the next release.
+- `docs/voice/*` and `skills/survey/writing/*` are mirrored copies. They agree except that `authoring-charter.md` and `writing-voice.md` appear only in the skill. This is not a conflict.
+
+### Proposed diff
+
+I applied nothing. Hunks 2 and 4 edit files under `~/.claude` and affect every project.
+
+```diff
+--- a/claude/.claude/skills/claude-infra/SKILL.md
++++ b/claude/.claude/skills/claude-infra/SKILL.md
+@@ -50,2 +50,2 @@
+-6. **Audit** with `/doctor prompt-audit`, `/skill-doctor`, and Anthropic's `skill-creator`. Run
+-   them; their output is the audit, not a restatement here.
++6. **Audit** with `/doctor prompt-audit` and Anthropic's `skill-creator`. Run
++   them; their output is the audit, not a restatement here.
+```
+
+```diff
+--- a/claude/.claude/CLAUDE.md
++++ b/claude/.claude/CLAUDE.md
+@@ -12,2 +12,2 @@
+-and `dotfiles-pass` as per-repo adapters. Invoke it for any planned pass. Geoff's touchpoints are
+-the design in chat, its pre-flight sitting, and one packet per hand-over (`approval-packet`).
++and `dotfiles-pass` as per-repo adapters. Invoke it for any planned pass. Geoff's touchpoints are
++the design packet, its pre-flight sitting, and one packet per hand-over (`approval-packet`).
+```
+
+I wrote `CLAUDE.md` lines 12-13 from memory of the pasted text, so check the context lines against the file before applying.
+
+```diff
+--- a/claude/.claude/skills/pass-core/SKILL.md
++++ b/claude/.claude/skills/pass-core/SKILL.md
+@@ -254,3 +254,3 @@
+-`estimate=<minutes>`. The global git excludes (`bluefin/git-excludes`) hide
+-the file, so it never changes the gate fingerprint. The git dir is no longer the home: a
+-worktree-isolated session's guard refuses the Write tool there and many Bash forms, and the hook
+-honors `pass-task-clock` in it only for a run already under way. The session removes the file at
++`estimate=<minutes>`. The global git excludes (`bluefin/git-excludes`) hide
++the file, so it never changes the gate fingerprint. It stays out of the git dir, because a
++worktree-isolated session's guard refuses the Write tool there and many Bash forms, and the hook
++honors `pass-task-clock` in it only for a run already under way. The session removes the file at
+```
+
+The hunk numbers and line ranges above are approximate: `pass-core` lines 251-257 are from the numbered listing, and the exact wrapping should be re-read before applying.
+
+```diff
+--- a/claude/.claude/output-styles/writing-voice.md
++++ b/claude/.claude/skills/survey/writing/writing-voice.md   (identical edit in both files)
+@@ -27,1 +27,1 @@
+-The em dash is banned in code comments, a keyboard, grep, and monospace medium where it
++The em dash is banned in code comments, where it does not belong, and
+```
+
+Line 27 breaks mid-sentence. Rewrite lines 27-28 as "The em dash is banned in code comments, and the comment linter enforces that." and keep the rest of the paragraph (developer docs, editor copy, replies and commits) as it is. I have not seen line 28's exact text, so hunk 4 needs a read of those two lines before it is applied.
