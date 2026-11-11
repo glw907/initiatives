@@ -9,7 +9,7 @@ packet is written" (step 8's replacement), and D5's retirement of the monthly de
 builds against `2026-11-10-pass-2a-approval-queue-plan.md`, "Interfaces", and it holds the cutover
 for both passes.
 
-Estimate: 110 path minutes, set from scores, plus a 25-minute attended cutover. The raw task
+Estimate: 110 path minutes, set from scores, plus a 25-minute cutover the conductor runs. The raw task
 figures sum to about 160 path minutes. The last 14 scored workstation passes ran at a median 0.3
 and a p90 0.7 of their planned path (`pass-report --since 2026-10-01 --repo workstation`), so each
 task estimate below is the raw figure times 0.7. Path ceiling: 220 minutes.
@@ -37,17 +37,17 @@ The conductor launches this pass only when all three hold:
 
 ## Pre-flight
 
-Three items the design did not foresee. Each went to Geoff in the pre-launch packet, and his
-answers are recorded here before launch.
+Three items the design did not foresee. Each went to Geoff in the pre-launch packet
+(`20261110T184257-3596549`), and his answers are recorded here.
 
 - **[you] The register lives in Survey.** `claude/.claude/skills/survey/writing/approval-brief.md`
   is vendored from `glw907/survey` (`claude/.claude/tooling/vendored-skills.json`), and
   `claude/.claude/docs/voice/approval-brief.md` links to it. A change to it is a Survey PR, a Survey
   1.6.0 release (a tag and a GitHub release on a public repo), and a vendoring change in this PR with
-  a `## Before merge` step, per the `survey` skill's "Releasing a change". Ruling: _(pending)_.
-  Check: this line names the ruling.
+  a `## Before merge` step, per the `survey` skill's "Releasing a change". Ruling: yes, release 1.6.0 (Geoff,
+  2026-11-10, packet ask 1).
 - **[you] The new auto-mode entry's text.** It is a permission grant, so Geoff approves it word for
-  word. Ruling: _(pending)_. The text:
+  word. Ruling: add it as written (Geoff, 2026-11-10, packet ask 2). The text:
 
   > Running `approval-queue merge <id>` is routine after an `approval-queue packet` or
   > `approval-queue collect` for that item printed an approve: the command merges only the pull
@@ -59,12 +59,12 @@ answers are recorded here before launch.
   > queue's digest page, which he reads when he chooses. This clears Merge Without Review only, and
   > never a release, a publish, or a PR outside those conditions.
 
-- **[you] The cutover is attended.** The auto-mode classifier sees only typed messages, so a merge
-  after a queue approve can be refused (workstation backlog #50, 2026-11-02), and the cutover also
-  cuts a public Survey release. Geoff attaches to `conductor-approval-queue` once he approves the
-  close packet and types "Run the cutover." Line 466's first clause then covers its merges, and he
-  is there for any refusal. The close packet carries this as a `[you]` step. Check: the conductor
-  sees the message.
+- **[you] Whether the cutover is attended.** The auto-mode classifier sees only typed messages,
+  so a merge after a queue approve can be refused (workstation backlog #50, 2026-11-02). Ruling:
+  unattended (Geoff, 2026-11-10, packet ask 3, against the session's recommendation). The conductor
+  runs "Cutover" as soon as the close packet's approve arrives. "Cutover" is ordered so a refused
+  merge leaves nothing live on pavilion, and a refusal waits for Geoff through STATUS and
+  `notify-send -u normal`.
 
 Permissions checked:
 
@@ -77,9 +77,10 @@ Permissions checked:
   judges each edit. Standing answer 5 covers a refusal.
 - T5's yes branch edits and pushes `glw907/survey` from a worktree at
   `/var/home/glw907/Projects/survey/.claude/worktrees/approval-writer-brief`, which the launch
-  prompt names as a push target. The release runs only at the attended cutover.
-- `claude-tooling-sync apply`, which writes the live settings, runs in the attended cutover. If the
-  conductor's call is refused, Geoff runs it with `!`.
+  prompt names as a push target. The release runs only at the cutover, after Geoff's approve.
+- `claude-tooling-sync apply`, which writes the live settings, runs in the cutover. If the
+  conductor's call is refused, it writes STATUS and notifies, and Geoff runs
+  `! claude-tooling-sync apply`.
 
 The conductor checks before launch, each as its own command:
 
@@ -240,8 +241,8 @@ merge'` over the prompt files those STATUS lines point to). Class: `ordinary`.
 ## Path
 
 T0 5, Pair A 28, Pair B 35, CT 20, close 22 (whole-branch review 12, one fix round 10). Path: 110
-minutes; 90 under a no ruling. Task sum, counting pairs twice: 160. The attended cutover adds 25
-minutes of Geoff's sitting.
+minutes; 90 under a no ruling. Task sum, counting pairs twice: 160. The cutover adds about 25
+minutes of conductor time after the approve.
 
 ## Standing answers
 
@@ -282,13 +283,16 @@ them), `## Planning misses`, the score, and the CT results. It never merges.
 
 The conductor sends one close packet through today's queue and today's skill, holding the
 approval-queue PR, this PR, and the Survey PR; the backlog verdicts of both sweeps that are not
-folds; the list of launch prompts from CT; the cutover below as its "If you approve" steps; and the
-`[you: Start the cutover]` step.
+folds; the list of launch prompts from CT; and the cutover below as its "If you approve" steps, with the
+Survey release marked `[irreversible]`.
 
 ## Cutover
 
-Geoff types "Run the cutover." in `conductor-approval-queue`. The conductor runs these in order and
-stops at the first failure, telling Geoff in the session.
+The conductor runs these in order as soon as the close packet's approve arrives (Geoff's ruling,
+"Pre-flight"). It stops at the first failure, writes STATUS with what has and has not run, runs
+`notify-send -u normal`, and waits for Geoff in the session. No step on pavilion goes live until
+every merge has succeeded, so a refused merge leaves the old command, skill, and guard working
+together.
 
 1. **Checks.** Each main checkout (`~/Projects/approval-queue`, `~/.dotfiles`) is on its default
    branch, clean in the files the merges touch, and has no session in a working, busy, or blocked
@@ -296,27 +300,30 @@ stops at the first failure, telling Geoff in the session.
    `conductor-cairn-cms` session is working, busy, or blocked, since the three run-sheet entries
    (`settings.json:470`, `:475`, `:479`) authorize bare `gh pr merge`. Pass 2a's `## Before merge`
    step 1 passes. If a check fails, nothing has changed: the conductor writes STATUS, re-checks every
-   30 minutes, and tells Geoff when the checks pass.
-2. **Survey (yes ruling).** `gh pr merge <n> -R glw907/survey --merge --match-head-commit <head>`,
-   then the release from a fresh clone per the `survey` skill's step 4, then this PR's `## Before
-   merge` check. Nothing live changes here, since the vendored copy sits in this PR. A failure stops
-   the cutover with nothing live changed.
-3. **The queue.** `PREMERGE_DONE=<n> gh pr merge <n> -R glw907/approval-queue --merge
-   --match-head-commit <head>`, `git -C ~/Projects/approval-queue pull --ff-only`, then pass 2a's
-   `## Before merge` step 2.
-4. **The workstation, at once.** `PREMERGE_DONE=<n> gh pr merge <n> -R glw907/workstation --merge
-   --match-head-commit <head>` (no prefix under a no ruling), `git -C ~/.dotfiles pull --ff-only`,
-   `stow -R claude bin upkeep`, `claude-tooling-sync apply`, `systemctl --user daemon-reload`, and
-   `systemctl --user disable --now decision-review.timer`. From the pull, the new guard is live. A
-   failure after step 3 and before this pull leaves the new command beside the old skill: Geoff,
-   who is present, picks between finishing the step by hand and reverting the queue's merge commit
-   (`git revert -m 1 <merge>` pushed to `main`, then a pull and a rebuild).
+   30 minutes, and goes on when the checks pass. After 24 hours of failed checks it notifies Geoff.
+2. **Survey.** `gh pr merge <n> -R glw907/survey --merge --match-head-commit <head>`, then the
+   release from a fresh clone per the `survey` skill's step 4 (`[irreversible]`), then this PR's
+   `## Before merge` check. Nothing live changes here, since the vendored copy sits in this PR.
+3. **Both merges, nothing pulled.** `PREMERGE_DONE=<n> gh pr merge <n> -R glw907/workstation --merge
+   --match-head-commit <head>`, then `PREMERGE_DONE=<n> gh pr merge <n> -R glw907/approval-queue
+   --merge --match-head-commit <head>`. Neither checkout is pulled yet, so pavilion runs the old
+   pieces throughout. If the second merge is refused after the first succeeded, STATUS says so and
+   names the risk that thinkpad-x1's next `workstation-sync` picks up the merged half; Geoff clears
+   the refusal with a typed instruction in the session, and the conductor goes on from the refused
+   merge.
+4. **Go live, at once.** `git -C ~/Projects/approval-queue pull --ff-only`, then pass 2a's
+   `## Before merge` step 2; `git -C ~/.dotfiles pull --ff-only`, `stow -R claude bin upkeep`,
+   `claude-tooling-sync apply`, `systemctl --user daemon-reload`, and `systemctl --user disable
+   --now decision-review.timer`. From the dotfiles pull, the new guard is live. A refused
+   `claude-tooling-sync apply` follows "Permissions checked". Any other failure here is a local
+   command: the conductor traces it and fixes forward, since both merges have landed and a revert
+   would need two more merges.
 5. **Verify.** The live `~/.claude/settings.json` holds the new allow rule and entry; `claude-merge-guard`
    given a hook-input JSON for `gh pr merge 1` prints a deny (this tests the script; the
    registration is unchanged); `claude-tooling-sync verify` passes; `approval-queue merge
    00000000T000000-1` exits 2; and `approval-queue land glw907/workstation#224 probe` exits 2 for a
    merged PR, which also shows whether the classifier accepts `land` under the new entry. A refusal
-   there is recorded for Geoff, who is present.
+   there is recorded in STATUS and the conductor's final report.
 6. **Ledgers.** The backlog edits Geoff approved, in each repo as one direct change; both STATUS
    files, including the thinkpad-x1 step below; and the end per `pass-core` "Conductor".
 
