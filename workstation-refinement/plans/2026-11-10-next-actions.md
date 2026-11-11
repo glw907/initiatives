@@ -26,7 +26,7 @@ Read on 2026-11-10 at about 21:35 AKST. Check each line against the live state b
 | Work | State | Waits for |
 | --- | --- | --- |
 | Pass 2a | `glw907/approval-queue#14` open at `0a155ca`, PR-ready with the lost-approve fix (reported 2026-11-10, late). `conductor-approval-queue` still conducts Pass 2 and sends this session one line at each milestone | Pass 2b |
-| Pass 2b | Not launched | `cairn-cms-setup-tooling-3b` to end |
+| Pass 2b | Launched 2026-11-11 at about 00:50 AKST as `dotfiles-pass-2b` (session `4b425c96`, worktree `~/.dotfiles/.claude/worktrees/pass-2b`). `glw907/workstation#166` also edits `pass-core/SKILL.md`; 2b leaves it and names the overlap | Its pull request, then the Pass 2 close packet and cutover. The stale `busy` row of `cairn-cms-setup-tooling-3b` (state `done`) will trip the cutover check 1 |
 | Pass 3, design | Approved in the queue, item `20261110T203103-151901` | Nothing |
 | Pass 3, standards | `glw907/standards#18` ready at `e651bf8f`, CI green. Executor `standards-refinement-3` idle | The close packet |
 | Pass 3, Survey | `glw907/survey#11` draft at `6b446abe`. Executor `survey-refinement-3` idle | Survey 1.6.0, which Pass 2b releases. This session then messages the executor |
