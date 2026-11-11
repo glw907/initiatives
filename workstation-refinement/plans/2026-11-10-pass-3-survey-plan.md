@@ -8,7 +8,7 @@ choice on either `### Decide:` block, so this plan takes the recommended option 
 line for each tell, about 600 words, and a Survey 1.7.0 release. Geoff can reverse it in the close
 packet, where the new text is in front of him.
 
-Estimate: 25 path minutes, the design's figure. The task figures under "Path" sum to 26. Path
+Estimate: 25 path minutes, the design's figure. The task figures under "Path" sum to 28. Path
 ceiling: 50 minutes of work, twice the design's figure. Time spent waiting between the two stages
 does not count.
 
@@ -137,21 +137,43 @@ the first task whose acceptance fails, which is T3, and start it before 1.6.0 ex
 
 ### Stage 2
 
-**T3. Take the version (3 min).** Starts only when the conducting session's message says Survey
+**T3. Take the version and the path corrections (5 min).** Starts only when the conducting session's message says Survey
 1.6.0 is released, or names another version to take. `<version>` below is 1.7.0 unless that
 message names another. The executor arms `/loop` again, runs `git fetch origin`, and merges
 `origin/main`. A `CHANGELOG.md` conflict is resolved by taking `origin/main`'s file whole and
 adding only this pass's block above its newest release: `## [<version>] - <date>`, `### Changed`,
 and this pass's one line, with `[Unreleased]` left empty. Pass 2b moves the line that sits under
 `[Unreleased]` today into `[1.6.0]`, so keeping both sides would list it twice. Then `npm version
-<version> --no-git-tag-version` sets `package.json` and `package-lock.json`. Files: `package.json`,
-`package-lock.json`, `CHANGELOG.md`. Class: `ordinary`. Acceptance:
+<version> --no-git-tag-version` sets `package.json` and `package-lock.json`.
+
+After the merge and before the version, the executor carries four path corrections that the
+workstation's vendored copy of this skill already holds and Survey's `main` lacks (workstation
+commit `07b3b6e`; added to this plan on 2026-11-10 after the workstation plan's review found that
+vendoring 1.7.0 would otherwise put the stale paths back). cairn-cms moved both files, and the old
+paths no longer exist there:
+
+- `skills/survey/writing/authoring-charter.md:18`, `skills/survey/writing/editor.md:7`, and
+  `skills/survey/writing/technical-doc-web.md:7`: `docs/internal/docs-register.md` becomes
+  `.claude/skills/cairn-writing-docs/references/docs-register.md`.
+- `skills/survey/writing/editor.md:10`: `docs/internal/admin-design-system.md` becomes
+  `.claude/skills/cairn-following-admin-design/references/admin-design-system.md`.
+
+Nothing else on those lines changes. A line that already reads the new path after the merge is
+left alone. The `CHANGELOG.md` block gains a second line under `### Changed` saying that three
+writing registers name cairn-cms's docs register and admin design system at their present paths,
+and the pull request's `## Decisions` records the addition and this reason.
+
+Files: `package.json`, `package-lock.json`, `CHANGELOG.md`, and the three register files. Class:
+`ordinary`. Acceptance:
 
 - `node -p "require('./package.json').version"` prints `<version>`.
-- `git diff origin/main --stat` lists only those three files and
-  `skills/survey/writing/writing-voice.md`.
-- `git diff origin/main -- CHANGELOG.md` adds only the heading, `### Changed`, this pass's line,
-  and blank lines, and removes nothing.
+- `git diff origin/main --stat` lists only `package.json`, `package-lock.json`, `CHANGELOG.md`,
+  `skills/survey/writing/writing-voice.md`, and the three register files.
+- `git grep -n 'docs/internal/' -- skills` prints nothing (four lines on `origin/main` at
+  `79efb98`), and `git diff origin/main --numstat` shows 1, 2, and 1 changed lines in
+  `authoring-charter.md`, `editor.md`, and `technical-doc-web.md`.
+- `git diff origin/main -- CHANGELOG.md` adds only the heading, `### Changed`, this pass's two
+  lines, and blank lines, and removes nothing.
 - The release script's probe prints the entry's body: `awk -v v=<version> '/^## \[/ { on =
   index($0, "[" v "]") } on' CHANGELOG.md | tail -n +2` is not empty.
 - T1's four checks still pass, and `scripts/gate` passes.
@@ -162,7 +184,7 @@ the close packet lists.
 
 ## Path
 
-T0 2, T1 10, T2 6, T3 3, close 5 (whole-branch review 3, one fix round 2). Path: 26 minutes. No
+T0 2, T1 10, T2 6, T3 5, close 5 (whole-branch review 3, one fix round 2). Path: 28 minutes. No
 pairs.
 
 ## Standing answers
