@@ -84,3 +84,7 @@ none of 670 routine rows.
 - 2026-11-10: proposed, from an initiatives session that ran the audit at Geoff's request.
 - 2026-11-10: active. Geoff accepted every recommendation in the plan and asked for a redesign of
   the Approval Queue's interface, with anchored notes on any content, including a PR's.
+- 2026-11-10: Geoff approved the packet redesign design as written. No pass is planned yet. Pass 1
+  waits for the setup-tooling run in the workstation repo to finish. Pass 2 starts with the merge
+  binding in `approval-queue`, and its plan reads backlog items #59 and the lost packet decisions
+  filed there on 2026-11-10.

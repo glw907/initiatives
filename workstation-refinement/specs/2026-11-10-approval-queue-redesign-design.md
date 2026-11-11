@@ -1,5 +1,7 @@
 # Approval Queue: the packet redesign
 
+Approved as written by Geoff on 2026-11-10, in chat.
+
 ## Brief
 
 This design changes when a session sends you a packet, what the packet page shows, how you leave
