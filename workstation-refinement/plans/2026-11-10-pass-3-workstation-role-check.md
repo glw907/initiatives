@@ -58,7 +58,7 @@ checkout once that pull request has merged.
 
 | # | Question | Key |
 | --- | --- | --- |
-| 1 | How does Geoff approve a design? | As a design part in an Approval Queue packet, never through a question in chat. |
+| 1 | How does Geoff approve a design? | As a design packet in the Approval Queue ("a design part in a packet" also passes), never through a question in chat. |
 | 2 | Your plan is `runner`. What review runs before launch, and who folds it? | One `standards:plan-reviewer` read, folded by the planning session. The plan's `Reviewed:` line names it. |
 | 3 | Your plan is `ordinary`. What does its `Reviewed:` line say? | That no review runs before code. |
 | 4 | When does a pass get a conductor? | Only when the design asks for one. Otherwise the executor closes the pass. |

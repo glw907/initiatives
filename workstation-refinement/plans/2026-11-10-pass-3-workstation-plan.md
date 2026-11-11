@@ -32,9 +32,8 @@ folded by the planning session. `claude-launch-guard` does not find a plan under
 under `docs/plans/`), so it passes this launch without reading this line or the one below. The
 conducting session reads both by eye before launch.
 
-Nothing here is Geoff's before launch. The design's `[you]` step (sign in again before 2026-11-14)
-is not specific to this pass. The close packet carries one more: on thinkpad-x1, pull and apply
-(see "Hosts").
+Nothing here is Geoff's before launch. He ran the design's `[you]` step, the new sign-in, on
+2026-11-11. The close packet carries one more: on thinkpad-x1, pull and apply (see "Hosts").
 
 Permissions checked: every task writes repo files in the pass worktree under
 `/var/home/glw907/.dotfiles/.claude/worktrees/refinement-3` and pushes one branch to
@@ -66,52 +65,66 @@ The conducting session checks before launch, each as its own command:
 - `pgrep -f /var/home/glw907/.dotfiles/.claude/worktrees/refinement-3` prints nothing, `claude
   agents --json` lists no live session whose directory is under `~/.dotfiles` other than sessions
   that only read, and `gh pr list -R glw907/workstation --state open` shows no pull request that
-  touches `pass-core`, `claude/.claude/CLAUDE.md`, or `scripts/check.sh` (four are open on
-  2026-11-10: #166, #131, #86, #85; #166 and #86 are read for overlap at re-anchor).
+  touches `pass-core`, `claude/.claude/CLAUDE.md`, or `scripts/check.sh` other than #166. Four
+  were open on 2026-11-11: #166, #131, #86, #85. #166 edits `pass-core/SKILL.md`,
+  `scripts/check.sh`, and the `dotfiles-pass` adapter. Its last push was 2026-10-29, it conflicts
+  with `main`, and no worktree or session holds its branch, so it does not hold the launch. The
+  close packet raises it. #86 edits only `claude-tail-guard` and its test, which this pass leaves
+  alone.
 - `gh api repos/glw907/workstation --jq .permissions.push` prints `true`. For "Hosts" step 8,
   `gh api repos/glw907/<repo> --jq .permissions.admin` printed `true` for each of the thirteen
   repos on 2026-11-10.
-- `claude -p "say ok" --model haiku` answers from `$CLAUDE_JOB_DIR/tmp`. A launch on or after
-  2026-11-13 waits for Geoff's sign-in step, since the executor runs `claude -p` in T5 and T13.
+- `claude -p "say ok" --model haiku` answers from `$CLAUDE_JOB_DIR/tmp` with no sign-in warning,
+  since the executor runs `claude -p` in T5 and T13.
 - Role-check keys 1 and 5 for the executor are read against the post-cutover `pass-core` and
-  `approval-packet` and corrected where Pass 2b's text differs.
+  `approval-packet` and corrected where Pass 2b's text differs. Read on 2026-11-11: both stand,
+  and planner key 1 now says "design packet", the new skill's word.
 
-### Anchors, as of `7e05869`
+### Anchors, as of `8021d10`
 
-Pass 2b changes `pass-core` and `approval-packet` and vendors Survey 1.6.0, so the conducting
-session re-reads each of these before launch.
+Re-read on 2026-11-11 against `origin/main` at `8021d10`, after Pass 2b merged as #227.
 
-- `pass-core/SKILL.md`: 5,716 words; headings at `:23` Lifecycle, `:101` Direct changes, `:120`
+- `pass-core/SKILL.md`: 5,775 words; headings at `:23` Lifecycle, `:101` Direct changes, `:120`
   Models, `:135` Execute, `:182` Judgment calls, `:206` Pairs, `:221` Gates, `:249` Clock stop,
-  `:264` Conductor, `:300` Close, `:344` Plan review lens, `:350` Judgment calls and standing
-  answers, `:362` Pre-flight and owner-only steps, `:396` Hosts and workstation config, `:404`
-  Score, `:425` Ledgers, `:442` Scope, `:448` Launch prompt. Dated lines: 21.
-- `claude/.claude/CLAUDE.md`: 1,761 words, 200 lines, 16 dated lines.
+  `:264` Conductor, `:300` Close, `:347` Plan review lens, `:353` Judgment calls and standing
+  answers, `:365` Pre-flight and owner-only steps, `:399` Hosts and workstation config, `:407`
+  Score, `:428` Ledgers, `:445` Scope, `:451` Launch prompt. Dated lines: 21.
+- The design's ruling table cites lines of `7e05869`. A row it cites below `:312` now sits three
+  lines lower: `:325` is `:328` and `:434` is `:437`. Pass 2b deleted the 2026-10-11 line the
+  table cites at `:320` and wrote D1's rule at `:325-329`, dated 2026-11-10. That row and the
+  `:325` row read "Changes under D1, as Pass 2 writes it", so both have their home in that
+  paragraph, which T7 keeps word for word. T0's ledger has no left-column row for `:320` and
+  gains one for the 2026-11-10 line.
+- `claude/.claude/CLAUDE.md`: 1,761 words, 200 lines, 16 dated lines, 13 lines over 100 columns.
 - `scripts/check.sh`: `:78` the clock-stop test, `:87-88` the context-budget test and check.
 - `claude/.claude/settings.json`: the third `PostToolUse` entry, matcher `*`, command
-  `claude-clock-stop` at `:323`.
-- `claude/.claude/tooling/vendored-skills.json`: `survey` at `branch: v1.5.2` (Pass 2b moves it to
-  `v1.6.0`), and a `vhs-cli-demos` row.
+  `claude-clock-stop` at `:324`.
+- `claude/.claude/tooling/vendored-skills.json`: `survey` at `branch: v1.6.0` (`:29`), and a
+  `vhs-cli-demos` row (`:87`).
 - `.claude/skills/dotfiles-pass/SKILL.md:34`: the `runner` brace list names `claude-clock-stop`.
-- `claude/.claude/docs/voice/approval-brief.md`: `:274` "The brief skeleton", and the exemplars
-  from `:264`. Pass 2b is rewriting this file.
+- `claude/.claude/docs/voice/approval-brief.md`, a symlink to the vendored Survey file: 3,742
+  words. `:27` "The four rules", `:134` "The brief contract", `:192` "Exemplars", `:201` "The brief
+  skeleton", and `:246` "A PR with nothing to decide (PR #40)", the pull request exemplar.
 - `claude/.claude/agents/site-implementer.md`: `:69-70` "merge by PR", `:71-72` the one-executor
-  check. `claude/.claude/skills/approval-packet/SKILL.md`: `:48` and `:54` cite `pass-core`
-  "Lifecycle" steps 1 and 4.
-- `claude/.claude/skills/survey/**`: equal to Survey's `origin/main` but for five lines in four
-  files (`SKILL.md:29` and the cairn-cms paths in `writing/authoring-charter.md:18`,
-  `writing/editor.md:7,10`, and `writing/technical-doc-web.md:7`). The Survey plan's T3 carries the
-  four path lines upstream, and `main`'s `SKILL.md` line stands.
+  check. `claude/.claude/skills/engine-consult/SKILL.md:111-113`: the copied one-executor check.
+- `claude/.claude/skills/approval-packet/SKILL.md`: 884 words, rewritten by Pass 2b. It cites no
+  `pass-core` step. Its step 10, "File follow-ups", carries what the design's table calls
+  `approval-packet` "Follow-ups". This pass does not edit the file.
+- `claude/.claude/skills/survey/**`: equal to Survey's `v1.6.0` tag (`diff -r` prints nothing).
+  The Survey pull request's head, `cab258d` on branch `worktree-refinement-3`, differs from that
+  tag under `skills/survey` only in `writing/writing-voice.md`, which is 600 words there.
+- `docs/model-review/prompt.txt`: Pass 2b edited it, and it holds no "Planning misses" line.
 - `BACKLOG.md`: #68 `:14`, #44 `:29`, #42 `:33`, #38 `:36`, #27 `:51`, #25 `:58`, #8 `:85`, #9
   `:88`, #57 `:94`, #61 `:106`, #62 `:109`, #63 `:112`, #66 `:115`, #47 `:130`, #12 `:147`, #15
   `:156`, #39 `:7`.
 
 ## Outcome
 
-An executing session loads about 7,300 words to run a pass where it loads about 18,300 today.
-`claude-pass-load` counts the files the executor reads after this pass, and that set measures about
-11,300 on the unedited tree. Today's executor also reads the whole `approval-packet` skill and the
-whole register, which make up the rest of the 18,300.
+An executing session loads about 7,300 words to run a pass. The design counted 18,300 at
+`7e05869`, and Pass 2b's shorter `approval-packet` skill and register bring that to about 15,500
+at `8021d10`. `claude-pass-load` counts the files the executor reads after this pass, and that set
+measures about 11,400 on the unedited tree. Today's executor also reads the whole
+`approval-packet` skill and the whole register, which make up the rest.
 `pass-core` is 1,500 words or fewer with one reference file per role, the global `CLAUDE.md` is
 120 lines or fewer, and the gate fails when any of them passes its cap or the executor's load
 passes 9,000 words. The clock-stop hook is gone. Reviews follow the pass's class, a conductor runs
@@ -134,7 +147,8 @@ Three things, all in the pull request body:
 
 ## Backlog sweep
 
-The design's scoped sweep, read at `7e05869`, is landed by T11. This pass folds #68 (in part), #9,
+The design's scoped sweep, read at `7e05869`, is landed by T11. `BACKLOG.md` has not changed
+since. This pass folds #68 (in part), #9,
 #27, #25, #47, #44, #15, #61, and #62. The standards pass folds #42 and the Survey pass #66, and
 T11 closes both here once those pull requests are named. #63, #8, #38, #39, and #57 keep. #12 is
 reworded and kept.
@@ -368,7 +382,8 @@ go and each rule stays. The rules that change, each stated once:
   computed path).
 
 Every heading in T0's cited-headings list remains a heading in `SKILL.md`, and "Lifecycle" keeps
-its six numbered steps, since `approval-packet` cites steps 1 and 4. Two dated lines the design's
+its six numbered steps, so a step cited by number still resolves. The D1 paragraph Pass 2b wrote
+under "Close" (`:325-329`) stays word for word. Two dated lines the design's
 table has no row for keep a home: the spec path at `:13` stays in `SKILL.md`'s opening, and the
 probe date at `:216` travels with #15's text to the executor reference. `scripts/check.sh` gains
 two `run` lines: `bin/.local/bin/claude-context-budget --skill-caps --root .` and
@@ -381,10 +396,15 @@ Files: the five `pass-core` files and `scripts/check.sh`. Class: `runner`. Accep
 - Every date in the ledger's `pass-core` rows greps in the file the ledger names for it.
 - `git grep -n 'claude-clock-stop\|notify-send' -- claude/.claude/skills/pass-core` shows no line
   that makes a clock stop a stop.
-- The merge commands are byte-identical to `origin/main`'s. With `PAT='gh pr merge[^`]*\|approval-queue [^`]*'`,
-  the executor saves `git show origin/main:claude/.claude/skills/pass-core/SKILL.md | grep -o
-  "$PAT" | sort -u` and `grep -rhoe "$PAT" claude/.claude/skills/pass-core | sort -u` to two files
-  under `$CLAUDE_JOB_DIR/tmp`, and `comm -23 <before> <after>` prints nothing.
+- The queue commands are byte-identical to `origin/main`'s. `PAT` is a backtick, the words
+  `approval-queue ` with their space, any run of characters that are not a backtick, and a
+  closing backtick, so only a command in code form counts. The executor saves `git show
+  origin/main:claude/.claude/skills/pass-core/SKILL.md | grep -o "$PAT" | sort -u` and `grep -rhoe
+  "$PAT" claude/.claude/skills/pass-core | sort -u` to two files under `$CLAUDE_JOB_DIR/tmp`, and
+  `comm -23 <before> <after>` prints nothing. On `8021d10` the first file holds seven forms:
+  `land`, `land <owner/repo#n> <claim>`, `merge`, `merge <id>`, `packet <initiative> <facts.json>
+  <text.md>`, `snapshot <facts.json>`, and `triage`. `git grep -c 'gh pr merge' --
+  claude/.claude/skills/pass-core` counts nothing, as on `origin/main`.
 - The gate passes.
 
 **T8. Adapters, skills, agents, and docs (18 min).** Outcome, one commit:
@@ -393,7 +413,7 @@ Files: the five `pass-core` files and `scripts/check.sh`. Class: `runner`. Accep
   the conventions a pair dispatch needs sit under one heading in each, so a dispatch cites the
   path and heading, and no clock-stop wording remains. An adapter line that cites a `pass-core`
   section still resolves.
-- `engine-consult/SKILL.md:111-112`: the copied one-executor check becomes one line that runs
+- `engine-consult/SKILL.md:111-113`: the copied one-executor check becomes one line that runs
   `claude-worktree-busy`. `agents/site-implementer.md:71-72` takes the same line, and its `:69-70`
   says the dispatching session pushes and merges the cairn-cms docs branch (#62).
 - `log-project/SKILL.md`: a pass writes its record once, when the planner commits the design,
@@ -404,9 +424,7 @@ Files: the five `pass-core` files and `scripts/check.sh`. Class: `runner`. Accep
   flags an em dash in developer docs only when it is spaced or overused (#61).
 - `docs/unattended-work-guards.md`: a session that held a lid-switch lock releases it before it
   ends (#9).
-- `approval-packet/SKILL.md`: where it cites `pass-core` "Lifecycle" steps 1 and 4 for what a
-  design part and a pre-flight list carry, the citation also names the planner reference, where
-  that text now sits. Nothing else in the skill changes.
+- `approval-packet/SKILL.md` is not edited. After Pass 2b it cites no `pass-core` step.
 
 Files: as listed, all under `claude/.claude/` but the dotfiles adapter. Class: `runner`.
 Acceptance: `git grep -n -i 'clock stop\|clock-stop\|pass-task-clock' -- claude .claude` prints
@@ -424,15 +442,16 @@ before); the `model-review-notify` test still passes under the gate.
 
 **T10. Vendor Survey 1.7.0 (8 min).** Outcome: `claude/.claude/skills/survey/**` equals the Survey
 pull request's branch at the head the conducting session named, by the `survey` skill's "Releasing
-a change" step 2 as Pass 2b leaves it, run in this pass's worktree in place of a separate one. The
+a change" step 2 (`SKILL.md:76-81` on `8021d10`), run in this pass's worktree in place of the
+`survey-<version>` worktree that step makes. The
 `survey` entry in `vendored-skills.json` ends at `branch: v1.7.0` with the vendored commit, and
 the `vhs-cli-demos` row is gone. The pull request body gains `## Before merge` with that skill's
 step 5 check: `git -C "$R/survey" diff --quiet <vendored commit> v1.7.0 -- skills/survey`. Files:
 `claude/.claude/skills/survey/**`, `claude/.claude/tooling/vendored-skills.json`. Class: `runner`.
 Before it replaces anything, the executor diffs the present vendored copy against the Survey head
 it was given. A line the vendored copy holds that the Survey head lacks, other than in
-`writing/writing-voice.md` and `SKILL.md:29`, is a local fix that vendoring would lose: standing
-answer 10. Acceptance: `git -C /var/home/glw907/Projects/survey archive <named head> skills/survey`
+`writing/writing-voice.md`, is a local fix that vendoring would lose: standing answer 10. None is
+expected, since the copy equals `v1.6.0`. Acceptance: `git -C /var/home/glw907/Projects/survey archive <named head> skills/survey`
 unpacked under `$CLAUDE_JOB_DIR/tmp`, then `diff -r` of it against `claude/.claude/skills/survey`,
 prints nothing (the live Survey worktree may move, so it is never the reference); `grep -rn
 'docs/internal/' claude/.claude/skills/survey` prints nothing; `wc -w claude/.claude/skills/survey/writing/writing-voice.md`
@@ -544,9 +563,10 @@ the conducting session one line naming it, its head commit, and the gate's verdi
 work. It never merges and never runs `approval-queue`.
 
 The conducting session sends the pull request to Geoff in the one Pass 3 close packet, with the
-new `pass-core` and `CLAUDE.md` text in front of him. After his approve it merges Survey, releases
-1.7.0, merges standards, runs this pull request's `## Before merge` check, and merges it last, in
-the merge forms Pass 2's cutover leaves.
+new `pass-core` and `CLAUDE.md` text in front of him. After his approve it runs `approval-queue merge <id>`, which merges Survey and standards and stops
+with exit 2 at this pull request's `## Before merge`. It releases 1.7.0 from a fresh clone, runs
+the check, and merges this pull request last with `approval-queue merge --premerge-done
+glw907/workstation#<n> <id>`, as the `survey` skill's "Releasing a change" steps 3 to 5 set out.
 
 ## Hosts
 
