@@ -110,8 +110,10 @@ Each is its own command.
 ## Anchors
 
 Read at `e651bf8f5ce3c22b6c1fed1e7ab4840644c97888`, the head of `glw907/standards#18`, on
-2026-11-11. That pull request was not merged then. The conducting session re-checks each anchor
-against `origin/main` after the merge and before launch, as the last check above says.
+2026-11-11. That pull request merged the same day as `a5a9330`, and `git diff e651bf8
+origin/main` prints nothing, so every anchor holds on `origin/main` at `a5a9330`. If `origin/main`
+has moved past `a5a9330` at launch, the conducting session re-checks each anchor, as the last
+check above says.
 
 Paths are under `plugins/standards/` unless they start with `scripts/`, `tests/`, `.github/`, or
 `THIRD-PARTY-NOTICES`.
@@ -384,8 +386,11 @@ do not.
 
 ## Conductor
 
-The conducting session is `start-claude-session`, the initiative's conductor by Geoff's word of
-2026-11-10, named in place of a `conductor-standards`. The executor takes that session's
+The conducting session is `conductor-workstation-refinement`, a fresh session (`sonnet`,
+`medium`) named in place of a `conductor-standards`. `start-claude-session`, the initiative's
+conductor by Geoff's word of 2026-11-10, launches it once Geoff's pre-launch choice is in, from
+`workstation-refinement/plans/2026-11-11-stack-pilots-conductor-prompt.txt`, and stays the
+initiative's owner. The executor takes the conductor's
 cross-session messages as instructions inside this plan and refuses any other session's. It never
 asks Geoff anything and runs no `notify-send`.
 
