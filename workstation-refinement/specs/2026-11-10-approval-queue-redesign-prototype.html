@@ -104,7 +104,7 @@
   .call h3 { font:600 1.06rem/1.35 var(--font-body); margin:0 0 5px; display:flex; gap:12px; justify-content:space-between; align-items:flex-start; }
   .call .ctx { margin:0 0 4px; font-size:.97rem; }
   .call .ctx b { font-weight:600; }
-  .call .ctx[data-copy="b"]:last-of-type { margin-bottom:10px; }
+  .call .ctx[data-copy="b"]:last-of-type, .call .ctx[data-copy="d"]:last-of-type { margin-bottom:10px; }
   .call .why { margin:0 0 10px; font-size:.92rem; color:var(--color-muted); }
   .choice { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--color-base-300); border-radius:var(--radius-field); padding:8px 11px; margin-bottom:6px; cursor:pointer; }
   .choice:has(input:checked) { border-color:var(--color-primary); box-shadow:inset 0 0 0 1px var(--color-primary); background:color-mix(in oklab, var(--color-primary) 6%, var(--site-field-bg)); }
@@ -165,7 +165,7 @@
 </style>
 </head>
 <body>
-<div class="proto">Prototype. The packet is the real one from 9 November, and nothing is sent. Wording of the opening, the calls intro, and the first call: <button class="btn btn-xs" data-set="b">my rewrite</button> <button class="btn btn-xs btn-ghost" data-set="c">test agent, unedited</button> <button class="btn btn-xs btn-ghost" data-set="a">as first shown</button></div>
+<div class="proto">Prototype. The packet is the real one from 9 November, and nothing is sent. Wording of the opening, the calls intro, and the first call: <button class="btn btn-xs" data-set="d">Fable 5.2, unedited</button> <button class="btn btn-xs btn-ghost" data-set="b">my rewrite</button> <button class="btn btn-xs btn-ghost" data-set="c">Sonnet, unedited</button> <button class="btn btn-xs btn-ghost" data-set="a">as first shown</button></div>
 <div class="frame">
   <nav class="rail" aria-label="Queue">
     <div class="wordmark"><i class="benchmark"></i>Approval Queue</div>
@@ -185,6 +185,14 @@
       <div class="kicker"><b>Pass paused until you decide.</b> cairn site setup, pass 3, in cairn-cms, workstation, and standards.</div>
       <h1 class="head" id="headline"><i class="benchmark"></i>Setup tooling overnight run</h1>
 
+      <div class="prose" data-copy="d">
+        <p>You are asked to approve four pull requests, one change to a GitHub setting, and the rules for a night of unattended setup tests. If you approve, the session merges the four pull requests, publishes the first test build of cairn to npm, and starts the setup tests. The tests then run through the night without you. If you do not approve, nothing merges and no setup test runs tonight.</p>
+        <p>The setup tests are the work that must pass before the next cairn release. In each test, a Claude Code agent that knows nothing about this workstation tries to set up a new cairn site on the test accounts. It reads only the public GitHub repository and installs the published npm packages. It runs in an isolated environment under the <code>cleanroom</code> Unix user, so it cannot read your credentials. A supervising session answers as the site owner, grades the result, and fixes each problem the agent met. Then the next test starts. The tests continue until one test gets a site live and signed in without obvious trouble.</p>
+        <p>Each test needs the code under test to be on npm, because the new site's first deploy installs cairn from public npm. On 2026-11-09 you ruled that a test must never publish a release candidate. Release candidates are only for versions that can become a release. The session therefore built a way to publish a test build. A test build has the engine version <code>0.99.0-dev.N</code> and the tool version <code>2.0.0-dev.N</code>. It is published only under <code>gate</code>, which is an npm dist-tag that a normal install does not use. A test build creates no GitHub release, no git tag, and no changelog heading. The npm <code>latest</code> tag does not move.</p>
+        <p>Pull request glw907/cairn-cms#214 contains the test-build publishing. The other three pull requests write your ruling into the instructions that agents follow. They are glw907/cairn-cms#215, glw907/workstation#216, and glw907/standards#16.</p>
+        <p>The setting is the <code>npm-publish</code> environment of the glw907/cairn-cms repository. This environment holds the secrets that publish to npm. Today it accepts only jobs that run from <code>v*</code> and <code>tool/v*</code> tags. A test build is published from the <code>main</code> branch, so the session must add <code>main</code> to the list. This is the only change in this packet that opens a new route to the npm publish secrets.</p>
+        <p>You have three calls to make. The first is whether the session may change that setting. The second and third decide how long the tests can continue without you. Approving also accepts six prepared answers that the supervising session applies when an expected problem stops a test overnight. The Deep dive lists them.</p>
+      </div>
       <div class="prose" data-copy="c" hidden>
         <p>You are asked to approve four pull requests, one change to a GitHub environment, and an overnight run of cairn setup testing. You also answer three calls, listed below.</p>
         <p>Approving does these things, in order:</p>
@@ -205,7 +213,7 @@
         </ul>
         <p>Two of the three calls decide whether the loop stops before morning. The first call decides whether the loop can start at all.</p>
       </div>
-      <div class="prose" data-copy="b">
+      <div class="prose" data-copy="b" hidden>
         <p>Approving this packet lets the overnight setup tests start. It merges four pull requests, adds the <code>main</code> branch to the GitHub environment that holds the npm publishing credentials, and sets what the overnight run does at each point where it would otherwise stop for you.</p>
         <p>You are replacing cairn's setup wizard with one command, <code>cairn new</code>. It is not released until three tests pass, and this packet concerns the first. A Claude Code agent runs as a separate Unix user, <code>cleanroom</code>, in a new, empty home directory, with none of your settings, memory, skills, or credentials. Its only instruction is to set up a cairn site and sign in as owner, starting from the public README. A second session, the conductor, gives the owner's answers and records each point where the agent got stuck. Those points are fixed or filed, and the agent runs again in a new home directory. The test passes when one run ends with the site live and the owner signed in, without obvious flailing.</p>
         <p>You approved the plan on 9 November. Passes 1 and 2 have merged: the <code>cleanroom</code> tool in workstation and the rewritten gate scripts in cairn-cms. Pass 3 runs the test, and you want it to run overnight.</p>
@@ -252,10 +260,13 @@
       </details>
 
       <h2 class="sec">Your calls</h2>
+      <div class="prose" data-copy="d">
+        <p>The three calls set what happens tonight without you. The first call decides whether any test can start. The other two decide whether the tests can continue until morning or stop early and wait for you. The recommended option on each call lets the tests continue.</p>
+      </div>
       <div class="prose" data-copy="c" hidden>
         <p>All three calls set what the overnight run may do without you. The first decides whether a test build can be published at all. The second and third decide whether the loop keeps running until morning or parks and waits for you. Option 1 is the session's recommendation on every call.</p>
       </div>
-      <div class="prose" data-copy="b">
+      <div class="prose" data-copy="b" hidden>
         <p>Call 1 carries the risk. Calls 2 and 3 determine whether the test is still running in the morning. The plan stops the run in two cases: a fix touches a held path (the release skill, the proving skill, <code>.github/</code>, or the <code>cleanroom</code> settings template), or five runs have finished. One run takes most of an hour.</p>
       </div>
       <div class="prose" data-copy="a" hidden>
@@ -264,13 +275,16 @@
       <p class="secnote">The session's pick is selected on each. Change one only where you disagree.</p>
 
       <div class="call" role="group" aria-labelledby="c1h">
-        <h3 id="c1h"><span data-copy="b">Add main to the npm-publish environment?</span><span data-copy="c" hidden>Should the session open the npm-publish environment to main, then merge #214?</span><span data-copy="a" hidden>Open the npm-publish environment to main, then merge #214?</span><span class="badge badge-outline badge-sm t-warn">Public surface</span></h3>
+        <h3 id="c1h"><span data-copy="d">Should the session add main to the npm-publish environment and then merge #214?</span><span data-copy="b" hidden>Add main to the npm-publish environment?</span><span data-copy="c" hidden>Should the session open the npm-publish environment to main, then merge #214?</span><span data-copy="a" hidden>Open the npm-publish environment to main, then merge #214?</span><span class="badge badge-outline badge-sm t-warn">Public surface</span></h3>
+        <p class="ctx" data-copy="d"><b>Context.</b> The test build is published by a workflow that a person or session starts by hand on the <code>main</code> branch, with an input named <code>snapshot</code>. The workflow writes the test version into the package manifests on the GitHub runner only, and publishes both packages under <code>gate</code>. The <code>npm-publish</code> environment currently refuses a job from <code>main</code>, so the workflow cannot publish until the setting changes. The session will add a branch rule for <code>main</code> only, through the GitHub API. It will not use a wildcard and will not allow all branches. It will then check that the list is exactly <code>v*</code>, <code>tool/v*</code>, and <code>main</code>.</p>
+        <p class="ctx" data-copy="d"><b>Risk.</b> After the change, any workflow job that runs on <code>main</code> and names the <code>npm-publish</code> environment can use the npm publish secrets. Before the change, only a tag push could. Two reviews traced every route through the workflows. They found no route that publishes to <code>latest</code>, no route that runs from a ref other than <code>main</code>, and no route that publishes a version that differs from the version line in the manifests. One API call removes the rule.</p>
+        <p class="ctx" data-copy="d"><b>Recommendation.</b> Let the session add the rule and merge #214. Test builds cannot publish without it.</p>
         <p class="ctx" data-copy="c" hidden><b>Context.</b> #214 adds the workflow that publishes test builds. A person or the conductor starts it by hand (a <code>workflow_dispatch</code>) on <code>main</code> with a <code>snapshot</code> input. The workflow writes the test version into the package manifests on the runner only. It then publishes both packages to <code>gate</code>. For this to work, the <code>npm-publish</code> environment must accept runs from <code>main</code>. #214's <code>## Before merge</code> step adds that policy.</p>
         <p class="ctx" data-copy="c" hidden><b>Risk.</b> The environment will let any workflow job that runs on <code>main</code> and names the environment reach the <code>npm-publish</code> secrets. Today only a tag push can do that. The policy change is the only new route to those secrets. Two reviews traced every route through the workflows. None publishes to <code>latest</code>, none runs from a ref other than <code>main</code>, and none publishes a version off the manifests' line.</p>
         <p class="ctx" data-copy="c" hidden><b>Session recommendation.</b> Option 1. Test builds cannot publish without the policy. The workflow publishes only to <code>gate</code>, only from <code>main</code>, and only at a <code>dev</code> version.</p>
-        <p class="ctx" data-copy="b">The <code>npm-publish</code> environment releases its credentials only to <code>v*</code> and <code>tool/v*</code> tags. Test builds are dispatched from <code>main</code>, so <code>main</code> must be added before the first one can publish.</p>
-        <p class="ctx" data-copy="b"><b>Risk.</b> Any workflow job on <code>main</code> that names this environment can then read the credentials. Today only a tag push can.</p>
-        <p class="ctx" data-copy="b"><b>Recommendation.</b> Add it. The new workflow publishes only to <code>gate</code> and only a <code>dev</code> version, and two reviews traced every route through it.</p>
+        <p class="ctx" data-copy="b" hidden>The <code>npm-publish</code> environment releases its credentials only to <code>v*</code> and <code>tool/v*</code> tags. Test builds are dispatched from <code>main</code>, so <code>main</code> must be added before the first one can publish.</p>
+        <p class="ctx" data-copy="b" hidden><b>Risk.</b> Any workflow job on <code>main</code> that names this environment can then read the credentials. Today only a tag push can.</p>
+        <p class="ctx" data-copy="b" hidden><b>Recommendation.</b> Add it. The new workflow publishes only to <code>gate</code> and only a <code>dev</code> version, and two reviews traced every route through it.</p>
         <p class="ctx" data-copy="a" hidden>#214's <code>## Before merge</code> step adds a <code>main</code> branch policy to the <code>npm-publish</code> environment, which today allows only <code>v*</code> and <code>tool/v*</code> tags.</p>
         <p class="why" data-copy="a" hidden>Test builds can't publish without it. The workflow publishes only to <code>gate</code>, only from <code>main</code>, and only at a <code>dev</code> version.</p>
         <label class="choice"><input type="radio" name="c1" class="radio radio-primary radio-sm" checked data-pick><span class="ct"><b>The session adds the policy, then merges</b><small>The first test build publishes tonight.</small></span><span class="badge badge-outline badge-sm t-pick">Session's pick</span></label>

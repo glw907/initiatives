@@ -1,0 +1,21 @@
+You are `approval-queue-pass-2-plan`, the planning session for Pass 2 of the `workstation-refinement` initiative. Plan it under `pass-core`, starting at step 2. Geoff approved the design in chat on 2026-11-10 with unattended planning approved: a plan goes ahead without a packet unless it changes the design's scope or needs a step from him.
+
+Read these first. All are in the worktree `/var/home/glw907/Projects/initiatives/.claude/worktrees/workstation-refinement`, under `workstation-refinement/`.
+
+- `specs/2026-11-10-approval-queue-redesign-design.md`: the approved design. Its "Fit with Pass 2" table maps the plan's eight tool changes onto it. "Decided by Geoff" is settled. "Claude's calls" stand unless the code contradicts one, and "Left to the builder" is yours.
+- `specs/2026-11-10-approval-queue-redesign-prototype.html`: the reference for layout and behavior. It embeds fonts as base64, so read it with grep or by line range, never whole.
+- `plans/2026-11-10-workstation-refinement-plan.md`, section "Pass 2: Approval Queue": the build order and decisions D1 and D5.
+- `research/2026-11-10-audit.md`: the queue's usage figures.
+- `research/2026-11-10-packet-writing-test.md`: what the packet writer was tested on, and its limits.
+
+The work is two passes. The `approval-queue` pass comes first and builds the command and the app, starting with `approval-queue merge <id>`. The `workstation` pass (`~/.dotfiles`, adapter `dotfiles-pass`) changes `claude-merge-guard`, the `gh pr merge` allow rule, the `approval-packet` skill, and the `approval-brief.md` register. Write one plan per pass, both in `workstation-refinement/plans/`, each with an `Initiative: workstation-refinement` line.
+
+Constraints the design does not state:
+
+- The record is local. The branch `workstation-refinement` is unpushed, the `initiatives` repo is public, and Geoff has not decided whether to publish it. Commit plans and prompt files on that branch in that worktree and never push it. You are the only session working that worktree.
+- The setup-tooling run in cairn-cms hands over through the Approval Queue and merges under today's guard. While `claude agents --json` lists a working session named `cairn-cms-setup-tooling*` or `conductor-cairn-cms`, launch nothing for the `workstation` pass and install no new build of the queue. Planning both passes and building the `approval-queue` pass in a worktree are fine.
+- The design carries no path-minute estimate and no backlog sweep. Both are misses of the design session. Set each plan's estimate from recent passes' scores and state it in the plan header. Run the scoped `standards:backlog-sweep` on `~/Projects/approval-queue/BACKLOG.md`. Items #55 to #58 concern the docs kind, which the design removes, and #49 to #51 and #59 to #61 concern decisions and refusals that the merge binding reads. List every verdict in the plan. Make no backlog edit except a fold; the close packet carries the others for Geoff.
+- `approval-queue` has no adapter and no `docs/STATUS.md`. Follow `standards:running-passes` and the repo README for its gate, and create `docs/STATUS.md` with the hand-over.
+- The packet writer runs on Fable 5.2 (`claude-fable-5-2`), by Geoff's ruling of 2026-11-10. The dispatch that writes a packet names that model.
+
+Stop only as `pass-core` says: for a finding that changes the design, or a `## Pre-flight` item the design did not foresee. Push targets are `glw907/approval-queue` and `glw907/workstation`.

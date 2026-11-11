@@ -76,8 +76,8 @@ none of 670 routine rows.
 - Design: `specs/2026-11-10-approval-queue-redesign-design.md` covers when a packet is sent, the
   packet page, notes on any text, and how a packet's text is written. The prototype beside it is the
   reference for layout and behavior.
-- Research for that design: `research/2026-11-10-packet-writing-test.md` records two runs of a fresh
-  agent writing a packet from the new brief, and `research/2026-11-10-writing-corpus.md` lists
+- Research for that design: `research/2026-11-10-packet-writing-test.md` records three runs of a
+  fresh agent writing a packet from the new brief, and `research/2026-11-10-writing-corpus.md` lists
   published rule sets and examples with their reuse terms.
 - Seams: `dev-speed` takes the gate-lane and CI findings. `monthly-model-review` takes the model and
   effort proposal. dubplate tracks its side as BACKLOG #109.
@@ -88,3 +88,6 @@ none of 670 routine rows.
   waits for the setup-tooling run in the workstation repo to finish. Pass 2 starts with the merge
   binding in `approval-queue`, and its plan reads backlog items #59 and the lost packet decisions
   filed there on 2026-11-10.
+- 2026-11-10: Geoff ruled that Fable 5.2 writes the packets, since the brief is Anthropic's guidance
+  for that model. A Fable run of the writing test is recorded. The planning session for Pass 2 has
+  its prompt in `plans/2026-11-10-pass-2-planner-prompt.txt` and is not launched.

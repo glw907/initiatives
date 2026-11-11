@@ -1,6 +1,7 @@
 # Approval Queue: the packet redesign
 
-Approved as written by Geoff on 2026-11-10, in chat.
+Approved as written by Geoff on 2026-11-10, in chat. He then ruled that the packet writer runs on
+Fable 5.2, and the text below carries that ruling.
 
 ## Brief
 
@@ -35,11 +36,13 @@ of 2026-11-10.
 
 ### Worth knowing
 
-- One test supports the writing change. A fresh Sonnet agent wrote the 9 November packet from the
-  brief in 73 seconds and about 99,000 tokens, and you accepted its result with its faults fixed. A
-  second run with three more lines in the brief fixed the list form and the project nicknames. It
-  still wrote one filler sentence and named two sessions in the opening. You have not read that
-  run. `research/2026-11-10-packet-writing-test.md` records both.
+- Three test runs support the writing change. A fresh Sonnet agent wrote the 9 November packet from
+  the brief in 73 seconds and about 99,000 tokens, and you accepted its result with its faults
+  fixed. A second Sonnet run with three more lines in the brief fixed the list form and the project
+  nicknames. It still wrote one filler sentence and named two sessions in the opening. A Fable 5.2
+  run of the same prompt took 81 seconds and about 82,000 tokens and had neither fault. Fable ran
+  once, and you have not read its output. `research/2026-11-10-packet-writing-test.md` records all
+  three, and the prototype shows the Fable wording.
 - No test covers a working session writing from the same brief. The design uses the fresh writer
   because that is what the test measured.
 - The queue never recorded which diffs you opened. The "What changed" section rests on inference
@@ -200,7 +203,8 @@ the steps, the pull requests, the items it did not check, and a pointer to the i
 This is close to today's packet file.
 
 A separate agent, with none of the pass in its context, writes the reader's text from the fact
-file, the initiative record, and the pull request snapshots. It runs on Sonnet at medium effort. It
+file, the initiative record, and the pull request snapshots. It runs on Fable 5.2
+(`claude-fable-5-2`) at medium effort, because the brief is Anthropic's guidance for that model. It
 writes the opening, the calls paragraph, each call's context, risk, and recommendation, the claims
 with their line ranges, the "Not checked" text, and the deep dive.
 
@@ -302,6 +306,8 @@ the allow rule, the `approval-packet` skill, and the register.
 - Notes go with an approve and with a send-back, handled as "Notes" describes.
 - The three kinds of packet, the "Decided for you" group, and the digest.
 - A plan written after the design is approved goes ahead with no separate packet.
+- The writer runs on Fable 5.2. The brief is Anthropic's guidance for that model, so that model
+  writes the packets.
 - The removals and the failure behavior above.
 - The packet's text is technical writing with no filler. The fresh writer's test output clears the
   bar once its three faults are fixed.
@@ -309,8 +315,8 @@ the allow rule, the `approval-packet` skill, and the register.
 
 ### Claude's calls
 
-- The writer is a fresh Sonnet agent at medium effort. One test supports it, and a long-running
-  session would pay its whole context again to write the same text.
+- The writer is a fresh agent at medium effort. A long-running session would pay its whole context
+  again to write the same text.
 - The 400-line limit on a rendered file diff.
 - The fold log: the app appends each fold you open to a local file, for the monthly prune.
 - The keys `n` for a note and Ctrl+Enter for Approve.
