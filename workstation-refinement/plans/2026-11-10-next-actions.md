@@ -52,8 +52,9 @@ Pass 3 closes with one packet for its three pull requests, and nothing merges be
 approves it. The order after the approve: Survey, the 1.7.0 release, standards, the workstation
 pull request's `## Before merge` check, the workstation merge, then the plan's "Hosts" steps.
 
-One step is Geoff's: `claude auth login` in Ptyxis before 2026-11-14. An executor launch on or
-after 2026-11-13 waits for it.
+Geoff signed in again on 2026-11-10 at about 22:40 AKST. The check `claude -p "say ok" --model
+haiku` printed `ok` with no sign-in warning, so no launch waits on a sign-in. Run the same check
+before each launch.
 
 ## Next, in order
 
