@@ -94,3 +94,7 @@ none of 670 routine rows.
 - 2026-11-10: Geoff ruled that this record stays local for now. The branch `workstation-refinement`
   is not pushed. The findings for `dev-speed` and `monthly-model-review` are not written into those
   records, which are public. A session that needs them reads this worktree.
+- 2026-11-10: Pass 1 is planned in `plans/2026-11-10-pass-1-workstation-plan.md`, on the local
+  branch `workstation-refinement-pass-1` (the Pass 2 planner held the shared worktree). It goes to
+  `conductor-dotfiles`, which launches `dotfiles-refinement-1` once no cairn-cms setup-tooling
+  session is working. Pass 2b branches after Pass 1 merges.
