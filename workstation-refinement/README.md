@@ -109,3 +109,18 @@ none of 670 routine rows.
   Nothing merges and Survey 1.7.0 is not released before his approve. The stack pilots are designed in
   `specs/2026-11-10-stack-pilots-design.md` (approved 2026-11-11) and are planned after Pass 3
   merges. thinkpad-x1 still owes one pull-and-restow step for Pass 2.
+- 2026-11-11: Pass 3 is merged and live on pavilion (`glw907/survey#11`, `glw907/standards#18`,
+  `glw907/workstation#228`, approved in item `20261111T110107-1555301`), and Survey 1.7.0 is
+  released. The stack pilots are planned in two `plans/2026-11-11-stack-pilots-*-plan.md` files.
+  Geoff approved `specs/2026-11-11-stack-pilots-amendment.md` in item `20261111T114035-1622056`:
+  the Go skill moves two sections into references unchanged, the `check-drift` lint finding is left
+  and filed, and a fresh session, `conductor-workstation-refinement`, conducts both passes from
+  `plans/2026-11-11-stack-pilots-conductor-prompt.txt` and reports to `start-claude-session`.
+- 2026-11-11: the language-server pilot's before figure. Over the 30 days to this date, sessions in
+  the TypeScript and Svelte repos (cairn-cms, phonebook, ecxc-ski, 907-life, aksailingclub-org,
+  cairn-pub) made 9,594 Bash calls that start with `grep` or `rg` across 986 sessions: a mean of
+  9.7, a median of 0, and 418 sessions with at least one. Sessions in the Go repos (poplar,
+  dubplate) made 70 across 4 sessions, a mean of 17.5. No session made an `LSP` tool call. A
+  session is one top-level transcript under `~/.claude/projects/` for the repo or one of its
+  worktrees, with its subagent transcripts counted in. `research/tools/grep_measure.py` reruns it.
+  The read after 14 days is due on or after 2026-11-25, counted from the installs.
