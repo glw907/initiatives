@@ -102,7 +102,10 @@ none of 670 routine rows.
   approve runs through `approval-queue merge`, and Survey 1.6.0 is released. The Pass 1 plan branch
   is merged into `workstation-refinement`, so this branch holds the whole record. Pass 3 is designed
   in `specs/2026-11-10-pass-3-process-design.md` (approved 2026-11-11) and planned in three
-  `plans/2026-11-10-pass-3-*-plan.md` files. Its standards and Survey pull requests are ready, and
-  `dotfiles-refinement-3` is building the workstation part. The stack pilots are designed in
+  `plans/2026-11-10-pass-3-*-plan.md` files. Its three pull requests (`glw907/survey#11`,
+  `glw907/standards#18`, `glw907/workstation#228`) wait on Geoff in one close packet, Approval
+  Queue item `20261111T110107-1555301`, queued by session `start-claude-session`. A session that
+  finds no one waiting on it runs `approval-queue collect <id>` and follows the packet's steps.
+  Nothing merges and Survey 1.7.0 is not released before his approve. The stack pilots are designed in
   `specs/2026-11-10-stack-pilots-design.md` (approved 2026-11-11) and are planned after Pass 3
   merges. thinkpad-x1 still owes one pull-and-restow step for Pass 2.
