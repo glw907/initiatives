@@ -2,7 +2,8 @@ Initiative: workstation-refinement
 
 # Workstation refinement plan
 
-Status: proposed on 2026-11-10. Nothing in this plan is approved. The evidence for each figure is in
+Status: approved on 2026-11-10. Geoff accepted every recommendation in "Decisions for Geoff" and
+widened pass 2 to a redesign of the Approval Queue's interface. The evidence for each figure is in
 `../research/2026-11-10-audit.md`.
 
 ## Where the cost is
@@ -37,7 +38,7 @@ rides that repo's next product pass.
 
 ## Pass 1: fixes and settings
 
-Pass 1 removes failures and noise. Nothing in it needs a design ruling beyond decisions D3 and D7.
+Pass 1 removes failures and noise. Decision D3 set its session values.
 
 ### Gate wrapper
 
@@ -83,7 +84,8 @@ would remove the only description of the intended gate.
 
 ### Sessions and models
 
-These are settings and two rewritten rules. D3 decides the values.
+These are settings and two rewritten rules. D3 set the values: a 200K compaction window, `medium`
+effort, and Sonnet for conductor and waiting sessions.
 
 | Change | Evidence |
 |---|---|
@@ -105,8 +107,8 @@ Each of these is a direct change.
 - The `vhs-cli-demos` skill. It lists with no description, and `vhs` is not installed.
 - The superpowers references, and the `code-review`, `code-simplifier`, and `skill-creator` plugins
   where a built-in covers the same job.
-- Unused connectors. Calendar and Drive had no calls and go. Gmail had 21, so D7 covers it. The
-  deprecated Cloudflare connector had 76 and moves to its successor.
+- Unused connectors. Calendar and Drive had no calls and go. Gmail goes too, on Geoff's word. The
+  deprecated Cloudflare connector had 76 calls and moves to its successor.
 - `daisyui-blueprint` moves to project scope in cairn-cms. It had three calls and loads its
   instructions everywhere.
 
@@ -132,8 +134,8 @@ that.
 | A record of a merge already done | Blocks | Digest line | 35 packets |
 | A direct change | Skips | Skips | No change |
 
-D1 decides the fourth row. The digest is a board section that Geoff reads when he chooses, and each
-line can be reversed with a note.
+Geoff accepted the fourth row (D1). The digest is a board section that he reads when he chooses,
+and each line can be reversed with a note.
 
 ### Changes to the tool
 
@@ -152,8 +154,22 @@ The changes are listed in build order.
 Steps 1 to 3 close the gap between the prose and the tool. Step 7 is the largest saving on the
 session side. Step 8 removes about 8,000 tokens from more than half of hand-overs.
 
-D5 decides whether the docs kind, the single-`pr` kind, and the monthly decision review are retired
-or put to use.
+The docs kind, the single-`pr` kind, and the monthly decision review retire (D5). The docs kind's
+anchored notes do not retire with it. They become the notes interface for every item, as the next
+section says.
+
+### Interface redesign
+
+Geoff asked on 2026-11-10 for three things beyond the list above.
+
+- A simpler interface, shaped by how the history shows he uses the queue.
+- A wider anchored-notes interface in the manner of Google Docs comments, so a note on the passage
+  it concerns is quicker than a comment at the end.
+- Notes on any content in a PR.
+
+The redesign gets a design of its own before pass 2 is planned:
+`../specs/2026-11-10-approval-queue-redesign-design.md`. Steps 1 to 3 of the build order do not
+wait for it, since they change no screen.
 
 ## Pass 3: process
 
@@ -184,7 +200,7 @@ Pass 3 is one design. Its measure is the standing load of a pass, which falls fr
 | `runner` | One plan review | Whole-branch review |
 | `auth-data` | One plan review | Whole-branch review and the security read |
 
-D4 decides the review table and D2 the estimate stop.
+Geoff accepted the review table (D4) and the change to the estimate stop (D2).
 
 The user `CLAUDE.md` is rewritten in the same pass, to 120 lines or fewer. Sections that apply to
 some repos move to path-scoped rules or to the skill that owns them. An absolute rule states its
@@ -258,6 +274,9 @@ Each pilot is small and stays only if its measure moves.
 | D5 | Retire the queue's docs kind, single-`pr` kind, and monthly review? | Retire all three |
 | D6 | A 30-day freeze after landing: removals only | Yes |
 | D7 | Keep the Gmail connector? Publish this record in the public repo? | Geoff's call on both |
+
+Geoff accepted D1 to D6 as recommended on 2026-11-10. On D7 he dropped the Gmail connector. The
+publication question is still open.
 
 ## Measuring the result
 

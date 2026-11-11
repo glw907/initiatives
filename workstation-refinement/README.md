@@ -35,6 +35,8 @@ none of 670 routine rows.
 - A tool binds every merge that needs Geoff's approval to a logged decision.
 - The Approval Queue blocks only for the hand-overs Geoff changes at a measured rate: designs, asks,
   and `auth-data` changes.
+- The queue's interface shows what Geoff acts on and drops the controls he never uses, and he can
+  attach a note to any passage of an item, including a PR's body and diff.
 - Every allow rule, auto-mode entry, skill, hook, and script traces to a current use.
 - The user `CLAUDE.md` holds at most 120 lines, and first-turn context in the main repos drops by
   at least 5,000 tokens.
@@ -74,3 +76,5 @@ none of 670 routine rows.
 - Seams: `dev-speed` takes the gate-lane and CI findings. `monthly-model-review` takes the model and
   effort proposal. dubplate tracks its side as BACKLOG #109.
 - 2026-11-10: proposed, from an initiatives session that ran the audit at Geoff's request.
+- 2026-11-10: active. Geoff accepted every recommendation in the plan and asked for a redesign of
+  the Approval Queue's interface, with anchored notes on any content, including a PR's.
