@@ -91,3 +91,6 @@ none of 670 routine rows.
 - 2026-11-10: Geoff ruled that Fable 5.2 writes the packets, since the brief is Anthropic's guidance
   for that model. A Fable run of the writing test is recorded. The planning session for Pass 2 has
   its prompt in `plans/2026-11-10-pass-2-planner-prompt.txt` and is not launched.
+- 2026-11-10: Geoff ruled that this record stays local for now. The branch `workstation-refinement`
+  is not pushed. The findings for `dev-speed` and `monthly-model-review` are not written into those
+  records, which are public. A session that needs them reads this worktree.

@@ -275,8 +275,8 @@ Each pilot is small and stays only if its measure moves.
 | D6 | A 30-day freeze after landing: removals only | Yes |
 | D7 | Keep the Gmail connector? Publish this record in the public repo? | Geoff's call on both |
 
-Geoff accepted D1 to D6 as recommended on 2026-11-10. On D7 he dropped the Gmail connector. The
-publication question is still open.
+Geoff accepted D1 to D6 as recommended on 2026-11-10. On D7 he dropped the Gmail connector. He
+ruled later that day that the record stays local for now, so the branch is not pushed.
 
 ## Measuring the result
 
