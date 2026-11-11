@@ -33,6 +33,17 @@ Read on 2026-11-10 at about 21:35 AKST. Check each line against the live state b
 | Pass 3, workstation | Planned and reviewed, not launched. Prompt: `2026-11-10-pass-3-workstation-prompt.txt` | Pass 2's cutover and the Survey pull request's new head. Re-anchor the plan on the new `origin/main` first |
 | Stack pilots, design | `../specs/2026-11-10-stack-pilots-design.md`, approved in the queue on 2026-11-10 at 22:15 AKST, item `20261110T213118-454936`. Ask 1: the Fastmail rollback goes on or after 2026-11-21. Ask 2: the plugin pilot is dropped | Pass 3's three merges, then the two plans |
 
+The executors `standards-refinement-3` (session `9ccaf848-dea3-4167-b0cc-5a2c5fa706c9`) and
+`survey-refinement-3` (session `f080c32c-1c07-4f38-82f9-4c8f7c0d57a9`) went to state `done` at
+about 21:11 and 21:14 AKST and left `claude agents --json`. The Survey executor still owes its
+last task. When Survey 1.6.0 is out, send it the message by name; if the send does not deliver,
+continue it from `~/Projects/survey` with `claude --bg --resume <session id> "<message>"`.
+
+`conductor-approval-queue` places the lost first approve (tonight's packet recorded only on
+Geoff's second press) in the Pass 2 close packet as an owner-call ask that recommends a fix in 2a
+before the cutover. It will not change 2a's scope on a relayed word, so the fix starts sooner only
+if Geoff says so in that session.
+
 The queue commands for this record run with
 `APPROVAL_QUEUE_PROJECTS=~/.local/state/workstation-refinement/projects`, since the record is
 not in the main checkout.
