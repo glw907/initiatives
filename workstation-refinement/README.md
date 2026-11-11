@@ -98,3 +98,11 @@ none of 670 routine rows.
   branch `workstation-refinement-pass-1` (the Pass 2 planner held the shared worktree). It goes to
   `conductor-dotfiles`, which launches `dotfiles-refinement-1` once no cairn-cms setup-tooling
   session is working. Pass 2b branches after Pass 1 merges.
+- 2026-11-11: Passes 1 and 2 are merged, and Pass 2's cutover is live on pavilion: a merge after an
+  approve runs through `approval-queue merge`, and Survey 1.6.0 is released. The Pass 1 plan branch
+  is merged into `workstation-refinement`, so this branch holds the whole record. Pass 3 is designed
+  in `specs/2026-11-10-pass-3-process-design.md` (approved 2026-11-11) and planned in three
+  `plans/2026-11-10-pass-3-*-plan.md` files. Its standards and Survey pull requests are ready, and
+  `dotfiles-refinement-3` is building the workstation part. The stack pilots are designed in
+  `specs/2026-11-10-stack-pilots-design.md` (approved 2026-11-11) and are planned after Pass 3
+  merges. thinkpad-x1 still owes one pull-and-restow step for Pass 2.
