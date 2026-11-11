@@ -1,0 +1,7 @@
+id: workstation-refinement
+title: Workstation refinement
+summary: Cuts what Claude Code work on this workstation costs in tokens and waiting, and removes process and configuration that the 2026-11-10 audit shows not paying for itself.
+status: proposed
+owner: glw907
+created: 2026-11-10
+repos: [workstation, approval-queue, standards, cairn-cms, poplar]

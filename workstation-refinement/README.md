@@ -1,0 +1,76 @@
+# Workstation refinement
+
+## Summary
+
+This initiative cuts what Claude Code work on this workstation costs in tokens and in waiting. It
+also removes process and configuration that the 2026-11-10 audit shows not paying for itself, and
+it brings the setup in line with Anthropic's published guidance. Success is the baseline table in
+`research/2026-11-10-audit.md`, measured again 30 days after the work lands, with each target met.
+
+## Motivation
+
+Geoff asked on 2026-11-10 for a plan that makes development faster and more token-efficient, and
+that clears over-engineering. Ten read-only audits and two working sessions supplied the evidence.
+
+Cost concentrates in long sessions and in subagents. The top 10% of sessions hold 91% of main-loop
+cache reads, and 47 sessions passed 400K tokens of context. Subagents take 46% of all turns, and 69%
+of those turns run on Opus.
+
+The process outweighs the work it guards. A cairn `runner` pass loads about 22,500 words of standing
+instruction before any plan or code. In the workstation repo, 675 of 970 commits in 60 days touched
+only process paths. `pass-core` was cut to 2,070 words on 2026-10-11 and stands at 5,760.
+
+Several rules fail where they sit. A guard denied 597 gate calls in 30 days for a habit that a prompt
+rule already forbids. No tool ties a merge to an Approval Queue decision, although several auto-mode
+entries describe that tie. The queue blocks on hand-overs that Geoff approves unchanged: he overrode
+none of 670 routine rows.
+
+## Goals
+
+- No main-loop session passes 400K tokens of context, and a session that waits overnight on a
+  decision spends no turns waiting.
+- A pass loads at most 9,000 words of standing instruction, against 22,500 today.
+- `claude-tail-guard` denies fewer than 20 calls a month, against 597, because the gate no longer
+  invites the pipe.
+- A tool binds every merge that needs Geoff's approval to a logged decision.
+- The Approval Queue blocks only for the hand-overs Geoff changes at a measured rate: designs, asks,
+  and `auth-data` changes.
+- Every allow rule, auto-mode entry, skill, hook, and script traces to a current use.
+- The user `CLAUDE.md` holds at most 120 lines, and first-turn context in the main repos drops by
+  at least 5,000 tokens.
+- Thirty days after the work lands, `pass-core` and the user `CLAUDE.md` are no longer than on the
+  day it landed.
+
+## Non-goals
+
+- Removing the Approval Queue, or Geoff's approval of a design, an ask, or an `auth-data` change.
+- Weakening the secret guards, the whole-branch close review, or the security read on an
+  `auth-data` path.
+- CI duration, gate-lane capacity, and the score report. Those belong to `dev-speed`, and the audit's
+  findings on them go there as research.
+- Deciding model and effort pins. `monthly-model-review` decides them, and this initiative supplies
+  the usage data and a proposal.
+- The repo-side gate work that dubplate's `gate-1` pass already owns.
+- A new rule, hook, tool, vendor, or MCP server, unless it replaces a prose rule that the audit
+  shows failing.
+
+## Where the work lives
+
+- `workstation`: `settings.json`, the hooks, `cairn-run-gate`, the user `CLAUDE.md`, `pass-core`, the
+  adapters, and the `approval-packet` skill.
+- `approval-queue`: the command, the board, and the reminder hook.
+- `standards`: the shared skills and the reviewer agents.
+- `cairn-cms` and `poplar`: small repo-side changes that ride each repo's next product pass.
+- Site repos take one-line riders in their next pass. This initiative runs no separate pass in a
+  product repo.
+
+## Records
+
+- Research: `research/2026-11-10-audit.md` holds the baseline, the findings by area, and what the
+  audits could not verify. `research/tools/` holds the scripts that produced the usage and queue
+  figures, so the same measurement reruns.
+- Plan: `plans/2026-11-10-workstation-refinement-plan.md` orders the work into three passes and a set
+  of stack pilots, and lists the decisions that are Geoff's.
+- Seams: `dev-speed` takes the gate-lane and CI findings. `monthly-model-review` takes the model and
+  effort proposal. dubplate tracks its side as BACKLOG #109.
+- 2026-11-10: proposed, from an initiatives session that ran the audit at Geoff's request.
