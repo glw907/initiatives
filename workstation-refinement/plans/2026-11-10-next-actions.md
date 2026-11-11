@@ -39,10 +39,11 @@ about 21:11 and 21:14 AKST and left `claude agents --json`. The Survey executor 
 last task. When Survey 1.6.0 is out, send it the message by name; if the send does not deliver,
 continue it from `~/Projects/survey` with `claude --bg --resume <session id> "<message>"`.
 
-`conductor-approval-queue` places the lost first approve (tonight's packet recorded only on
-Geoff's second press) in the Pass 2 close packet as an owner-call ask that recommends a fix in 2a
-before the cutover. It will not change 2a's scope on a relayed word, so the fix starts sooner only
-if Geoff says so in that session.
+Geoff told this session on 2026-11-10 at 23:23 AKST to "fix the lost approve in 2a before the
+cutover" (tonight's stack pilots packet recorded only on his second press). `conductor-approval-queue`
+read the line in this session's transcript, relaunched `approval-queue-pass-2a` with the fix on
+`glw907/approval-queue#14`'s branch, and will report the new PR-ready head. This session leaves the
+`pass-2a` worktree alone. Pass 2b now also waits on that head.
 
 The queue commands for this record run with
 `APPROVAL_QUEUE_PROJECTS=~/.local/state/workstation-refinement/projects`, since the record is
