@@ -169,3 +169,6 @@ none of 670 routine rows.
   pilot's measure against the design's table and reverts the pilot if it did not move. The other
   pilots were read at their merges. `initiative.yaml` stays `active` until that read and the owed
   items are done.
+  On 2026-11-11 Geoff lifted the freeze for the `unattended-rounds` overhaul alone (queue packet
+  `20261111T161236-2074074`). Each of its pull requests carries a `Round:` line, so the rerun of
+  the measuring scripts on 2026-12-11 can count them apart.
