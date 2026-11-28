@@ -173,7 +173,18 @@
 
 ## Next action
 
-### Task chains and merge tiers (2026-11-23, newest)
+### Process refinement (2026-11-28, newest)
+
+- Geoff asked for a review of the week's process and a plan to fix what it found. The review is
+  `research/2026-11-28-process-review/README.md`.
+- The plan is `specs/2026-11-28-process-refinement-spec.md`, a draft. It waits on Geoff's six answers
+  under "Questions for Geoff", then on the checks under "Still owed before approval".
+- Nothing is launched, stopped, or removed. The four `blocked` sessions and dubplate's leftover
+  worktrees wait for his answer to question 6.
+- Launch prompt: Finish the process refinement spec from
+  `~/Projects/initiatives/claude-config-alignment/STATUS.md`, "Process refinement", by building-from-specs.
+
+### Task chains and merge tiers (2026-11-23)
 
 - Task chains are live. Task 1 of `specs/2026-11-22-task-chains-design.md` merged as pull request
   271 in `glw907/workstation` (`2ac06b56`) on Geoff's "merge". `building-from-specs` now has
