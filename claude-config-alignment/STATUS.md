@@ -23,7 +23,7 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 - `dubplate`'s amendment, which moves "Launching the chain" and "Merge order" to the serial rules, is drafted
   and not yet committed. It also changes the definition of `P` and two lines under "Calls Claude made".
 - The leftovers are cleared on his answer to question 6. Five sessions are stopped, `dubplate` is level with its
-  remote, and seven merged branches and five worktrees are gone. No background session runs.
+  remote, and seven merged branches and five worktrees are gone.
 
 ## Next action
 
