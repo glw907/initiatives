@@ -17,15 +17,19 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
   "As recommended on all six" and approved it on 2026-11-28 ("Approved, and yes on the claude stop rule"). Its
   checks are in `research/2026-11-28-process-review/spec-checks.md`.
 - The plan's backlog edits and the allow rule `Bash(claude stop *)` are on workstation `main` (`7148e12d`,
-  `cb75dd1c`), and the live settings hold the rule. No task has launched.
+  `cb75dd1c`), and the live settings hold the rule.
+- `busy-check` (`a96137b5`), `waiting-report` (`7beaef73`), and `process-text` (`31e60256`) launched on
+  2026-11-28 from `~/.dotfiles`, each with a watcher. `ask-only-lists` launches when one of them ends.
+- `dubplate`'s amendment, which moves "Launching the chain" and "Merge order" to the serial rules, is drafted
+  and not yet committed. It also changes the definition of `P` and two lines under "Calls Claude made".
 - The leftovers are cleared on his answer to question 6. Five sessions are stopped, `dubplate` is level with its
   remote, and seven merged branches and five worktrees are gone. No background session runs.
 
 ## Next action
 
-1. Launch the plan's tasks from `~/.dotfiles` by "Launching a task", each with a watcher, in the order the plan
-   gives. The session that launches and merges starts in `~/.dotfiles` on Opus at medium. `process-text` and
-   `ask-only-lists` build on Opus at high, and `busy-check` and `waiting-report` on Sonnet at high.
+1. Launch `ask-only-lists` on Opus at high when a running task ends, with a watcher. Merge `busy-check` through
+   `claude-show-merge`, then ask Geoff about the rest in the order `waiting-report`, `ask-only-lists`,
+   `process-text`. The session that launches and merges starts in `~/.dotfiles` on Opus at medium.
 2. After the four tasks merge, run the plan's proof under "After the tasks merge" in `glw907/cc-desk-scratch`.
 3. Amend `dubplate`'s cleanup spec, "Launching the chain" and "Merge order", to the serial rules, and bring the
    amendment to Geoff before `server-data` launches. cairn-cms needs nothing
