@@ -1,7 +1,9 @@
 # The spec-and-task process after its first week
 
 Written for Geoff on 2026-11-28. The plan that follows from this review is
-`../../specs/2026-11-28-process-refinement-spec.md`.
+`../../specs/2026-11-28-process-refinement-spec.md`, and the checks behind the plan are in `spec-checks.md`. Those
+checks corrected three things here: the `worktree.baseRef` row, the cause of the busy check's false stop, and the
+"Direct changes" row.
 
 The core of the process matches Anthropic's docs, and it worked. A spec, a fresh session under `/goal`, a fresh
 reviewer, and a pull request carried `dubplate` through twelve merges in a week. The median task finished in less
@@ -31,7 +33,7 @@ hands-off auto mode as "None; a sandbox or container adds defense in depth".
 | The goal checker reads only the conversation. "It doesn't run commands or read files independently". | Goals held items the spec made impossible to meet, and gave a session no way to end with an item unmet. | Three sessions were refused 5, 17, and 12 times before they ended. |
 | "To bound how long a goal runs, include a turn or time clause". The same small model judges that clause, and a background session has no hard limit. | The clause is twice the plan, and the median plan is 2.5 times the real work. | A stuck session can run five times as long as the work needs. |
 | `/loop` polls inside one session. No docs page describes a way to drive a chain of tasks. | A chain's tick is seven steps of prose that a Sonnet session follows every 15 minutes. | The rules took eight fix commits in their first 30 minutes, and two real starts stalled. |
-| A new worktree already starts from the remote's default branch. | The launch line sets `worktree.baseRef` to `fresh`. | Nothing. The key can go. |
+| A new worktree starts from the remote's default branch unless a setting says otherwise. | The global settings say `head`, and the launch line sets `worktree.baseRef` back to `fresh`. | Nothing. The key stays. |
 
 Anthropic's guide for this model adds two lines that apply here: "Keep caution from piling up" and "Review
 prompts and harnesses designed for earlier models". The skill gains a rule after a miss. The plan removes more
@@ -108,8 +110,8 @@ called the launch "a somewhat awkward setup."
 
 ### The busy check stopped free work
 
-`claude-worktree-busy` exits 1 on `dubplate` today. The terminal host of a finished session still has the
-checkout's path in its command line. The check also exits 1 on this repo, over a session that has been `blocked`
+`claude-worktree-busy` exited 1 on `dubplate` this morning. The terminal host of a finished session still had the
+checkout's path in its command line. The check also exited 1 on this repo, over a session that had been `blocked`
 since 11-23. Backlog #120 records earlier false stops. A launch needs the check to pass, although a task
 works in a separate worktree.
 
@@ -139,13 +141,13 @@ published practice. Assembled means built from documented pieces. Invented means
 | The session that watches a task stops it with `claude stop` once it runs past its clause. A task session pushes after every commit, so a stop loses no work. | Assembled |
 | A task's minutes are the repo's measured median for like tasks, and a higher figure gives its reason. | Assembled |
 | A spec has a word limit that grows with its tasks, and its evidence moves to a research file. A pull request body folds its goal-item evidence. | Community for the direction; the figures are invented |
-| "Direct changes" widens to one commit you asked for that passes the gate and touches no Ask-only path. | Invented, from your rulings |
+| "Direct changes" widens to one commit you asked for that passes the gate. In a path that runs unattended work, only wording lands directly. | Invented, from your rulings |
 | Show becomes the tier wherever the files allow it, and four more repos get Ask-only lists. | Community (Ship/Show/Ask) |
 | A child task starts after its parent merges. No task builds on an unmerged parent, and the base change, the Current check, and the refresh task go with that rule. | Community (trunk-based development) |
 | A launch no longer needs the busy check, and the check ignores what a finished session leaves running. | Assembled |
 | A report at the start of each sitting lists what waits on you: blocked sessions with their question, ready pull requests with what the merge waits on, and ended sessions nobody has read. | Assembled, from `claude agents --json` and `gh` |
 | An initiative's STATUS takes the 60-line limit a repo's has. | Invented, matches the repo rule |
-| The launch line drops `worktree.baseRef`, and the goal always travels in a quoted here-document. | Documented |
+| The goal always travels in a quoted here-document. | Documented |
 
 ## Sources
 
