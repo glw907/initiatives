@@ -1,6 +1,6 @@
 # Process refinement after the first week
 
-Status: draft. It waits on Geoff's approval.
+Status: approved. Geoff approved it on 2026-11-28.
 
 This plan fixes what the first week of `building-from-specs` showed. Four tasks in `glw907/workstation` carry
 it. The evidence is in `../research/2026-11-28-process-review/README.md`, and the checks behind this page are in
@@ -36,8 +36,8 @@ One call departs from the draft's ruling 3, which also barred every Ask-only pat
 The rule keeps today's narrower bar: in a path that runs unattended work, which `dotfiles-pass` lists for the
 workstation, only wording lands directly.
 
-One question is open, and the plan works with either answer. Auto mode refused `claude stop` eight times in 30
-days. Recommended: Geoff's session adds the allow rule `Bash(claude stop *)` as a direct change.
+Auto mode refused `claude stop` eight times in 30 days. Geoff answered yes on 2026-11-28 to the allow rule
+`Bash(claude stop *)`, and his session adds it as a direct change.
 
 ## Approaches considered
 

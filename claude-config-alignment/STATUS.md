@@ -14,26 +14,25 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
   with no word from Geoff. Stub B came to Geoff by the tick's rule and never reached the script.
 - The week's process is reviewed in `research/2026-11-28-process-review/README.md`.
 - The refinement plan is `specs/2026-11-28-process-refinement-spec.md`. Geoff answered its six questions
-  "As recommended on all six" on 2026-11-28. Its checks are in
-  `research/2026-11-28-process-review/spec-checks.md`.
+  "As recommended on all six" and approved it on 2026-11-28 ("Approved, and yes on the claude stop rule"). Its
+  checks are in `research/2026-11-28-process-review/spec-checks.md`.
+- The plan's backlog edits and the allow rule `Bash(claude stop *)` are on workstation `main` (`7148e12d`,
+  `cb75dd1c`), and the live settings hold the rule. No task has launched.
 - The leftovers are cleared on his answer to question 6. Five sessions are stopped, `dubplate` is level with its
   remote, and seven merged branches and five worktrees are gone. No background session runs.
 
 ## Next action
 
-1. Geoff approves the refinement plan, or sends it back. On approval its `Status:` line becomes `approved`, and
-   the backlog edits under its "Backlog sweep" land in `~/.dotfiles` the same day.
-2. Commit the plan as approved, then launch its tasks from `~/.dotfiles` by "Launching a task", each with a
-   watcher, in the order the plan gives. The session that launches and merges starts in `~/.dotfiles` on Opus at medium. `process-text` and
+1. Launch the plan's tasks from `~/.dotfiles` by "Launching a task", each with a watcher, in the order the plan
+   gives. The session that launches and merges starts in `~/.dotfiles` on Opus at medium. `process-text` and
    `ask-only-lists` build on Opus at high, and `busy-check` and `waiting-report` on Sonnet at high.
-3. After the four tasks merge, run the plan's proof under "After the tasks merge" in `glw907/cc-desk-scratch`.
-4. Amend `dubplate`'s cleanup spec, "Launching the chain" and "Merge order", to the serial rules, and bring the
+2. After the four tasks merge, run the plan's proof under "After the tasks merge" in `glw907/cc-desk-scratch`.
+3. Amend `dubplate`'s cleanup spec, "Launching the chain" and "Merge order", to the serial rules, and bring the
    amendment to Geoff before `server-data` launches. cairn-cms needs nothing
    (`research/2026-11-28-process-review/spec-checks.md`, "Other repos").
 
 ## Waiting on Geoff
 
-- Approval of the refinement plan.
 - The Show proof's last item: "Revert" for stub A (scratch pull request 25, merge `d8fa22ab`), then closing
   scratch pull request 26.
 - Three `dubplate` worktrees the cleanup kept, listed in `dubplate`'s `docs/STATUS.md`.
