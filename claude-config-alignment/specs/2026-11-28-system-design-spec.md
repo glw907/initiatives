@@ -1,6 +1,6 @@
 # Planning a system before its specs
 
-Status: draft, for Geoff's approval.
+Status: approved by Geoff, 2026-11-28.
 
 One task in `glw907/workstation` adds what a new system needs before its tasks are written. `spec-checks.md` in
 `../research/2026-11-28-system-design/` holds each rule's label and source, and this page's searches and probes.
@@ -13,8 +13,8 @@ they'll often pile code on top of code on top of code."
 
 - Goals: Geoff rules on a list of hard-to-reverse choices he didn't have to find, each with its plainest option
   and its price. A shared shape is settled before a second package copies it. A replaced part is retired.
-- Non-goals: changing dubplate or cairn-cms, which is each repo's next spec. The process review's three backlog
-  candidates, unless Geoff rules they belong.
+- Non-goals: changing dubplate or cairn-cms, which is each repo's next spec. The process review's three
+  candidates, which Geoff ruled out and had logged separately.
 - Failure: a repo must keep a new kind of file, an ordinary spec dispatches more readers than today, or a proof
   read misses the choice that cost cairn-cms 113,339 lines.
 
