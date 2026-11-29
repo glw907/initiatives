@@ -14,10 +14,10 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 - The week's process is reviewed in `research/2026-11-28-process-review/README.md`.
 - The refinement plan, `specs/2026-11-28-process-refinement-spec.md`, is done. Its four tasks merged on
   2026-11-28 as workstation 286 to 289, and its proof passed.
-- The system-design plan is `specs/2026-11-28-system-design-spec.md`. It says how a new system is designed
-  before its tasks are written. Geoff approved it on 2026-11-28 ("Spec is otherwise approved."). Its research
-  and checks are in `research/2026-11-28-system-design/`. It is on `main`, merged on Geoff's "You can merge
-  both" as initiatives pull request 184.
+- The system-design plan, `specs/2026-11-28-system-design-spec.md`, is done. Its one task,
+  `system-design-text`, merged on 2026-11-28 as workstation pull request 293. `building-from-specs` now carries
+  `references/planning-a-system.md`, and both proof reads found the cairn second engine on the first run. Its
+  research and checks are in `research/2026-11-28-system-design/`.
 - Geoff kept the process review's three candidates out of that plan ("Keep all three out, log them as separate
   items"). They are workstation backlog items 128 to 130, merged as workstation pull request 291. That pull
   request also added one line to item 114, an edit the plan's approval approved.
@@ -25,15 +25,13 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
   2026-11-28. Its verdicts are on workstation `main`, merged as pull request 292: 11 items kept, 8 reworded,
   2 closed as done, and 8 moved to a new `## Won't do` section.
 - The plan changes neither dubplate nor cairn-cms. Bringing either repo's built choices into the new form is
-  that repo's next plan, written after the build ships the two reader briefs.
+  that repo's next plan, now that the two reader briefs have shipped.
 
 ## Next action
 
-1. A fresh session launches the plan's one task, `system-design-text`, from `~/.dotfiles` on Opus at high, by
-   building-from-specs "Launching a task", with a watcher. The task is Ask and plans 75 minutes, so its time
-   clause is 150. It changes only `claude/.claude/skills/building-from-specs/**` and needs no secret. Its two
-   proof reads export one file from `~/Projects/cairn-cms` at commit `7d51e7432`.
-2. `dubplate`'s chain resumes at `server-data` when Geoff starts it.
+1. `dubplate`'s chain resumes at `server-data` when Geoff starts it.
+2. Each of `dubplate` and `cairn-cms` gets a plan that brings its built choices into decision records, when
+   Geoff schedules it.
 
 ## Waiting on Geoff
 
@@ -55,6 +53,5 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 ## Launch prompt
 
-Start in `~/.dotfiles`. Launch task `system-design-text` of
-`~/Projects/initiatives/claude-config-alignment/specs/2026-11-28-system-design-spec.md` on Opus at high, by
-building-from-specs "Launching a task".
+None. No task of this initiative waits to launch. `dubplate`'s chain starts from `dubplate`'s
+`docs/STATUS.md`.
