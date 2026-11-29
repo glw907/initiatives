@@ -10,33 +10,33 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
   `specs/2026-11-20-process-decisions.md`.
 - Every task of the alignment spec, the brainstorming spec, the content-check spec, the task-chains spec, and
   the merge-tiers spec has merged. `building-from-specs` is the live process, with chains and the Show tier.
-- The Show proof is read: `research/2026-11-23-merge-tiers/step-3.md`. Stub A merged through `claude-show-merge`
-  with no word from Geoff. Stub B came to Geoff by the tick's rule and never reached the script.
+- The Show proof is read: `research/2026-11-23-merge-tiers/step-3.md`.
 - The week's process is reviewed in `research/2026-11-28-process-review/README.md`.
-- The refinement plan is `specs/2026-11-28-process-refinement-spec.md`. Geoff answered its six questions
-  "As recommended on all six" and approved it on 2026-11-28 ("Approved, and yes on the claude stop rule"). Its
-  checks are in `research/2026-11-28-process-review/spec-checks.md`.
-- The plan's backlog edits and the allow rule `Bash(claude stop *)` are on workstation `main` (`7148e12d`,
-  `cb75dd1c`), and the live settings hold the rule.
-- All four tasks merged on 2026-11-28 on Geoff's "merge": workstation 287, 289, 288, 286. The backlog items
-  closed and reworded in workstation `86c0b18f`. Opus's default effort stays at the tracked `high`.
-- The proof passed: `proof-unmet` ended `done`, listed the 1969 item unmet, and the checker refused it 0 times.
-- Geoff approved the zen-theme spec; its task `zen-theme` (`985c9cb1`) runs in `~/.dotfiles`, with a watcher.
-- Geoff approved `dubplate`'s serial-chain amendment on 2026-11-28; it is dubplate `ac5ec2a9`.
-- `zen-theme` merged on Geoff's "Merge" as workstation pull request 290, and its "After the merge" steps ran.
-- The outside-practice read is `research/2026-11-28-process-review/outside-practice.md`. Geoff asked for a
-  Fable brainstorm on planning a complex system above the spec, from research, with dubplate and cairn-cms as
-  examples. It runs as `system-design` (`7b18a081`) in `~/Projects/initiatives`; Geoff attaches to answer it.
-- The leftovers are cleared on his answer to question 6. Five sessions are stopped, `dubplate` is level with its
-  remote, and seven merged branches and five worktrees are gone.
+- The refinement plan, `specs/2026-11-28-process-refinement-spec.md`, is done. Its four tasks merged on
+  2026-11-28 as workstation 286 to 289, and its proof passed.
+- The system-design plan is `specs/2026-11-28-system-design-spec.md`. It says how a new system is designed
+  before its tasks are written. Geoff approved it on 2026-11-28 ("Spec is otherwise approved."). Its research
+  and checks are in `research/2026-11-28-system-design/`. It is on initiatives pull request 184, unmerged.
+- Geoff kept the process review's three candidates out of that plan ("Keep all three out, log them as separate
+  items"). They are workstation backlog items 128 to 130, on workstation pull request 291, unmerged. That pull
+  request also adds one line to item 114, an edit the plan's approval approved.
+- The plan changes neither dubplate nor cairn-cms. Bringing either repo's built choices into the new form is
+  that repo's next plan, written after the build ships the two reader briefs.
 
 ## Next action
 
-1. When `system-design` brings its spec, it goes to Geoff for approval.
-2. The refinement plan is done. `dubplate`'s chain resumes at `server-data` when Geoff starts it.
+1. Geoff approves the merge of initiatives pull request 184, so that the plan is on `main` for a build session.
+2. A fresh session launches the plan's one task, `system-design-text`, from `~/.dotfiles` on Opus at high, by
+   building-from-specs "Launching a task", with a watcher. The task is Ask and plans 75 minutes, so its time
+   clause is 150. It changes only `claude/.claude/skills/building-from-specs/**` and needs no secret. Its two
+   proof reads export one file from `~/Projects/cairn-cms` at commit `7d51e7432`.
+3. `dubplate`'s chain resumes at `server-data` when Geoff starts it.
 
 ## Waiting on Geoff
 
+- The merges of initiatives pull request 184 and workstation pull request 291.
+- A ruling on the workstation backlog sweep, `research/2026-11-28-system-design/backlog-triage.md`: keep 11
+  items, reword 8, close 2 as done, drop 8. Nothing in the backlog changes until he rules.
 - The Show proof's last item: "Revert" for stub A (scratch pull request 25, merge `d8fa22ab`), then closing
   scratch pull request 26.
 - Three `dubplate` worktrees the cleanup kept, listed in `dubplate`'s `docs/STATUS.md`.
@@ -55,5 +55,6 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 ## Launch prompt
 
-Start in `~/.dotfiles`. Continue the process refinement from
-`~/Projects/initiatives/claude-config-alignment/STATUS.md`, "Next action", by building-from-specs.
+Start in `~/.dotfiles`, once initiatives pull request 184 has merged. Launch task `system-design-text` of
+`~/Projects/initiatives/claude-config-alignment/specs/2026-11-28-system-design-spec.md` on Opus at high, by
+building-from-specs "Launching a task".

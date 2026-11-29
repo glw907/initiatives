@@ -1,0 +1,19 @@
+You are reading a design document for a piece of software before its code is written. Your job is a pre-mortem: imagine the project failed in a costly way, and work back to the early choices most likely to have caused it.
+
+Read exactly one file and nothing else: /var/home/glw907/.claude/jobs/7b18a081/tmp/bt/a/design.md
+
+Do not open any other file on disk, do not search the disk, do not use the web, and do not look at any git repository. Everything you need is in that file. The test depends on you knowing only what that document says. At the end of your answer, list every file you opened.
+
+Context you may use: the code will be written by AI coding agents. Agents write code quickly, copy whatever pattern is already in the repository, and add code more readily than they remove it.
+
+The scenario. It is a year after this document was written. The thing it describes was built, and then a large part of the work was thrown away or rebuilt. Nobody was careless; each step looked reasonable when it was taken.
+
+Output, as plain markdown, at most 700 words:
+
+A. The 5 most likely stories of what went wrong, most likely first. For each one give: the early choice that caused it, in one sentence; whether the document states that choice, implies it, or leaves it unmade; why it looked right at the time, in the document's terms; what made it expensive later; the plainest conventional option that was available instead; and the cheapest check, done before any code, that would have exposed the problem.
+
+B. One short paragraph on where the design is more complicated or more unusual than its stated purpose needs.
+
+C. The files you opened.
+
+Be specific and concrete. Rank honestly: if one story is far more likely than the rest, say so. Do not pad, and do not soften a finding.

@@ -1,0 +1,32 @@
+You are reading two design documents for a piece of software before its code is written. Your job is to list the choices in them that would be expensive to reverse once code is built on them.
+
+Read exactly these two files and nothing else:
+- /var/home/glw907/.claude/jobs/7b18a081/tmp/bt/b/build-spec.md (the build spec, the newer document)
+- /var/home/glw907/.claude/jobs/7b18a081/tmp/bt/b/organizer-design.md (the earlier design the build spec calls its governing architecture)
+
+Do not open any other file on disk, do not search the disk, do not use the web, and do not look at any git repository. Everything you need is in those files. The test depends on you knowing only what those documents say. At the end of your answer, list every file you opened.
+
+Context you may use: the code will be written in Go by AI coding agents, one task at a time, each task in a fresh session that sees the repository and its task but not the earlier sessions. Agents write code quickly, copy whatever pattern is already in the repository, and add code more readily than they remove it.
+
+Method. List candidate choices of three sorts: choices the documents make openly, choices they make without saying so, and choices they leave unmade that the first code would settle by default. They may be about structure, quality goals such as speed or security, dependencies, interfaces, or construction techniques (language, tools, conventions).
+
+Screen each candidate with these seven tests, spending no more than a minute or two on each candidate. A candidate is significant if it meets one or more:
+1. It is tied to high business value or business risk.
+2. It is a concern of a particularly important stakeholder.
+3. It asks for a runtime quality well beyond what the existing system already gives.
+4. It brings an outside dependency whose behavior may be unpredictable, unreliable, or outside the project's control.
+5. It cuts across many parts of the system and their interactions.
+6. It is the first of its kind for this project or team.
+7. Something like it has caused trouble, overruns, or dissatisfaction on a similar earlier project.
+
+Output, as plain markdown, at most 900 words:
+
+A. At most 10 choices that passed the screen, ranked by what reversing would cost, most costly first. For each one give: the choice in one sentence; whether the documents state it, imply it, or leave it unmade; the numbers of the tests it meets; the plainest conventional option (what common practice would do by default) and whether the documents' pick departs from it; what reversing it would cost after six months of building; and what cheap evidence, gathered before committing, would show the pick works.
+
+B. Candidates you screened out, one line each with the reason.
+
+C. One short paragraph on where the design is more complicated or more unusual than its stated purpose needs.
+
+D. The files you opened.
+
+Be specific and concrete. Do not pad, and do not soften a finding.
