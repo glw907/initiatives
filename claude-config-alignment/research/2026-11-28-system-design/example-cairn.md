@@ -67,6 +67,12 @@ Placement lines). The lists decay because each rebuild invalidates their nouns.
   (accepted 2026-09-14) records "the tool's API is the product" and that `cairn` "must run on Linux,
   macOS, and Windows as a first-class target". None of the five records why the tool was Go rather
   than TypeScript in the package, the question that later deleted it (see case A).
+- **That choice was written down a month earlier, outside the ADRs.** The pre-design
+  `docs/superpowers/specs/2026-08-13-go-successor-tool-design.md` (`7d51e7432`, 2026-08-13) holds a
+  "Decision record (2026-08-13 sitting)". It says a "Node TUI" was "considered and declined on
+  taste, not capability", and that the sitting "first recommended a protocol frontend" before it
+  chose a "Successor engine". It leaves open "the retirement criteria and window for the Node CLI".
+  [`back-test.md`](back-test.md) reads it.
 - **How a fresh session finds what binds it.** `CLAUDE.md` line 17 to 19 sends it to the ledger,
   and line 24 to `STATUS.md`, `BACKLOG.md`, and `ROADMAP.md`. From there, a session reaches the
   target architecture only by following BACKLOG #572 to
@@ -214,7 +220,7 @@ of checks".
 
 | Case | What would have caught it |
 | --- | --- |
-| A. Setup three times | A written decision on the command's language and home before `22842269b`, with the forces stated: does it share code with the engine, how many packages does a site install. The Go ADRs record platform reach but not that choice. The cost that ended it, a second copy of each shared fact, was visible from the first shared fact. A thin end-to-end `cairn new` (one site, real accounts) before polish would also have shown it. Partly only learnable by building: the rc.4 install's five defects needed a real install. tui-language was avoidable: the language question was already open on 11-13 per the deletion design's motivation. **Inference** on the last point. |
+| A. Setup three times | The decision on the command's language and home was written on 2026-08-13, 32 days before `22842269b`, with its alternatives. It lacked the forces that later decided it: does it share code with the engine, how many packages does a site install, and when does the Node command retire. Two fresh readers given only that document both ranked the second engine as its costliest choice (`back-test.md`). The Go ADRs record platform reach but not that choice. The cost that ended it, a second copy of each shared fact, was visible from the first shared fact. A thin end-to-end `cairn new` (one site, real accounts) before polish would also have shown it. Partly only learnable by building: the rc.4 install's five defects needed a real install. tui-language was avoidable: the language question was already open on 11-13 per the deletion design's motivation. **Inference** on the last point. |
 | B. Candidates with no release | A release definition tied to one acceptance test, "an owner sets up a real site end to end", run before rc.1. The gate passed rc.4 and the real install failed it; STATUS says the defects were ones "the gate never exercised". Partly only learnable by building. |
 | C. Designs replaced in days | Settling the target structure (route-target) before approving feature designs that sit on it. The round-two design says the events and basics designs were "written before the foundation round" and placed code where foundation forbids it. One ordered list would have shown that foundation, structure, and features were being designed in parallel against each other. Writing 61 prompts ahead of time made the loss larger, not earlier. |
 | D. Events held | Same as C: the hold reason is an unsettled structure. Pass 1, a pure function in `/delivery`, survived because it did not depend on that structure. |

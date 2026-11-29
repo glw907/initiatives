@@ -2,7 +2,8 @@
 
 Read on 2026-11-28 for the system-design brainstorm. Two companion files hold the planning history
 of the worked examples: [`example-dubplate.md`](example-dubplate.md) and
-[`example-cairn.md`](example-cairn.md).
+[`example-cairn.md`](example-cairn.md). A third, [`back-test.md`](back-test.md), tests the method
+for finding hard-to-reverse choices on both.
 
 Anthropic documents how to write one spec and build from it. It says nothing about architecture
 documents, decision records, the order of features across a system, or how much design a system
@@ -10,8 +11,10 @@ deserves before code. Outside practice fills that gap with a small core that the
 Write down the few choices that are hard to reverse before code depends on them. Prove them with
 one thin slice that runs end to end. Keep one ordered list of the work, and detail only the piece
 that is next. The critics of spec-driven development attack the opposite habit, a stack of long
-documents written before any code. Both example repos show the gap: their largest rework came from
-a hard-to-reverse choice that code was built on before anyone wrote it down.
+documents written before any code. Both example repos show the gap. Dubplate's largest rework came
+from shared shapes that each package settled again before anyone wrote them down. Cairn's came from
+a choice that was written down with its alternatives, without the plainest option or the cost of
+holding the pick beside it.
 
 ## How to read the labels
 
@@ -173,6 +176,95 @@ with the database (if you need one)". All of these sources rest on judgment. Non
 The agent-era advice shrinks the unit of work and keeps the planning. Plan the broad shape and the
 choices that can't be undone, and keep each task small enough to review.
 
+## Finding the hard-to-reverse choices
+
+Geoff, 2026-11-28: "Probably the biggest question is how I get to the correct list of hard-to-reverse
+choices."
+
+| Finding | Label | Source | Quote |
+| --- | --- | --- | --- |
+| The usual definition gives no test. | published | [Fowler, Software Architecture Guide](https://martinfowler.com/architecture/) | "the decisions you wish you could get right early in a project" and "Architecture is about the important stuff. Whatever that is" |
+| A seven-part test says whether an issue matters to the architecture. An issue matters if it meets one. | published | [Zimmermann, ASR test](https://ozimmer.ch/practices/2020/09/24/ASRTestECSADecisions.html) | It is "directly associated with high business value (benefit vs. cost) or business risk". |
+| The second test is who cares. | published | Zimmermann, ASR test | "a concern of a particularly important stakeholder" |
+| The third is a runtime quality well past what the system already gives. | published | Zimmermann, ASR test | "unusual quality-of-service requirement (at least one order of magnitude more advanced than previous ones)" |
+| The fourth is an outside dependency. | published | Zimmermann, ASR test | "one or more existing external dependencies that might have unpredictable, unreliable and/or uncontrollable behavior" |
+| The fifth is reach across the system. | published | Zimmermann, ASR test | "has a cross-cutting nature and therefore affects multiple parts of the system and their interactions" |
+| The sixth is novelty for this team. | published | Zimmermann, ASR test | "has a First-of-a-Kind (FOAK) character" |
+| The seventh is trouble on an earlier project. | published | Zimmermann, ASR test | "has been troublesome and caused critical situations, budget overruns or client dissatisfaction on a previous project in a similar context" |
+| The test is quick, and it has a cap. | published | Zimmermann, ASR test | "The time budget per issue is one to two minutes at most" and "Do not spend more time on assessing relevance than on tackling and solving issues!" |
+| A decision is ready to make when at least two options are understood. | published | [Zimmermann, Definition of Ready](https://ozimmer.ch/practices/2023/12/01/ADDefinitionOfReady.html) | "Alternatives/options for problem solving exist and are understood (at least two)" |
+| A ready decision has evidence behind the pick. | published | Zimmermann, Definition of Ready | "evidence that chosen option will work" |
+| A choice that is hard to revise gets more care. | published | Zimmermann, Definition of Ready | "Hard-to-revise ADs also should be made carefully" |
+| A record lists the options that lost. | published | [Fowler, Architecture Decision Record](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html) | "it's valuable to explicitly list all the serious alternatives that were considered, together with their pros and cons" |
+| One person looking alone finds the fewest risks. | published | [Brown, Risk-storming](https://riskstorming.com/) | "One of the worst ways to identify risks is to let a single person do this on their own." |
+| Each person looks alone first, and the lists are compared after. | published | Brown | "individually (i.e. in silence, without collaboration)" |
+| The compared lists show where to look hardest. | published | Brown | "risks that only one person identified" |
+| A pre-mortem is the companion technique. | published | Brown | "you imagine that your project has failed" |
+
+No source claims a method that yields a complete list. The sources agree on three parts. Screen
+each candidate against a short test. Use more than one finder, each working apart. Keep finding
+while the system is built, since Nygard says "Not all decisions will be made at once". With agents,
+the finders are fresh readers with no context, and the person rules on a list they did not have to
+find.
+
+[`back-test.md`](back-test.md) ran this method on the designs that existed before each example
+repo's costliest choice. Both readers of the cairn design ranked that choice first. The dubplate
+readers named the cause of the later cleanup and missed its instances.
+
+Two points come from the back-test, and both are **inferences** from two repos.
+
+- A record needs more than a list of alternatives. Cairn's record had the list. It lacked the
+  plainest option that met the stated need, the cost of holding the pick, and what would retire the
+  part it replaced.
+- A shape that every package will repeat meets Zimmermann's fifth test. Where a setting is declared,
+  what an error looks like, and how an id is parsed are choices of that kind. Dubplate settled each
+  one several times, once in each package.
+
+## Keeping the design plain
+
+Geoff, 2026-11-28: "And how I avoid excessively complex or unusual architecture. For example, agents
+aren't lazy like humans, so they'll often pile code on top of code on top of code."
+
+| Finding | Label | Source | Quote |
+| --- | --- | --- | --- |
+| Anthropic names the habit for its recent models. | documented | [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) | They "have a tendency to overengineer by creating extra files, adding unnecessary abstractions, or building in flexibility that wasn't requested". |
+| Its remedy is an instruction in the prompt. | documented | Prompting best practices | "Don't create helpers, utilities, or abstractions for one-time operations. Don't design for hypothetical future requirements." |
+| The same sample prompt states the bar. | documented | Prompting best practices | "The right amount of complexity is the minimum needed for the current task." |
+| A review can add layers too. | documented | [Best practices](https://code.claude.com/docs/en/best-practices) | "If you fix every finding, you end up with extra abstraction layers and tests for cases that can't happen." |
+| An agent is pointed at existing code as its pattern. | documented | Best practices | "follow the pattern in HotDogWidget.php" |
+| Unusual technology has a small budget. | published | [McKinley, Choose Boring Technology](https://mcfunley.com/choose-boring-technology) | "Let's say every company gets about three innovation tokens." |
+| The first option to weigh adds nothing new. | published | McKinley | "consider how you would solve your immediate problem without adding anything new" |
+| That question catches a pick made because someone wants the technology. | published | McKinley | "someone really wants to use the technology" |
+| The familiar option fails in known ways. | published | McKinley | "their failure modes are well understood" |
+| A new part comes with a plan to retire the old one. | published | McKinley | "If that's the case, you should set clear expectations about migrating old functionality to the new system." |
+| Code built for a need that hasn't arrived costs every later change. | published | [Fowler, Yagni](https://martinfowler.com/bliki/Yagni.html) | "this complexity makes it harder to modify and debug that software, thus increasing the cost of other features" |
+| That rule never argues against restructuring. | published | Fowler, Yagni | "it does not apply to effort to make the software easier to modify" |
+| Simple design has four rules in order, and the last is the fewest elements. | published | [Fowler, Beck Design Rules](https://martinfowler.com/bliki/BeckDesignRules.html) | "The rules are in priority order" |
+| A reviewer looks for code more general than the need. | published | [Google, What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) | "made the code more generic than it needs to be, or added functionality that isn't presently needed by the system" |
+| Google asks for extra care on this point. | published | Google | "Reviewers should be especially vigilant about over-engineering." |
+| Cleanup happens when the mess is seen. | published | [Fowler, Opportunistic Refactoring](https://martinfowler.com/bliki/OpportunisticRefactoring.html) | "they should take the opportunity to fix it right there and then" |
+| With AI assistants, restructuring fell and copying rose. This is one vendor's study. | published | [GitClear, 2025](https://www.gitclear.com/ai_assistant_code_quality_2025_research) | Refactoring "sunk from 25% of changed lines in 2021, to less than 10% in 2024", and 'lines classified as "copy/pasted" (cloned) rose from 8.3% to 12.3% in the same period', across "211 million changed lines". |
+
+`building-from-specs` already applies most of this to one change. A task runs the built-in
+`simplify` skill before its review. A tidy goes in a separate commit, and a larger refactor goes to
+the backlog. A Go repo's gate runs dupl, gocognit, forbidigo, and deadcode.
+
+The sources name four things the process doesn't yet do.
+
+- Nothing asks a design for the option that adds nothing new, or ties a heavier pick to a stated
+  need. McKinley's question does both. Cairn's Go tool is the case.
+- Nothing settles a repeated shape before its second use. Anthropic's advice to "follow the pattern"
+  means the first instance becomes the pattern. Dubplate's structure design says so about that
+  repo's code: "Today each of those additions goes into the command folder, because that is where
+  the examples are."
+- Nothing makes a design that adds a second way of doing a job say when the first way goes. Cairn's
+  pre-design left "the retirement criteria and window for the Node CLI" open.
+- Nothing looks across packages. Each tool above reads one change. Dubplate's read found that "Each
+  package is carefully written on its own ... But the core vocabulary was coined again at each
+  package boundary." The published tool for this is an automated check (the Thoughtworks row under
+  "Architecture summaries and checks"). No fetched source prescribes a scheduled read of the whole
+  repository, though dubplate's history rates one highly.
+
 ## The earlier candidate against this evidence
 
 An earlier session floated four layers: requirements, an architecture with decision records proved
@@ -182,7 +274,7 @@ by a walking skeleton, an ordered roadmap, then specs and tasks.
 | --- | --- | --- | --- |
 | A requirements document | BMAD has one. Anthropic's planner writes a product spec from a few sentences. | It is the layer the critics attack. Cairn's feature lists went stale with each rebuild, while its short scope charter stayed true. | Keep requirements as a few standing rulings. A document of features is the wrong form. |
 | An architecture page | Fowler's "broad starting point architecture". matklad's short page. | The context-file study. Anthropic's "Only write down what isn't in there." | Write the decisions the code can't show. Skip the summary. |
-| Decision records before code | AWS, Davidson, Nygard's five kinds. | A stale record is obeyed. A meeting for each decision is heavy. | Supported. Today's rule writes the record in the task that first builds on the decision, which is late by this evidence. |
+| Decision records before code | AWS, Davidson, Nygard's five kinds. | A stale record is obeyed. A meeting for each decision is heavy. | Supported. Today's rule writes the record in the task that first builds on the decision, which is late by this evidence. The back-test adds what the record must hold: the plainest option, the cost of holding the pick, and what it retires. |
 | A walking skeleton | Cockburn, Hunt and Thomas. | None found. | Already in `writing-a-spec.md`. |
 | An ordered roadmap | Reed, Beck, and Anthropic all keep one ordered list. | No method gives a rule for the order. Cairn's roadmap reached 2,321 lines and stopped tracking the work. | One short ordered list. Dubplate's nine milestones in `BACKLOG.md` are the working form. |
 
@@ -194,3 +286,7 @@ by a walking skeleton, an ordered roadmap, then specs and tasks.
 - A claim that Spec Kit ran "roughly ten times slower" in a 2026 paper. It probably repeats the
   Scott Logic post.
 - Any measurement of agents drifting from an architecture document. None was found.
+- A scheduled read of the whole repository at each milestone. Dubplate's history and one back-test
+  reader support it. No fetched source prescribes it.
+- A method that finds every hard-to-reverse choice. No source claims one, and the back-test found
+  the kinds of trouble without each instance.

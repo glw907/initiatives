@@ -1,0 +1,21 @@
+You are reading two design documents for a piece of software before its code is written. Your job is a pre-mortem: imagine the project went wrong in a costly way, and work back to the early choices most likely to have caused it.
+
+Read exactly these two files and nothing else:
+- /var/home/glw907/.claude/jobs/7b18a081/tmp/bt/b/build-spec.md (the build spec, the newer document)
+- /var/home/glw907/.claude/jobs/7b18a081/tmp/bt/b/organizer-design.md (the earlier design the build spec calls its governing architecture)
+
+Do not open any other file on disk, do not search the disk, do not use the web, and do not look at any git repository. Everything you need is in those files. The test depends on you knowing only what those documents say. At the end of your answer, list every file you opened.
+
+Context you may use: the code will be written in Go by AI coding agents, one task at a time, each task in a fresh session that sees the repository and its task but not the earlier sessions. Agents write code quickly, copy whatever pattern is already in the repository, and add code more readily than they remove it.
+
+The scenario. It is three months after the build spec was written. Most of the system exists and its tests pass. A review of the whole codebase then finds that a large amount of structural rework is needed before the system can be finished: hundreds of findings, and several long cleanup tasks that change no behavior. Nobody was careless; each task was carefully built and reviewed when it landed.
+
+Output, as plain markdown, at most 800 words:
+
+A. The 6 most likely stories of what went wrong, most likely first. For each one give: the early choice that caused it, in one sentence; whether the documents state that choice, imply it, or leave it unmade; why it looked right at the time, in the documents' terms; what made it expensive later; the plainest conventional option that was available instead; and the cheapest check or written decision, made before the code it governs, that would have prevented it.
+
+B. One short paragraph on where the design is more complicated or more unusual than its stated purpose needs.
+
+C. The files you opened.
+
+Be specific and concrete. Rank honestly: if one story is far more likely than the rest, say so. Do not pad, and do not soften a finding.
