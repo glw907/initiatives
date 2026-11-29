@@ -23,13 +23,18 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 - The proof passed: `proof-unmet` ended `done`, listed the 1969 item unmet, and the checker refused it 0 times.
 - Geoff approved the zen-theme spec; its task `zen-theme` (`985c9cb1`) runs in `~/.dotfiles`, with a watcher.
 - Geoff approved `dubplate`'s serial-chain amendment on 2026-11-28; it is dubplate `ac5ec2a9`.
+- `zen-theme` is ready as workstation pull request 290 and waits for Geoff's "Merge".
+- The outside-practice read is `research/2026-11-28-process-review/outside-practice.md`. Geoff asked for a
+  Fable brainstorm on planning a complex system above the spec, from research, with dubplate and cairn-cms as
+  examples. It runs as `system-design` (`7b18a081`) in `~/Projects/initiatives`; Geoff attaches to answer it.
 - The leftovers are cleared on his answer to question 6. Five sessions are stopped, `dubplate` is level with its
   remote, and seven merged branches and five worktrees are gone.
 
 ## Next action
 
-1. Ask Geoff to merge `zen-theme` when ready, then run the spec's "After the merge".
-2. The refinement plan is done. `dubplate`'s chain resumes at `server-data` when Geoff starts it.
+1. On Geoff's "Merge" for pull request 290, merge it and run the zen-theme spec's "After the merge".
+2. When `system-design` brings its spec, it goes to Geoff for approval.
+3. The refinement plan is done. `dubplate`'s chain resumes at `server-data` when Geoff starts it.
 
 ## Waiting on Geoff
 
