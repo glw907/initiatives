@@ -30,8 +30,9 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 ## Next action
 
 1. `dubplate`'s chain resumes at `server-data` when Geoff starts it.
-2. Each of `dubplate` and `cairn-cms` gets a plan that brings its built choices into decision records, when
-   Geoff schedules it.
+2. `dubplate`'s records plan follows the chain's last task, `web`, and comes before `intake-2`.
+3. `cairn-cms`'s records plan is that repo's next work, ahead of the round `surface` spec.
+   Each repo's `docs/STATUS.md` holds its step.
 
 ## Waiting on Geoff
 
