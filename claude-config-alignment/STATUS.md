@@ -20,21 +20,16 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
   `cb75dd1c`), and the live settings hold the rule.
 - All four tasks merged on 2026-11-28 on Geoff's "merge": workstation 287, 289, 288, 286. The backlog items
   closed and reworded in workstation `86c0b18f`. Opus's default effort stays at the tracked `high`.
-- The proof stub `proof-unmet` (`a4260741`) runs in `cc-desk-scratch`, with a watcher.
+- The proof passed: `proof-unmet` ended `done`, listed the 1969 item unmet, and the checker refused it 0 times.
 - Geoff approved the zen-theme spec; its task `zen-theme` (`985c9cb1`) runs in `~/.dotfiles`, with a watcher.
-- `dubplate`'s amendment, which moves "Launching the chain" and "Merge order" to the serial rules, is drafted
-  and not yet committed. It also changes the definition of `P` and two lines under "Calls Claude made".
+- Geoff approved `dubplate`'s serial-chain amendment on 2026-11-28; it is dubplate `ac5ec2a9`.
 - The leftovers are cleared on his answer to question 6. Five sessions are stopped, `dubplate` is level with its
   remote, and seven merged branches and five worktrees are gone.
 
 ## Next action
 
-1. Read the proof: it has worked when `proof-unmet` ends `done`, its draft pull request lists the 1969 item
-   unmet, and the transcript shows the checker refused it twice or less. Then close the stub's pull request.
-2. Ask Geoff to merge `zen-theme` when ready, then run the spec's "After the merge".
-3. Amend `dubplate`'s cleanup spec, "Launching the chain" and "Merge order", to the serial rules, and bring the
-   amendment to Geoff before `server-data` launches. cairn-cms needs nothing
-   (`research/2026-11-28-process-review/spec-checks.md`, "Other repos").
+1. Ask Geoff to merge `zen-theme` when ready, then run the spec's "After the merge".
+2. The refinement plan is done. `dubplate`'s chain resumes at `server-data` when Geoff starts it.
 
 ## Waiting on Geoff
 
