@@ -30,8 +30,7 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 ## Next action
 
 1. The process-cleanup chain, `specs/2026-12-03-process-cleanup-spec.md` (approved 2026-12-03), runs in
-   `~/.dotfiles`: five Ask tasks, `gate-green` first. Geoff's session closes each task's backlog items after its
-   merge, from the research file's "Scoped sweep" table.
+   `~/.dotfiles`: five Ask tasks, `gate-green` first. After each merge, close its items from the research file.
 2. The spec-writing round follows: workstation pull request 298's designs with #90, #114 to #116, #137, and #143.
 3. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
 
@@ -49,7 +48,6 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
   the builder's model. It is workstation backlog item 116, and the refinement plan leaves it out.
 - The `claude auto-mode critique` of the first settings change said the entry for build sessions doesn't say
   what shows that Geoff approved a spec. He hasn't ruled on it.
-- Chromium's trim to what development needs is workstation backlog item 109.
 - Notes that earlier pull requests left stand unless Geoff objects. They are listed in the full record's
   "Open decisions".
 
