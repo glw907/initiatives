@@ -1,6 +1,6 @@
 # Chains read real session state and check more before launch and merge
 
-Status: approved. Geoff approved it on 2026-12-03 ("approved"), with the default to both questions in
+Status: built. All five tasks merged on 2026-12-04 as workstation 304 to 308. Approved: Geoff approved it on 2026-12-03 ("approved"), with the default to both questions in
 "Before approval". The allow and deny rules of question 1 landed as workstation `6f1a167b`.
 
 Evidence: `../research/2026-12-03-process-cleanup.md`.
