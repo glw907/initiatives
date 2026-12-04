@@ -19,15 +19,10 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 1. The process-cleanup chain is built: workstation 304 to 308 merged on 2026-12-04, and its backlog items are
    closed. #147 to #149 hold what it found.
-2. The spec-writing round follows: workstation pull request 298's designs with #90, #114 to #116, #137, and #143.
+2. The spec-writing round is approved (2026-12-04): `specs/2026-12-04-spec-writing-round-spec.md`, seven tasks.
+   Its chain starts after the usage reset of 2026-12-04 22:59 and after Geoff merges workstation 298, trimmed by
+   his session per the spec's "Before approval" point 1. It stops for his merge at each of its four Ask tasks.
 3. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
-
-## Geoff's ruling for the chain (2026-12-04, overnight)
-
-"Merge clean ones": his session may merge each chain pull request with no word from him when the gate passes,
-the review accepts with no open findings, every goal item is met, and nothing waits under `## For Geoff`;
-`gate-green` also needs the security reviewer's accept. The usage ceiling is 95 percent. Each merge is listed
-for him with its undo.
 
 ## Waiting on Geoff
 
@@ -47,4 +42,6 @@ for him with its undo.
 
 ## Launch prompt
 
-None. No task of this initiative waits to launch.
+After 298 merges, Geoff starts a session with `claude-as chain` in `~/.dotfiles` and says: "Start the chain for
+`~/Projects/initiatives/claude-config-alignment/specs/2026-12-04-spec-writing-round-spec.md`." That session runs the launch checks and the usage read, then arms `/loop 15m Run one chain tick for
+~/Projects/initiatives/claude-config-alignment/specs/2026-12-04-spec-writing-round-spec.md, by building-from-specs "Chains".`
