@@ -29,10 +29,11 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 ## Next action
 
-1. `dubplate`'s chain resumes at `server-data` when Geoff starts it.
-2. `dubplate`'s records plan follows the chain's last task, `web`, and comes before `intake-2`.
-3. `cairn-cms`'s records plan is that repo's next work, ahead of the round `surface` spec.
-   Each repo's `docs/STATUS.md` holds its step.
+1. The process-cleanup chain, `specs/2026-12-03-process-cleanup-spec.md` (approved 2026-12-03), runs in
+   `~/.dotfiles`: five Ask tasks, `gate-green` first. Geoff's session closes each task's backlog items after its
+   merge, from the research file's "Scoped sweep" table.
+2. The spec-writing round follows: workstation pull request 298's designs with #90, #114 to #116, #137, and #143.
+3. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
 
 ## Waiting on Geoff
 
@@ -54,5 +55,8 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 ## Launch prompt
 
-None. No task of this initiative waits to launch. `dubplate`'s chain starts from `dubplate`'s
-`docs/STATUS.md`.
+Geoff starts a session with `claude-as chain` in `~/.dotfiles` and says: "Start the chain for
+`~/Projects/initiatives/claude-config-alignment/specs/2026-12-03-process-cleanup-spec.md`." That session runs the
+launch checks and the usage read, then arms `/loop 15m Run one chain tick for
+~/Projects/initiatives/claude-config-alignment/specs/2026-12-03-process-cleanup-spec.md, by building-from-specs
+"Chains".`
