@@ -253,6 +253,12 @@ since our first goal is to get the workstation claude infastructure in order."
 - His condition stands for every part: a piece that no Anthropic page describes is labeled
   assembled or invented in the spec, and he sees the label before he approves.
 
+For the process-cleanup chain only (2026-12-04, overnight), "Merge clean ones": his session merged each
+chain pull request with no word from him when the gate passed, the review accepted with no open findings,
+every goal item was met, and nothing waited under `## For Geoff`; `gate-green` also needed the security
+reviewer's accept. The usage ceiling was 95 percent, and each merge was listed for him with its undo. The
+spec-writing round's chain (approved 2026-12-04) takes the default instead and stops at each Ask merge.
+
 ## The budget caps
 
 Decided on 2026-11-20: "yes, drop the 85 percent check". He was asked whether his words of
