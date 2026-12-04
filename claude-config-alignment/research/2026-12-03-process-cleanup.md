@@ -604,3 +604,14 @@ step ran one `printf` of `${CLAUDE_TASK_SESSION:-unset}` and `$PWD` to a marker 
    /var/home/glw907/Projects/cc-desk-scratch`, so `CLAUDE_TASK_SESSION` survives and the merge denial holds.
 
 All three probe sessions were stopped and removed with `claude rm`; the scratch checkout is clean.
+
+### The second rehearsal: a session mid-goal in its worktree (2026-12-04)
+
+A launch-line session (`resume-probe-2`, `8164f0ef`) wrote and committed `probe.txt`, which made its worktree
+`.claude/worktrees/probe-goal` on branch `worktree-probe-goal`; its row's `cwd` was that worktree. It then waited in a
+foreground loop. `claude stop 8164f0ef` left the row `stopped` with pid `null` and kept the worktree. `claude --bg
+--resume <sessionId> "Continue toward the goal."` printed "woke session 8164f0ef with its saved options", and after
+the wait was released the goal's last step wrote `1 /var/home/glw907/Projects/cc-desk-scratch/.claude/worktrees/probe-goal
+worktree-probe-goal`: same id, same worktree and branch, `CLAUDE_TASK_SESSION` still `1`, goal still in force.
+`claude rm` then kept the session for its unpushed commit and named `--discard-unpushed`, which the new deny rule
+refuses; pushing the branch first let `claude rm` remove it.

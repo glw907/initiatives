@@ -133,7 +133,7 @@ Parent: none
 | 2 | Only the `proof.sh` exclusion grew | `grep -o -- '--exclude=[A-Z0-9,]*' scripts/check.sh \| tr '\n' ' '` | `--exclude=SC2140 --exclude=SC2164` | `--exclude=SC2140 --exclude=SC2164,SC2337` |
 | 3 | A failed decrypt still fails the check | `secret_verify` | `control: exit 0 store changed`, then two lines ending `exit 1 store unchanged` | the same three lines |
 | 4 | `state.json` is written first | `cleanroom_order` | `['ledger', 'state']` | `['state', 'ledger']` |
-| 5 | A test asserts the order | `py tests/test_cleanroom.py -q -k record_state \| tail -1; old_script bin/.local/bin/cleanroom tests/test_cleanroom.py -k record_state` | `24 deselected`, twice | a line starting `1 passed`, then one starting `1 failed` |
+| 5 | A test asserts the order | `py tests/test_cleanroom.py -q -k record_state; old_script bin/.local/bin/cleanroom tests/test_cleanroom.py -k record_state` | `24 deselected`, twice | a line starting `1 passed`, then one starting `1 failed` |
 | 6 | A change to the new script runs its legs | `CHECK_CHANGED_FILES=bin/.local/bin/claude-sessions bash scripts/check.sh --changed --plan 2>/dev/null \| grep -c -x -E 'pytest\|worktree-busy'` | `0` | `2` |
 | 7 | No guarded file changed | `guarded` | `0` | `0` |
 | 8 | The gate passes | `bash scripts/gate.sh` | `gate exit: 1` | `gate exit: 0` |
@@ -159,7 +159,7 @@ Parent: gate-green
 | Item | Claim | Command | Today | After |
 | --- | --- | --- | --- | --- |
 | 1 | The script runs | `bin/.local/bin/claude-sessions --help >/dev/null 2>&1; echo $?` | `127` | `0` |
-| 2 | Its tests pass, and they assert | `py tests/test_claude_sessions.py -q \| tail -1; old_script bin/.local/bin/claude-sessions tests/test_claude_sessions.py` | `no tests ran`, twice | every test passes, then 6 or more fail on the pass-through stub |
+| 2 | Its tests pass, and they assert | `py tests/test_claude_sessions.py -q; old_script bin/.local/bin/claude-sessions tests/test_claude_sessions.py` | `no tests ran`, twice | every test passes, then 6 or more fail on the pass-through stub |
 | 3 | It corrects, keeps, and adds what "The script" says | `sessions_fixture` | four `No such file` errors, then `exit 127` | the six lines the research file gives |
 | 4 | It lists every live row | `bin/.local/bin/claude-sessions --all \| jq length; claude agents --json --all \| jq length` | `No such file`, `445` | two equal numbers |
 | 5 | The busy check frees a dead row and a waiter, and names a holder | `busy_fixture` | `exit 1` four times, then `0` | the five lines the research file gives |
@@ -271,7 +271,7 @@ Parent: launch-text
 | 2 | The fence is named | `fence` | ``['no section holds `Name: demo`']`` | the problem also holds `inside a code fence` |
 | 3 | The session check reads the script | `grep -c '"agents"' bin/.local/bin/claude-show-merge; grep -c 'claude-sessions' bin/.local/bin/claude-show-merge` | `1`, `0` | `0`, 1 or more |
 | 4 | The script is Ask-only | `bin/.local/bin/claude-show-merge --ask-only glw907/workstation \| grep -c -x 'bin/.local/bin/claude-sessions'` | `0` | `1` |
-| 5 | The tests pass | `py tests/test_claude_show_merge.py -q \| tail -1` | `66 passed` | 71 or more passed, none failed |
+| 5 | The tests pass | `py tests/test_claude_show_merge.py -q` | `66 passed` | 71 or more passed, none failed |
 | 6 | No guarded file changed | `guarded` | `0` | `0` |
 | 7 | The gate passes | `bash scripts/gate.sh` | `gate exit: 1` | `gate exit: 0` |
 
