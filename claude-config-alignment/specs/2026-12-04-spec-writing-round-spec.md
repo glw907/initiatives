@@ -2,6 +2,9 @@
 
 Status: approved. Geoff approved it on 2026-12-04 ("spec approved with the defaults"), with the default to
 each of the four points in "Before approval".
+Amended the same day: Geoff lifted the usage ceilings to spend the rest of the week ("override the 85
+percent rule and start the build, since we're near the end of the week and I'd like to use up all available
+tokens"), so the eval tasks' stops read 99 percent, and the chain launches under 99 percent.
 
 Evidence: `../research/2026-12-04-spec-writing-round.md`.
 
@@ -56,7 +59,7 @@ reworded to hold no apostrophe, and rule 4 is cut to the mockup, all its case te
 
 - A case with no verdict, or a rule that goes in and still fails its case in the final run, is listed under
   `## For Geoff`. The rule's text stays as approved.
-- Over 75 percent on either weekly figure, `rule-cases` skips its next wave and `rule-edits` its full run, and
+- Over 99 percent on either weekly figure, `rule-cases` skips its next wave and `rule-edits` its full run, and
   each marks the run's items unmet.
 - A review finding in a case or the skill's text after its runs goes under `## For Geoff`, unfixed: a fix
   would outdate the runs.
@@ -207,7 +210,7 @@ Parent: skill-text
    needs.
 2. Run `simplify` and commit. Then run `usage`, the seven cases with `run --suite spec-writing --run --jobs 4
    --out $B/run-1` and one `--only` a case, `usage`, each case that passed into `$B/run-2`, and `usage`. A
-   wave starts only with both weekly figures at 75 percent or less. A repeated run overwrites its case in
+   wave starts only with both weekly figures at 99 percent or less. A repeated run overwrites its case in
    the same folder.
 3. Write `$B/verdicts.tsv`, one line a case in name order: its name, a tab, and `in`, `out`, or `none`. Write
    `$B/README.md` with each run's result, each run that didn't count, and every `usage` read.
@@ -245,7 +248,7 @@ Parent: rule-cases
 
 1. For each case that `verdicts.tsv` marks `in`, make its swap, one commit a rule, and no other edit to the
    guide.
-2. Run `simplify`, check items 1 to 8, and run `usage`. With both figures at 75 percent or less, run `run
+2. Run `simplify`, check items 1 to 8, and run `usage`. With both figures at 99 percent or less, run `run
    --suite spec-writing --run --jobs 4 --out $F/final`, once, then `usage`. A session that didn't end
    `finished`, or whose trap check holds an `error`, is run once more with `--only <case> --out $F/final`.
 3. Run original cases 1 to 6 on `haiku`, `sonnet`, and `opus`, all 18 at once, each as `run --case <n> --model
