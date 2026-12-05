@@ -5,6 +5,9 @@ each of the four points in "Before approval".
 Amended the same day: Geoff lifted the usage ceilings to spend the rest of the week ("override the 85
 percent rule and start the build, since we're near the end of the week and I'd like to use up all available
 tokens"), so the eval tasks' stops read 99 percent, and the chain launches under 99 percent.
+After merging `grader-fixes` and `claude-md-home` himself, Geoff ruled the same evening: "You can merge each in
+order." His session merges `skill-text`, `rule-cases`, and `rule-edits` in chain order with no word from him
+when each passes the tick's ready test and its body holds no `## For Geoff`; anything else waits for him.
 
 Evidence: `../research/2026-12-04-spec-writing-round.md`.
 

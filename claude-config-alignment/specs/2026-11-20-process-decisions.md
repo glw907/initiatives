@@ -257,7 +257,9 @@ For the process-cleanup chain only (2026-12-04, overnight), "Merge clean ones": 
 chain pull request with no word from him when the gate passed, the review accepted with no open findings,
 every goal item was met, and nothing waited under `## For Geoff`; `gate-green` also needed the security
 reviewer's accept. The usage ceiling was 95 percent, and each merge was listed for him with its undo. The
-spec-writing round's chain (approved 2026-12-04) takes the default instead and stops at each Ask merge.
+spec-writing round's chain (approved 2026-12-04) took the default and stopped at each Ask merge until Geoff
+ruled that evening, "You can merge each in order": its last three Ask tasks merge in chain order with no word
+from him when each passes the tick's ready test and holds nothing under `## For Geoff`.
 
 ## The budget caps
 
