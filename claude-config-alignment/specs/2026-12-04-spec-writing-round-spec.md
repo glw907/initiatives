@@ -1,6 +1,7 @@
 # A spec-writing rule enters the guide only where its case fails
 
-Status: approved. Geoff approved it on 2026-12-04 ("spec approved with the defaults"), with the default to
+Status: built. All seven tasks merged on 2026-12-04 and 2026-12-05 as workstation 310 to 316.
+Geoff approved it on 2026-12-04 ("spec approved with the defaults"), with the default to
 each of the four points in "Before approval".
 Amended the same day: Geoff lifted the usage ceilings to spend the rest of the week ("override the 85
 percent rule and start the build, since we're near the end of the week and I'd like to use up all available
