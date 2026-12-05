@@ -8,6 +8,11 @@ tokens"), so the eval tasks' stops read 99 percent, and the chain launches under
 After merging `grader-fixes` and `claude-md-home` himself, Geoff ruled the same evening: "You can merge each in
 order." His session merges `skill-text`, `rule-cases`, and `rule-edits` in chain order with no word from him
 when each passes the tick's ready test and its body holds no `## For Geoff`; anything else waits for him.
+On `rule-edits` (pull request 316, 2026-12-05) Geoff picked option 1: rule 4's new text becomes "Work a
+person reads names its voice standard, and a screen names its mockup, a rendered page or image, never a text
+sketch." A fresh session on the branch makes that change and reruns the full suite once into `$F/final`. If
+`write-screen-mockup` passes, the pull request merges by the ruling above. If it fails, the session reverts
+rule 4 so the guide matches `main`, and the results merge alone.
 
 Evidence: `../research/2026-12-04-spec-writing-round.md`.
 
