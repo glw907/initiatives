@@ -17,7 +17,7 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 ## Next action
 
-1. The process-cleanup chain (workstation 304 to 308) and the spec-writing round (309 to 316, merged
+1. The process-cleanup chain (workstation 304 to 308) and the spec-writing round (310 to 316, merged
    2026-12-04 and 05) are built, and their backlog items are closed. The round added one guide rule (a screen
    names its rendered mockup); its six other candidate rules passed their cases without one. #150 to #154
    hold what it found, and #115 and #130 remain in the milestone.
