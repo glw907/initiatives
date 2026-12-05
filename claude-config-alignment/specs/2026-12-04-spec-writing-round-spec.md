@@ -250,7 +250,11 @@ Files: `claude/.claude/skills/building-from-specs/references/writing-a-spec.md`,
 Parent: rule-cases
 
 1. For each case that `verdicts.tsv` marks `in`, make its swap, one commit a rule, and no other edit to the
-   guide.
+   guide. Geoff's ruling on pull request 315 (2026-12-04, "1") overrides two verdicts: `write-read-only-access`
+   and `write-sitting-step` count as `out`, since each fail came from the grader (#153, and a pass line that
+   wanted `## Before merge` for a step that runs after the merge). Make neither swap. For items 3 and 7,
+   After reads `in`, `0 of 1`, `1 of 1`. In the final run, a trap fail of either case is listed under `## For
+   Geoff` as a grader fault and leaves item 10 met.
 2. Run `simplify`, check items 1 to 8, and run `usage`. With both figures at 99 percent or less, run `run
    --suite spec-writing --run --jobs 4 --out $F/final`, once, then `usage`. A session that didn't end
    `finished`, or whose trap check holds an `error`, is run once more with `--only <case> --out $F/final`.

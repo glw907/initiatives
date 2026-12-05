@@ -260,6 +260,8 @@ reviewer's accept. The usage ceiling was 95 percent, and each merge was listed f
 spec-writing round's chain (approved 2026-12-04) took the default and stopped at each Ask merge until Geoff
 ruled that evening, "You can merge each in order": its last three Ask tasks merge in chain order with no word
 from him when each passes the tick's ready test and holds nothing under `## For Geoff`.
+On `rule-cases` (pull request 315) he picked option 1: only the screen-mockup rule goes in, and the two
+grader-made fails (`write-read-only-access`, `write-sitting-step`) count as passes.
 
 ## The budget caps
 
