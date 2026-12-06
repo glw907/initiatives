@@ -21,7 +21,8 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
    2026-12-04 and 05) are built, and their backlog items are closed. The round added one guide rule (a screen
    names its rendered mockup); its six other candidate rules passed their cases without one. #150 to #154
    hold what it found, and #115 and #130 remain in the milestone.
-2. Nothing of this initiative waits to launch.
+2. The process-bugs round is approved (2026-12-05): `specs/2026-12-05-process-bugs-spec.md`, three tasks with no
+   parent. Geoff's session runs its chain; `for-geoff-rule` stops for his merge.
 3. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
 
 ## Waiting on Geoff
