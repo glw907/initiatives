@@ -1,6 +1,7 @@
 # The busy check places a session by its worktree, and `claude-waiting` reads `claude-sessions`
 
-Status: approved. Geoff approved it on 2026-12-05 ("spec approved with the above defaults"): both scope
+Status: built. All three tasks merged on 2026-12-05 as workstation 317 to 319.
+Geoff approved it on 2026-12-05 ("spec approved with the above defaults"): both scope
 points are in, both script tasks are Show, and a malformed session list fails `claude-waiting`'s read.
 
 ## Intent
