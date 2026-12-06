@@ -24,8 +24,9 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 2. The process-bugs round is built (workstation 317 to 319, 2026-12-05): #145 and #147 are closed, and the
    #108 refusal read filed #155 and #156. #33 (secrets in launched apps) gets its own spec next.
 3. The process round (`specs/2026-12-05-process-round-spec.md`, approved 2026-12-05) covers #152 to #154
-   and #157 to #159. `runner-fixes` launched on 2026-12-05; `guide-edits` launches after Geoff merges it.
-   #130, #115, and #89 each get their own spec after it.
+   and #157 to #159. `runner-fixes` merged as workstation 320; `guide-edits` is building. The #130 spec
+   (`specs/2026-12-05-show-size-limit-spec.md`, approved 2026-12-05) launches `show-size-limit` when a
+   session slot opens. #115 and #89 each get their own spec after it.
 4. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
 
 ## Waiting on Geoff
