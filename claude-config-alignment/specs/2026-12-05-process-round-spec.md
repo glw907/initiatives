@@ -1,6 +1,6 @@
 # The spec-writing runner drops its false fails, and the guide gains the round's rules
 
-Status: approved by Geoff on 2026-12-05 ("approved."), with the default to each of the four points in "Before approval".
+Status: built. Both tasks merged as workstation 320 (2026-12-05) and 321 (2026-12-06). Geoff approved it on 2026-12-05 ("approved."), with the default to each of the four points in "Before approval".
 
 ## Intent
 

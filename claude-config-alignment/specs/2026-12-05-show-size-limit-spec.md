@@ -1,6 +1,6 @@
 # A Show pull request over 400 changed lines waits for Geoff
 
-Status: approved by Geoff on 2026-12-05 ("Approved & merge."), with the default to each point in "Before approval".
+Status: built. Its task merged as workstation 322 on 2026-12-06, with `SKILL.md` at 3,340 words, which Geoff accepted. Geoff approved it on 2026-12-05 ("Approved & merge."), with the default to each point in "Before approval".
 
 ## Intent
 
