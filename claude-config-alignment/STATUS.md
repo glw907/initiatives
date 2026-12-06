@@ -22,10 +22,13 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
    names its rendered mockup); its six other candidate rules passed their cases without one. #150 to #154
    hold what it found, and #115 and #130 remain in the milestone.
 2. The process-bugs round is built (workstation 317 to 319, 2026-12-05): #145 and #147 are closed, and the
-   #108 refusal read filed #155 and #156. #33 (secrets in launched apps) gets its own spec next.
+   #108 refusal read filed #155 and #156.
 3. The process round and the Show size limit are built (workstation 320 to 322, 2026-12-06), closing #130,
    #152 to #154, and #157 to #159. #161 (`Exempt:` in the guide) is in Now; #115, #162, and #89 remain.
-4. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
+4. The secrets-env round (`specs/2026-12-06-secrets-env-round-spec.md`, approved 2026-12-06) is building:
+   `launch-env` (#33: `.bashrc` stops loading the secrets) and `guide-cap` (#161, #162), both Ask. After
+   `launch-env` merges, Geoff's session runs the live checks on pavilion, and the laptop's first session runs them there.
+5. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
 
 ## Waiting on Geoff
 
