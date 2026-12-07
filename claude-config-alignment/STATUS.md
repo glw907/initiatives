@@ -25,9 +25,10 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
    #108 refusal read filed #155 and #156.
 3. The process round and the Show size limit are built (workstation 320 to 322, 2026-12-06), closing #130,
    #152 to #154, and #157 to #159. #161 (`Exempt:` in the guide) is in Now; #115, #162, and #89 remain.
-4. The secrets-env round (`specs/2026-12-06-secrets-env-round-spec.md`, approved 2026-12-06) is building:
-   `launch-env` (#33: `.bashrc` stops loading the secrets) and `guide-cap` (#161, #162), both Ask. After
-   `launch-env` merges, Geoff's session runs the live checks on pavilion, and the laptop's first session runs them there.
+4. The secrets-env round is built (workstation 323 and 324, 2026-12-06), closing #33, #161, and #162. No shell
+   loads `~/.local/secrets`; pavilion's live checks read 0 names. thinkpad-x1's first session after it pulls runs
+   the research file's two checks (with `sleep 1`, and confirm `HOME` is in the read), and Geoff restarts Hylki
+   there. Follow-ups: #164 to #166; aksailingclub-org and 907-life hold unpushed backlog commits behind Geoff's own.
 5. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
 
 ## Waiting on Geoff
