@@ -19,7 +19,7 @@ The group's system is not live until the server launches. Geoff's 2026-09-02 rul
 
 ## Status
 
-Round `cleanup` merged on 2026-11-17 (report: `reports/cleanup-report.md`). Round `engine` is one pass, launched on 2026-11-17 as session `dubplate-engine` on dubplate's branch `engine`.
+Rounds `cleanup` and `engine` are merged, and so is `intake`'s server half: PRs #46 to #49 landed on 2026-12-09 from the approved spec `docs/specs/2026-12-08-intake-server.md` in `dubplate`. The uploader page and its copy wait for a daytime brainstorm. `dubplate`'s `docs/STATUS.md` holds the current state.
 
 ## Where the work lives
 
