@@ -19,7 +19,7 @@ The group's system is not live until the server launches. Geoff's 2026-09-02 rul
 
 ## Status
 
-Rounds `cleanup` and `engine` are merged, and so is `intake`'s server half: PRs #46 to #49 landed on 2026-12-09 from the approved spec `docs/specs/2026-12-08-intake-server.md` in `dubplate`. The uploader page and its copy wait for a daytime brainstorm. `dubplate`'s `docs/STATUS.md` holds the current state.
+Rounds `cleanup` and `engine` are merged, and so is `intake`: the server half (PRs #46 to #49, 2026-12-09, spec `docs/specs/2026-12-08-intake-server.md`) and the web half with artist photos and album covers (PRs #50 to #84, 2026-12-10 to 2026-12-13, spec `docs/specs/2026-12-09-intake-web-and-pictures.md`, 24 tasks). The uploader pages, the setup pages, the picture store and its sources, and the retry walk are on master. What waits is Geoff's uploader sitting, two data and sign-in calls (BACKLOG #233 and #239), and the `catalog`, `library`, `playback`, `queue`, and `launch` milestones. `dubplate`'s `docs/STATUS.md` holds the current state.
 
 ## Where the work lives
 
@@ -27,5 +27,6 @@ Rounds `cleanup` and `engine` are merged, and so is `intake`'s server half: PRs 
 
 ## Records
 
+- Round `intake`'s web half and pictures: the spec is `docs/specs/2026-12-09-intake-web-and-pictures.md` in `dubplate`, approved by Geoff on 2026-12-10, with all 24 tasks merged by 2026-12-13.
 - The dubplate Go rewrite, uploader, and music VPS docs move into `dubplate`'s own `docs/` under the migration map.
 - Round `engine`: the design is `specs/2026-11-16-engine-round-design.md`, approved by Geoff on 2026-11-17 (queue document `20261117-063854-e44c48`). The pass plan is `docs/plans/2026-11-16-engine.md` in `dubplate`, and the planner's working files are in `plans/2026-11-16-engine/`.
