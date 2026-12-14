@@ -1,8 +1,12 @@
-# cairn theme garden
+# cairn technical beautification
 
 ## Summary
 
-This initiative gives cairn one standard shape for a public theme and a catalog of house themes that
+The goal is a clean, consistent, idiomatic, and beautifully minimal version of the cairn engine
+(Geoff, 2026-12-14). The id stays `theme-garden`, after the theme catalog the work began with,
+because backlog tags and file paths use it.
+
+The theme part of the work gives cairn one standard shape for a public theme and a catalog of house themes that
 `cairn new` installs from. A theme is look-only, with its metadata in a manifest and its values in
 W3C Design Tokens files. A viewer renders any theme on the standard content, and a check proves a
 theme fits the contract. Success is Geoff building a test site with Waymark, taking it down, and
