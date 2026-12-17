@@ -36,7 +36,8 @@ can run at any time. Each rebuild waits on both the engine release and that site
    Cloudflare's suggested line: use `cf` unless the project has a Wrangler configuration file.
    Mirror the R2 permission rules for `cf` and `cloudflare`, each into the same list as its
    wrangler twin, turn telemetry off, and update `~/.claude/docs/cloudflare-estate/`.
-2. Engine on `cf` only (`cairn-cms`, `cairn-themes`). No period of dual support, since every
+2. Engine on `cf` only (`cairn-cms`, `cairn-themes`). A cairn-cms brainstorm opened on
+   2026-12-17 designs this project, and its spec supersedes this paragraph. No period of dual support, since every
    site gets rebuilt. "`cf` only" means a made site is a `cf` project from its first commit: it
    carries `cloudflare.config.ts`, and it builds, deploys, and runs its dev loop through `cf`. A
    Wrangler package that `cf` itself pulls in as a bundler is allowed. The move covers every place
