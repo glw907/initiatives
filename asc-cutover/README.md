@@ -33,3 +33,4 @@ The club's site is moving from the legacy site to `aksailingclub-org`. This init
 ## Records
 
 - The repo-organization pass leaves `aksailingclub-legacy` alone and keeps its archive step for this initiative (Geoff, 2026-10-14).
+- 2026-12-17: `aksailingclub-org` is retired and rebuilt before the cutover, under [`cf-cli-and-site-retirement`](../cf-cli-and-site-retirement/README.md). The legacy site stays up until then.

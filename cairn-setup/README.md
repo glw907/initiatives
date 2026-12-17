@@ -57,3 +57,4 @@ existed.
   and screenshots in `research/tui-language-{1,2,3}-shots/`. The installer's screens are the round
   after, once theme-garden G3 has merged, built on the package this round finished.
 - 2026-11-08: proposed, from the setup brainstorm.
+- 2026-12-17: `cairn new` should scaffold a `cf` project, since [`cf-cli-and-site-retirement`](../cf-cli-and-site-retirement/README.md) moves the engine onto `cf`.
