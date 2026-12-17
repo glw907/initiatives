@@ -26,6 +26,9 @@ Quoted exactly, typos kept, in the order he gave them on 2026-12-17.
    `<name>-legacy` and archived, with a dated line on each related record.
 9. "Cairn is building a replacement for the Go tool now. The Go tool is depricated."
 10. "The cairn beta won't use it." Claude reads "it" as the Go tool.
+11. On what `cairn.pub/help` shows while cairn.pub is dark: "That's an issue for the cairn
+    brainstorm. You can coordinate with that agent as needed, but I suspect it make sense to have it
+    consilidate the cairn work, and you can handle the rest of the project and workstation tooling."
 
 ## Claude's calls
 

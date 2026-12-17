@@ -37,7 +37,8 @@ can run at any time. Each rebuild waits on both the engine release and that site
    Mirror the R2 permission rules for `cf` and `cloudflare`, each into the same list as its
    wrangler twin, turn telemetry off, and update `~/.claude/docs/cloudflare-estate/`.
 2. Engine on `cf` only (`cairn-cms`, `cairn-themes`). A cairn-cms brainstorm opened on
-   2026-12-17 designs this project, and its spec supersedes this paragraph. No period of dual support, since every
+   2026-12-17 designs this project and owns all of cairn's part of this initiative, and its spec
+   supersedes this paragraph (Geoff, 2026-12-17). No period of dual support, since every
    site gets rebuilt. "`cf` only" means a made site is a `cf` project from its first commit: it
    carries `cloudflare.config.ts`, and it builds, deploys, and runs its dev loop through `cf`. A
    Wrangler package that `cf` itself pulls in as a bundler is allowed. The move covers every place
@@ -81,6 +82,8 @@ can run at any time. Each rebuild waits on both the engine release and that site
    a check for unpushed work and for other sessions using them. The cairn.pub zone also serves the
    engine: `catalog.cairn.pub` and `catalog-proving.cairn.pub`, the `demo-{id}.cairn.pub` Workers,
    and the schema `$id` URLs. None of these is the site's sole-owner item, so all of them stay.
+   What `cairn.pub/help`, the default support contact in every made site, shows while the site is
+   dark is the cairn brainstorm's call.
    For aksailingclub-org, the inventory also proves what the legacy site's Workspace sync, forms,
    and club mail rely on, and that stays too. ecxc.ski and cairn.pub stay dark
    from teardown until their rebuilds go live, which waits on `cairn-docs-standard`. Geoff accepted
