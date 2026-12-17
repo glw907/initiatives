@@ -1,0 +1,7 @@
+id: cf-cli-and-site-retirement
+title: cf CLI and site retirement
+summary: Makes Cloudflare's cf CLI the workstation's default and moves the cairn-cms engine onto it, and retires ecxc-ski, cairn-pub, and aksailingclub-org into archives so each site's rebuild starts clean on cf.
+status: proposed
+owner: glw907
+created: 2026-12-17
+repos: [workstation, cairn-cms, cairn-themes, household-it, phonebook, ecxc-ski, cairn-pub, aksailingclub-org]

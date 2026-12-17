@@ -32,3 +32,4 @@ This initiative rebuilds 907.life on cairn 0.99.0-rc.4, the way a newcomer would
 - Design: `specs/2026-11-07-907-rebuild-design.md`.
 - The 907-life ROADMAP entry that proposed this rebuild (#1) is the entry this record replaces, by Geoff's call of 2026-10-14.
 - 2026-11-07: Geoff started the rebuild ahead of `cairn-docs-standard`, on cairn rc.4, and approved variant A of the home page prototype in chat.
+- 2026-12-17: the rerun starts on `cf` once the engine release from [`cf-cli-and-site-retirement`](../cf-cli-and-site-retirement/README.md) lands.

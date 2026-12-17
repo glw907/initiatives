@@ -27,6 +27,7 @@ cairn.pub is where cairn's published docs live. The docs system needs one concre
 ## Records
 
 - None yet. The rebuild's spec starts when the initiative does.
+- 2026-12-17: the old site is retired first under [`cf-cli-and-site-retirement`](../cf-cli-and-site-retirement/README.md), and the rebuild starts on `cf`.
 
 ## Inputs from cairn-setup (2026-11-08)
 
