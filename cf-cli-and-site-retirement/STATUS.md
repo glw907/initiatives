@@ -8,12 +8,11 @@ Geoff approved the record as pull request 187 on 2026-12-17 ("Approved, merge it
 - No project has a spec yet. Project 1, the workstation setup, comes next, because projects 3 and 4
   wait on it.
 - Project 2, the engine on `cf`, belongs to the cairn-cms session "Cairn beta wrangler-to-cf
-  migration" (Geoff, 2026-12-17). It is running a throwaway spike of `cf migrate` on a scratch copy
-  of `examples/showcase`, with no Cloudflare account touched. It reports pass or fail to this
-  initiative's session. phonebook (project 3) waits on that result.
-- That session found that `@sveltejs/adapter-cloudflare` 10.0 (2026-12-08) targets `cf`
-  and `cloudflare.config.ts`, so the record's SvelteKit fallback question no longer applies. It has
-  not run a test build yet.
+  migration" (Geoff, 2026-12-17).
+- That session's showcase spike passed with caveats on 2026-12-17, so phonebook (project 3) is no
+  longer blocked. A SvelteKit site runs on `cf` with `@sveltejs/adapter-cloudflare` 10, but
+  `cf migrate` refuses SvelteKit and the config is converted by hand. The steps and seven gotchas
+  are in `research/2026-12-17-showcase-spike-notes.md`.
 
 ## Carry into the specs
 
