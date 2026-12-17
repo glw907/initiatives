@@ -25,4 +25,4 @@ The site should run on the current engine and follow the docs standard, as the o
 
 - Requirements (organizational functions, 2026-10-29): `ecxc-ski/docs/specs/2026-10-29-ecxc-rebuild-requirements.md`.
   It supersedes the 2026-07-30 team-platform requirements where they disagree.
-- 2026-12-17: the old site is retired first, and the rebuild starts on `cf`, under [`cf-cli-and-site-retirement`](../cf-cli-and-site-retirement/README.md).
+- 2026-12-17: the old site is retired first under [`cf-cli-and-site-retirement`](../cf-cli-and-site-retirement/README.md), and the rebuild starts on `cf`.

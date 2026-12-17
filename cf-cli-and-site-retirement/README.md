@@ -40,7 +40,7 @@ can run at any time. Each rebuild waits on both the engine release and that site
    site gets rebuilt. The move covers the media-seed config reader
    (`packages/cairn-cms-dev/src/media-seed/wrangler-config.ts`), the scaffold that writes a made
    site's first `wrangler.jsonc` (`src/lib/scaffold/wrangler.ts`), `template/waymark`,
-   `examples/showcase`, the three themes in cairn-themes, the docs, and CI. Its first task is a
+   `examples/showcase`, the three cairn-themes themes that carry a Wrangler config, the docs, and CI. Its first task is a
    probe: `cf migrate --dry-run` on `examples/showcase`, under a goal that fails if the SvelteKit
    Cloudflare adapter can't work under `cloudflare.config.ts`.
 3. Other Workers (`household-it`, `phonebook`). Migrate household-it's `cloudflare/mta-sts`
@@ -67,8 +67,8 @@ The initiative is done when each of these holds:
 - The global `CLAUDE.md` line for Cloudflare work names `cf`.
 - A `cf r2` bucket lock set or remove is refused by a deny rule, and a `cf r2` bucket delete
   prompts by an ask rule, for both the `cf` and the `cloudflare` command names.
-- No Wrangler config remains in cairn-cms `template/waymark`, `examples/showcase`, or the
-  cairn-themes themes.
+- No Wrangler config remains in cairn-cms `template/waymark`, `examples/showcase`, or any
+  cairn-themes theme.
 - household-it's `mta-sts` and `monitor` Workers and phonebook deploy with `cf`.
 - The names `glw907/ecxc-ski`, `glw907/cairn-pub`, and `glw907/aksailingclub-org` are free, with
   each old repo renamed `<name>-legacy` and archived.
@@ -84,7 +84,7 @@ The initiative is done when each of these holds:
 - Changes to the retired sites' CI workflows.
 - household-it's `scripts/lib/cf.sh`, whose shell function is also named `cf`, and the secrets
   `sync.sh`. Both keep working as they are.
-- Scratch and worktree copies of a Wrangler config. They're cleared, not migrated.
+- Scratch and worktree copies of a Wrangler config. They aren't migrated.
 
 ## Where the work lives
 

@@ -1,7 +1,7 @@
 # Brainstorm rulings, 2026-12-17
 
 This note holds the record of the `cf` brainstorm of 2026-12-17: Geoff's rulings, the calls Claude
-made that he didn't rule on, and the facts still unproven, each with the probe that settles it.
+made, and the facts still unproven, each with the probe that settles it.
 The record's README states the design these produced.
 
 ## Geoff's rulings
@@ -27,11 +27,12 @@ Quoted exactly, typos kept, in the order he gave them on 2026-12-17.
 
 ## Claude's calls
 
-Each is a call Geoff didn't make in words. Any of them can be overturned at review.
+Claude proposed each of these. Only the second has Geoff's approval in words, so the rest stand
+until he overturns one at review.
 
 - [ ] The engine goes `cf`-only, with no period of dual support. This is Claude's reading of
   "Move the engine first" together with the rebuilds. Geoff raised nothing when it was played back.
-- [ ] The repos are renamed and archived, not deleted.
+- [ ] The repos are renamed and archived, not deleted. Geoff approved this in ruling 8.
 - [ ] household-it's `mta-sts` and `monitor` Workers and phonebook are in scope, as project 3.
 - [ ] aksailingclub-legacy, scratch copies, and worktree copies are left out of the migration.
 - [ ] The `ecxc-race-data` D1 database and its tool config in ecxc-ski `scripts/race-data` go with
