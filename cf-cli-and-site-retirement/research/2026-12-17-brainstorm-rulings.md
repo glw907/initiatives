@@ -24,6 +24,8 @@ Quoted exactly, typos kept, in the order he gave them on 2026-12-17.
 7. "Downtime is fine, take them down"
 8. "The looks correct." This approved reusing 907-life's pattern: each repo renamed
    `<name>-legacy` and archived, with a dated line on each related record.
+9. "Cairn is building a replacement for the Go tool now. The Go tool is depricated."
+10. "The cairn beta won't use it." Claude reads "it" as the Go tool.
 
 ## Claude's calls
 
@@ -39,6 +41,15 @@ until he overturns one at review.
   the ecxc retirement.
 - [ ] `cf` telemetry is turned off.
 - [ ] This session writes the record only. Each project's spec comes later.
+- [ ] "`cf` only" means a made site is a `cf` project from its first commit, and a Wrangler
+  package that `cf` pulls in as a bundler is allowed.
+- [ ] Project 2 ends in a tagged cairn release and owns the scaffold change, and `cairn-setup`
+  builds on it.
+- [ ] household-it's `deploy.sh` and its tests are in project 3, keep the `ws-servers` token, and
+  call the CLI as `cloudflare` where `scripts/lib/cf.sh` is sourced.
+- [ ] phonebook waits for project 2's probe, since it is a SvelteKit app too.
+- [ ] The engine's records on the cairn.pub zone (the catalogs, demo Workers, and schema URLs)
+  stay, by the sole-owner rule.
 
 ## Unproven, with probes
 
@@ -46,7 +57,10 @@ until he overturns one at review.
   has a raw API passthrough that needs a deny rule of its own. Probe: `cf cli search` after the
   install, which runs locally with no credentials.
 - Whether SvelteKit's Cloudflare adapter works under `cloudflare.config.ts`. Probe: project 2's
-  first task, `cf migrate --dry-run` on `examples/showcase`.
+  first task, a real `cf migrate` on `examples/showcase`, then `cf build`, `cf dev`, and a
+  `cf deploy` to workers.dev. A dry run can't settle it, since it only lists files.
+- Whether Workers Builds can run `cf deploy`, or a made site deploys only through Actions. Probe:
+  project 2's spec, from Cloudflare's docs.
 - Whether cairn-cms's test and CI tooling can follow the move. The vitest Workers pool reads
   `wrangler.test.jsonc` at the repo root, and `.github/workflows/e2e.yml` names Wrangler. Probe:
   project 2's spec reads both before its tasks are cut.
