@@ -25,6 +25,25 @@ The age key first went into `Infrastructure` with a single-item grant for the sc
 
 `pass-cli` went from 2.5.1 to 2.7.0 on pavilion on 2026-11-03, unpinned and pinned again. 2.7.0 adds moves into folders, which `Projects` uses. The thinkpad takes the same upgrade at its next session.
 
+### Which vault an item goes in
+
+Geoff approved this checklist on 2026-12-17 for the Proton Pass cleanup. Take the first step that matches the item.
+
+| Step | The item | Vault |
+|---|---|---|
+| 1 | Proton's recovery material | `Proton recovery` |
+| 2 | The workstation age key | `Age key` |
+| 3 | Test logins and probe mailboxes | `Test accounts` |
+| 4 | The club's accounts | `ASC` |
+| 5 | Anything the household's servers, mail, phones, domains, or backups depend on | `Infrastructure` |
+| 6 | A project's accounts, and the technical identity's vendor accounts | `Projects`, in the project's folder |
+| 7 | The parents' accounts | `Parents` |
+| 8 | An account a kid uses | `Family` |
+| 9 | An account Cathy uses, or one for money, medical care, the house, taxes, or insurance | `Cathy & Geoff` |
+| 10 | Everything else | `Private` |
+
+The proton-pass skill carries the same table, which is the copy agents read.
+
 ## Mail
 
 - A second mailbox on ward takes technical mail. Claude reads it with a separate app password, scoped down (Stalwart credentials can only remove permissions). The scope is Claude's call.
