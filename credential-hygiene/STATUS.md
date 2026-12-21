@@ -1,20 +1,21 @@
 # Status
 
-Geoff approved the dubplate sender spec on 2026-12-19 ("spec approved"). It is
-`~/Projects/household-it/.claude/plans/2026-12-19-dubplate-sender-spec.md`, and it moves dubplate's
-sign-in mail off the closed Fastmail account onto a send-only `dubplate@907.life` login on ward.
+The initiative closed on 2026-12-20. The Proton Pass cleanup finished that day, and the dubplate
+sender spec merged as household-it #58, with its probe recorded and the Fastmail-script retirement
+filed as household-it #106.
 
-## Current state
+## Left with Geoff
 
-- The spec has two tasks, both Ask. `store` runs in `~/.dotfiles` and changes the age store and its
-  registry. `account` runs in household-it and adds the Stalwart login. `account` waits on `store`.
-- After both merge, the session Geoff talks to applies ward and runs the send probe from orpheus.
-  Then it files the backlog item that retires the Fastmail migration scripts.
-- The Proton Pass cleanup runs beside it from the same session. Renames and most moves are done;
-  14 vault moves and two trashes of dead Fastmail logins remain.
+- Change HealthCare.gov and the Anthropic account to their own m.907.life masks. Neither blocks
+  the close.
+- Run the one-line sitting that moves the Politico mask from `Infrastructure` to `Private`, where
+  its login is: `pass-sitting ~/.local/state/credential-hygiene/politico-mask-move.jsonl`, then the
+  same with `--apply`. The agent's `item move` refuses a mask with "NotExists".
+- Approve the household-it commit that renames two router items in `docs/systems/network.md` and
+  `secrets/registry.md`. The edit is ready in the mail-kinds session. The Pass items are already
+  renamed, and the dotfiles registry matches (`44fe3cb9`).
 
-## Launch prompt
+## Follow-up work
 
-```text
-Start the chain for /home/glw907/Projects/household-it/.claude/plans/2026-12-19-dubplate-sender-spec.md by building-from-specs "Chains": run the launch checks and the usage read, then arm `/loop 15m Run one chain tick for /home/glw907/Projects/household-it/.claude/plans/2026-12-19-dubplate-sender-spec.md, by building-from-specs "Chains".`
-```
+Open backlog items still tagged `#initiative:credential-hygiene`: household-it #62, #63, #64, and
+#106; dotfiles #51 and #181.

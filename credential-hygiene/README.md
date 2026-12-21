@@ -43,3 +43,5 @@ Status: active (2026-11-03), the vault layout is approved and in place; item tri
 Status: active (2026-11-03), the vault work is done; the rest of the initiative is planned next in a fresh session ([plans/STATUS.md](plans/STATUS.md)).
 
 Status: active (2026-11-03), the design for the remaining three passes is drafted, reviewed, and sent to Geoff.
+
+Status: done (2026-12-20). Proton Pass is in vaults by reader, every login Geoff signs in to has its own m.907.life mask except the recorded exceptions, and dubplate sends from its own login on ward. Two logins wait on Geoff (HealthCare.gov and Anthropic), and six follow-up items stay in the household-it and dotfiles backlogs ([STATUS.md](STATUS.md)).
