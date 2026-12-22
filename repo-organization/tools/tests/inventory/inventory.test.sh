@@ -188,7 +188,7 @@ msg=$("$tool" --local 2>&1 >/dev/null); rc=$?
 [[ $rc -ne 0 ]] && grep -q "drafter (edit)" <<< "$msg" && ok "missing edit row exits nonzero naming it" || bad "edit row rc=$rc msg=$msg"
 mv "$tmp/drafter.away" "$fx/Projects/drafter"
 mv "$fx/Projects/aksailingclub-legacy" "$tmp/legacy.away"
-msg=$("$tool" --local 2>&1 >/dev/null); rc=$?
+msg=$("$tool" --local --host pavilion 2>&1 >/dev/null); rc=$?
 [[ $rc -ne 0 ]] && grep -q "aksailingclub-legacy (read)" <<< "$msg" && ok "missing read row exits nonzero off the thinkpad" || bad "read row rc=$rc"
 out2=$("$tool" --local --host thinkpad-x1 2>&1); rc=$?
 [[ $rc -eq 0 ]] && ok "thinkpad: missing read row exits 0" || bad "thinkpad read row rc=$rc"
