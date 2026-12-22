@@ -17,25 +17,13 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 ## Next action
 
-1. The process-cleanup chain (workstation 304 to 308) and the spec-writing round (310 to 316, merged
-   2026-12-04 and 05) are built, and their backlog items are closed. The round added one guide rule (a screen
-   names its rendered mockup); its six other candidate rules passed their cases without one. #150 to #154
-   hold what it found, and #115 and #130 remain in the milestone.
-2. The process-bugs round is built (workstation 317 to 319, 2026-12-05): #145 and #147 are closed, and the
-   #108 refusal read filed #155 and #156.
-3. The process round and the Show size limit are built (workstation 320 to 322, 2026-12-06), closing #130,
-   #152 to #154, and #157 to #159. #161 (`Exempt:` in the guide) is in Now; #115, #162, and #89 remain.
-4. The secrets-env round is built (workstation 323 and 324, 2026-12-06), closing #33, #161, and #162. No shell
-   loads `~/.local/secrets`; pavilion's live checks read 0 names. thinkpad-x1's first session after it pulls runs
-   the research file's two checks (with `sleep 1`, and confirm `HOME` is in the read), and Geoff restarts Hylki
-   there. Follow-ups: #164 to #166; aksailingclub-org and 907-life hold unpushed backlog commits behind Geoff's own.
-5. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
-
-6. The 2026-12-21 process review, which stands as January's monthly review, is in
+1. The rounds built from 2026-12-04 to 06 are in workstation 310 to 324. #115, #89, and #164 to #166 came
+   out of them. The next cairn-cms and `dubplate` rounds start after the chain.
+2. The 2026-12-21 process review, which stands as January's monthly review, is in
    `research/2026-12-21-process-review/` and wrote three specs. The January deadlines spec is done: workstation
    355 and 356, household-it 71, and initiatives 189 have merged. `specs/2026-12-21-chains-streamline-spec.md`
    builds now, in the same session, and `specs/2026-12-21-light-lane-review-spec.md` follows it.
-7. Left from the January spec: pull `~/.dotfiles` on pavilion, then check that
+3. Left from the January spec: pull `~/.dotfiles` on pavilion, then check that
    `grep -c -i advisor ~/.local/bin/claude-as` prints `0`; reword household-it #95 and file the two follow-ups
    in pull request 71's `## Decisions` once that checkout is free.
 
@@ -46,9 +34,6 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 - On 2026-12-31, the January skip branch is still on origin (the January spec's "After approval" step 2).
 - Geoff pre-approved every merge and both follow-on chains in the chain session (2026-12-21). A new chain
   session asks again.
-
-The Show proof is closed: scratch pull request 26 was closed on 2026-12-21, and stub A's "Revert" is not
-needed.
 
 ## Open decisions
 
