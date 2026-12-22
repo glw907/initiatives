@@ -94,6 +94,19 @@ is spec 1's, and `claude plugin install`, which `hookify-allow` item 4 probes.
    spec, then its Show tasks merge without you. Sooner, `claude-show-merge` has no approved spec to read.
 2. Live: `mail-kinds-chain` and `mail-corrections` in household-it.
 
+## Merge terms
+
+Geoff gave every task in this spec his merge approval in advance on 2026-12-21: "You have pre-approval to merge
+all." Under the chain's advance word, a pull request merges by `SKILL.md` "Merging" steps 1 to 5 when all four
+hold:
+
+1. It is marked ready, not a draft.
+2. Its CI passes, by "Merging" step 2.
+3. Every done item holds, or the reason given for an unmet item is a failure that `origin/main` shows too.
+4. Its review left no open BLOCKING finding. A finding from a reviewer that labels none counts as blocking.
+
+A pull request that fails a term holds itself and its children, and the sitting note says which term failed.
+
 ## Tasks
 
 Stops: `data-lane`, Geoff's merge in household-it, which nothing waits on; then `light-work`, which nothing waits

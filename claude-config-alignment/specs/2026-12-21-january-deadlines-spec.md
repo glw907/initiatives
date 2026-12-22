@@ -105,6 +105,19 @@ there.
 Spec 2's tasks that edit `claude-show-merge` hold on `show-merge-cloudflare`. Their tasks that edit `SKILL.md` or
 `claude-tooling.md` merge after `brainstorm-fable-reader` and rebase on it.
 
+## Merge terms
+
+Geoff gave every task in this spec his merge approval in advance on 2026-12-21: "You have pre-approval to merge
+all." Under the chain's advance word, a pull request merges by `SKILL.md` "Merging" steps 1 to 5 when all four
+hold:
+
+1. It is marked ready, not a draft.
+2. Its CI passes, by "Merging" step 2.
+3. Every done item holds, or the reason given for an unmet item is a failure that `origin/main` shows too.
+4. Its review left no open BLOCKING finding. A finding from a reviewer that labels none counts as blocking.
+
+A pull request that fails a term holds itself and its children, and the sitting note says which term failed.
+
 ## Tasks
 
 Stops: four Ask merges, `show-merge-cloudflare` first; `brainstorm-fable-reader` holds on it, and nothing waits
