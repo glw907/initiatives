@@ -2,6 +2,7 @@
 
 Initiative: claude-config-alignment
 Status: approved 2026-12-21, Geoff: "Looks right, go ahead"
+Next: claude-config-alignment/specs/2026-12-21-chains-streamline-spec.md
 
 ## Intent
 

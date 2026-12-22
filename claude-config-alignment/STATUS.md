@@ -35,12 +35,13 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
    `research/2026-12-21-process-review/` and wrote three specs. `specs/2026-12-21-january-deadlines-spec.md` is
    approved and its chain builds now: the red gates, the Fable reader that replaces the advisor (by
    2027-01-03), and household-it's shell leg. `specs/2026-12-21-chains-streamline-spec.md` and
-   `specs/2026-12-21-light-lane-review-spec.md` are proposed and wait for Geoff's approval. The chains spec
-   starts after every January task has merged.
+   `specs/2026-12-21-light-lane-review-spec.md` are approved, with their settings entries in workstation
+   `7a540960`. Geoff wants one chain to complete all three (2026-12-21): each spec's `Next:` line names the
+   one after it, and the chain starts the next when the one before has every task merged.
 
 ## Waiting on Geoff
 
-- Approval of the chains spec, with its `autoMode.allow` question, and of the light-work spec.
+- Each task's Ask merge: four in the January spec, eight in the chains spec, three in the light-work spec.
 - On 2026-12-31, the January skip branch is still on origin (the January spec's "After approval" step 2).
 
 The Show proof is closed: scratch pull request 26 was closed on 2026-12-21, and stub A's "Revert" is not

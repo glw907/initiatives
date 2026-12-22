@@ -1,7 +1,8 @@
 # Chains stop only for Geoff's calls, end on their own, and the process files get shorter
 
 Initiative: claude-config-alignment
-Status: proposed
+Status: approved 2026-12-21, Geoff: "Approve both, add the settings entries"
+Next: claude-config-alignment/specs/2026-12-21-light-lane-review-spec.md
 
 This is the second of three specs from the 2026-12-21 process review
 (`research/2026-12-21-process-review/README.md`). Its evidence is in
