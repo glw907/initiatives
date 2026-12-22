@@ -31,10 +31,20 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
    there. Follow-ups: #164 to #166; aksailingclub-org and 907-life hold unpushed backlog commits behind Geoff's own.
 5. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
 
+6. The 2026-12-21 process review, which stands as January's monthly review, is in
+   `research/2026-12-21-process-review/` and wrote three specs. `specs/2026-12-21-january-deadlines-spec.md` is
+   approved and its chain builds now: the red gates, the Fable reader that replaces the advisor (by
+   2027-01-03), and household-it's shell leg. `specs/2026-12-21-chains-streamline-spec.md` and
+   `specs/2026-12-21-light-lane-review-spec.md` are proposed and wait for Geoff's approval. The chains spec
+   starts after every January task has merged.
+
 ## Waiting on Geoff
 
-- The Show proof's last item: "Revert" for stub A (scratch pull request 25, merge `d8fa22ab`), then closing
-  scratch pull request 26.
+- Approval of the chains spec, with its `autoMode.allow` question, and of the light-work spec.
+- On 2026-12-31, the January skip branch is still on origin (the January spec's "After approval" step 2).
+
+The Show proof is closed: scratch pull request 26 was closed on 2026-12-21, and stub A's "Revert" is not
+needed.
 
 ## Open decisions
 
@@ -49,4 +59,6 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 ## Launch prompt
 
-None. No task of this initiative waits to launch.
+```text
+Start the chain for claude-config-alignment/specs/2026-12-21-january-deadlines-spec.md by building-from-specs "Chains": run the launch checks and the usage read, then arm `/loop 15m Run one chain tick for claude-config-alignment/specs/2026-12-21-january-deadlines-spec.md, by building-from-specs "Chains".`
+```
