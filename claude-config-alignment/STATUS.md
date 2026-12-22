@@ -32,17 +32,20 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 5. The next cairn-cms and `dubplate` rounds start after the chain. Each repo's `docs/STATUS.md` holds its step.
 
 6. The 2026-12-21 process review, which stands as January's monthly review, is in
-   `research/2026-12-21-process-review/` and wrote three specs. `specs/2026-12-21-january-deadlines-spec.md` is
-   approved and its chain builds now: the red gates, the Fable reader that replaces the advisor (by
-   2027-01-03), and household-it's shell leg. `specs/2026-12-21-chains-streamline-spec.md` and
-   `specs/2026-12-21-light-lane-review-spec.md` are approved, with their settings entries in workstation
-   `7a540960`. Geoff wants one chain to complete all three (2026-12-21): each spec's `Next:` line names the
-   one after it, and the chain starts the next when the one before has every task merged.
+   `research/2026-12-21-process-review/` and wrote three specs. The January deadlines spec is done: workstation
+   355 and 356, household-it 71, and initiatives 189 have merged. `specs/2026-12-21-chains-streamline-spec.md`
+   builds now, in the same session, and `specs/2026-12-21-light-lane-review-spec.md` follows it.
+7. Left from the January spec: pull `~/.dotfiles` on pavilion, then check that
+   `grep -c -i advisor ~/.local/bin/claude-as` prints `0`; reword household-it #95 and file the two follow-ups
+   in pull request 71's `## Decisions` once that checkout is free.
 
 ## Waiting on Geoff
 
-- Each task's Ask merge: four in the January spec, eight in the chains spec, three in the light-work spec.
+- `claude-tooling-sync apply` on thinkpad-x1: the live settings lack two approved `autoMode.allow` entries.
+  The chains spec's `claude-md-moves` waits on it.
 - On 2026-12-31, the January skip branch is still on origin (the January spec's "After approval" step 2).
+- Geoff pre-approved every merge and both follow-on chains in the chain session (2026-12-21). A new chain
+  session asks again.
 
 The Show proof is closed: scratch pull request 26 was closed on 2026-12-21, and stub A's "Revert" is not
 needed.
@@ -61,5 +64,5 @@ needed.
 ## Launch prompt
 
 ```text
-Start the chain for claude-config-alignment/specs/2026-12-21-january-deadlines-spec.md by building-from-specs "Chains": run the launch checks and the usage read, then arm `/loop 15m Run one chain tick for claude-config-alignment/specs/2026-12-21-january-deadlines-spec.md, by building-from-specs "Chains".`
+Start the chain for claude-config-alignment/specs/2026-12-21-chains-streamline-spec.md by building-from-specs "Chains": run the launch checks and the usage read, then arm `/loop 15m Run one chain tick for claude-config-alignment/specs/2026-12-21-chains-streamline-spec.md, by building-from-specs "Chains".`
 ```
