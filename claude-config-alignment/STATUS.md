@@ -20,17 +20,17 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 1. The rounds built from 2026-12-04 to 06 are in workstation 310 to 324. #115, #89, and #164 to #166 came
    out of them. The next cairn-cms and `dubplate` rounds start after the chain.
 2. The 2026-12-21 process review, which stands as January's monthly review, is in
-   `research/2026-12-21-process-review/` and wrote three specs. The January deadlines spec is done: workstation
-   355 and 356, household-it 71, and initiatives 189 have merged. `specs/2026-12-21-chains-streamline-spec.md`
-   builds now, in the same session, and `specs/2026-12-21-light-lane-review-spec.md` follows it.
+   `research/2026-12-21-process-review/` and wrote three specs. The January deadlines spec is done. In the chains
+   spec, workstation 357 to 359 have merged. Workstation 360 (`chain-probes`) waits for Geoff, the chain's loop is
+   stopped, and `specs/2026-12-21-light-lane-review-spec.md` follows the chains spec.
 3. Left from the January spec: pull `~/.dotfiles` on pavilion, then check that
    `grep -c -i advisor ~/.local/bin/claude-as` prints `0`; reword household-it #95 and file the two follow-ups
    in pull request 71's `## Decisions` once that checkout is free.
 
 ## Waiting on Geoff
 
-- `claude-tooling-sync apply` on thinkpad-x1: the live settings lack two approved `autoMode.allow` entries.
-  The chains spec's `claude-md-moves` waits on it.
+- Workstation 360: one done item is unmet (its command prints nothing where the spec wants `0`).
+- Whether `claude-task-close --send-back` should set a branch's upstream (workstation 358's `## For Geoff`).
 - On 2026-12-31, the January skip branch is still on origin (the January spec's "After approval" step 2).
 - Geoff pre-approved every merge and both follow-on chains in the chain session (2026-12-21). A new chain
   session asks again.
