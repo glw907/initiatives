@@ -97,3 +97,5 @@ the site is built.
 - Status: active (2026-12-14, Geoff), with the route underway.
 - Status: active (2026-12-23). Round `survey` landed (cairn-cms #462 to #471): Survey is cairn's third house
   theme, in the catalog with its demo at demo-survey.cairn.pub. `cairn new` doesn't offer it yet.
+- 2026-12-23: route round 10, `site-cmds`, landed in cairn-cms (10 tasks: #445, #446, #455 to #461, and #472): a site can
+  list its pages, take one over, see what changed, give it back, and run `cairn update`.
