@@ -20,9 +20,10 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 1. The rounds built from 2026-12-04 to 06 are in workstation 310 to 324. #115, #89, and #164 to #166 came
    out of them. The next cairn-cms and `dubplate` rounds start after the chain.
 2. The 2026-12-21 process review, which stands as January's monthly review, is in
-   `research/2026-12-21-process-review/` and wrote three specs. The January deadlines spec is done. In the chains
-   spec, workstation 357 to 360 have merged and the chain builds `launch-script`.
-   `specs/2026-12-21-light-lane-review-spec.md` follows the chains spec.
+   `research/2026-12-21-process-review/` and wrote three specs. The January deadlines spec is done. On
+   2026-12-22 the chains spec finished, in workstation 357 to 369. Chains now launch, merge and close out through
+   scripts. Its follow-ups are workstation backlog items 188 to 198.
+   `specs/2026-12-21-light-lane-review-spec.md` is next.
 3. Left from the January spec: pull `~/.dotfiles` on pavilion, then check that
    `grep -c -i advisor ~/.local/bin/claude-as` prints `0`; reword household-it #95 and file the two follow-ups
    in pull request 71's `## Decisions` once that checkout is free.
@@ -31,8 +32,8 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 - Whether `claude-task-close --send-back` should set a branch's upstream (workstation 358's `## For Geoff`).
 - On 2026-12-31, the January skip branch is still on origin (the January spec's "After approval" step 2).
-- Geoff pre-approved every merge and both follow-on chains in the chain session (2026-12-21). A new chain
-  session asks again.
+- Geoff pre-approved every merge in the chains spec's chain session (2026-12-21). That doesn't carry to a new
+  chain session, and the light-lane spec has no `Covers:` line, so its Ask merges wait for him.
 
 ## Open decisions
 
@@ -48,5 +49,5 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 ## Launch prompt
 
 ```text
-Start the chain for claude-config-alignment/specs/2026-12-21-chains-streamline-spec.md by building-from-specs "Chains": run the launch checks and the usage read, then arm `/loop 15m Run one chain tick for claude-config-alignment/specs/2026-12-21-chains-streamline-spec.md, by building-from-specs "Chains".`
+Start the chain for claude-config-alignment/specs/2026-12-21-light-lane-review-spec.md by building-from-specs "Chains": run the launch checks and the usage read under 85 percent of the weekly usage, then arm `/loop 15m Run one chain tick for claude-config-alignment/specs/2026-12-21-light-lane-review-spec.md, by building-from-specs "Chains".`
 ```
