@@ -5,6 +5,9 @@ are Claude's reading of his words.
 
 Status: active (2026-11-20). Geoff approved the record as pull request 180.
 
+Status: active (2026-12-22). The light lane spec is done: light work, a monthly review that reads community
+feeds, a faster gate for data-only edits in household-it, and `hookify`.
+
 ## Summary
 
 This initiative brings the workstation's Claude Code configuration into line with Anthropic's

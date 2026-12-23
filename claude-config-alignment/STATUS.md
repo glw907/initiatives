@@ -23,17 +23,19 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
    `research/2026-12-21-process-review/` and wrote three specs. The January deadlines spec is done. On
    2026-12-22 the chains spec finished, in workstation 357 to 369. Chains now launch, merge and close out through
    scripts. Its follow-ups are workstation backlog items 188 to 198.
-   `specs/2026-12-21-light-lane-review-spec.md` is next.
+   The light lane spec finished the same day, in workstation 370 to 372 and household-it 72. No chain is queued.
+   A household-it backlog sweep is due (57 items).
 3. Left from the January spec: pull `~/.dotfiles` on pavilion, then check that
    `grep -c -i advisor ~/.local/bin/claude-as` prints `0`; reword household-it #95 and file the two follow-ups
    in pull request 71's `## Decisions` once that checkout is free.
+4. On pavilion, for the light lane spec: pull `~/.dotfiles`, run `claude-tooling-sync apply` and `verify`, run
+   `claude plugin install hookify@claude-plugins-official`, and delete the `feedback-small-config-ceremony`
+   memory with its `MEMORY.md` line.
 
 ## Waiting on Geoff
 
 - Whether `claude-task-close --send-back` should set a branch's upstream (workstation 358's `## For Geoff`).
 - On 2026-12-31, the January skip branch is still on origin (the January spec's "After approval" step 2).
-- Geoff pre-approved every merge in the chains spec's chain session (2026-12-21). That doesn't carry to a new
-  chain session, and the light-lane spec has no `Covers:` line, so its Ask merges wait for him.
 
 ## Open decisions
 
@@ -45,9 +47,3 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
   what shows that Geoff approved a spec. He hasn't ruled on it.
 - Notes that earlier pull requests left stand unless Geoff objects. They are listed in the full record's
   "Open decisions".
-
-## Launch prompt
-
-```text
-Start the chain for claude-config-alignment/specs/2026-12-21-light-lane-review-spec.md by building-from-specs "Chains": run the launch checks and the usage read under 85 percent of the weekly usage, then arm `/loop 15m Run one chain tick for claude-config-alignment/specs/2026-12-21-light-lane-review-spec.md, by building-from-specs "Chains".`
-```
