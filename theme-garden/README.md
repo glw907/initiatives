@@ -95,3 +95,5 @@ the site is built.
   holds every round's start line and launch command. Rounds run one at a time and wait for the
   revised desk (`20261117-210640-4135d8`). Round 1, `checks`, closed on 2026-11-21: `checks-1` (#261) and `checks-2` (#262) landed, `checks-3` was dropped on Geoff's answer, and its report is `reports/checks-report.md`. Round 2, `surface`, waits for the desk.
 - Status: active (2026-12-14, Geoff), with the route underway.
+- 2026-12-23: route round 10, `site-cmds`, landed in cairn-cms (10 tasks: #445, #446, #455 to #461, and #472): a site can
+  list its pages, take one over, see what changed, give it back, and run `cairn update`.
