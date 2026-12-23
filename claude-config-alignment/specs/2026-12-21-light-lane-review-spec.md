@@ -1,7 +1,7 @@
 # Light work, and a monthly review that reads the community
 
 Initiative: claude-config-alignment
-Status: approved 2026-12-21, Geoff: "Approve both, add the settings entries"
+Status: done 2026-12-22, approved 2026-12-21, Geoff: "Approve both, add the settings entries"
 Evidence: `../research/2026-12-21-process-review/light-lane-review.md` and that folder's `README.md`
 
 ## Intent
