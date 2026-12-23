@@ -95,3 +95,5 @@ the site is built.
   holds every round's start line and launch command. Rounds run one at a time and wait for the
   revised desk (`20261117-210640-4135d8`). Round 1, `checks`, closed on 2026-11-21: `checks-1` (#261) and `checks-2` (#262) landed, `checks-3` was dropped on Geoff's answer, and its report is `reports/checks-report.md`. Round 2, `surface`, waits for the desk.
 - Status: active (2026-12-14, Geoff), with the route underway.
+- Status: active (2026-12-23). Round `survey` landed (cairn-cms #462 to #471): Survey is cairn's third house
+  theme, in the catalog with its demo at demo-survey.cairn.pub. `cairn new` doesn't offer it yet.
