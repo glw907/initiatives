@@ -7,6 +7,8 @@ cairn's Go tool. An owner answers a few questions, clicks four approvals in one 
 presses Enter once. Setup then builds and deploys the site and signs the owner in. An agent runs
 the same steps through flags, a plan file, and an event stream.
 
+Status: proposed (2026-12-24). Round `setup-local` built the parts of `cairn new` that need no account (cairn-cms pull requests 474 to 483). The sign-in and account rounds are still to come.
+
 ## Motivation
 
 The 0.99.0-rc.4 setup of 907.life failed. Geoff called the wizard "way too manual, user-hostile,
