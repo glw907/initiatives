@@ -14,6 +14,8 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 - The week's process is reviewed in `research/2026-11-28-process-review/README.md`.
 - The refinement and system-design plans are done (workstation 286 to 289 and 293). Their records are in
   `specs/` and `research/2026-11-28-*`; backlog items 128 to 130 and the 2026-11-28 sweep (292) came from them.
+- 2026-12-26: a spec's merge terms now cover a protected `dubplate` file when its `Files:` line names that exact file
+  (workstation 376, spec `docs/specs/2026-12-25-named-gate-files.md` there, done).
 
 ## Next action
 
