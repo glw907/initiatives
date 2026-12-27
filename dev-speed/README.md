@@ -55,3 +55,6 @@ has added the tables up across repos.
   pass builds it.
 - 2026-11-10: proposed, from a cairn-cms session that measured CI and the fast lane.
 - 2026-11-10: active. The score report's design went to Geoff for approval.
+- 2026-12-26: the shared-workstation spec is done (`workstation`
+  `docs/specs/2026-12-25-shared-workstation-design.md`, pull requests 375, 377, 378, and 379). Claude's
+  commands and heavy gates share one memory-capped pool, and a second heavy gate starts when both fit.
