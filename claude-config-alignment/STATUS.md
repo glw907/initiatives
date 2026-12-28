@@ -1,7 +1,6 @@
 # Status
 
-The full record of 2026-11-20 through 2026-11-28 is in git history:
-`git show 245cae3:claude-config-alignment/STATUS.md`.
+The record of 2026-11-20 to 28 is in git history: `git show 245cae3:claude-config-alignment/STATUS.md`.
 
 ## Current state
 
@@ -16,22 +15,21 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
   `specs/` and `research/2026-11-28-*`; backlog items 128 to 130 and the 2026-11-28 sweep (292) came from them.
 - 2026-12-26: a spec's merge terms now cover a protected `dubplate` file when its `Files:` line names that exact file
   (workstation 376, spec `docs/specs/2026-12-25-named-gate-files.md` there, done).
+- 2026-12-28: the merge-on-deviation chain is done (workstation 381 to 386). A spec with
+  `Merge rule: deviation` merges a task unless a stop applies, small work lands directly, and four task sessions
+  run at once. Its findings are workstation backlog items 209 to 213.
 
 ## Next action
 
-The merge-on-deviation spec, `specs/2026-12-27-merge-on-deviation-spec.md`, was approved on 2026-12-27 with its three
-drafted answers. Its chain of six tasks in glw907/workstation is next, and each merge waits for Geoff. The
-settings edits in its "Steps for Geoff's session" are made in his session, on his word, after the task each names.
-Launch prompt:
-
-```text
-Start the chain for /home/glw907/Projects/initiatives/claude-config-alignment/specs/2026-12-27-merge-on-deviation-spec.md by building-from-specs "Chains": run the launch checks and the usage read, under 85 percent of the weekly usage, then arm `/loop 15m Run one chain tick for /home/glw907/Projects/initiatives/claude-config-alignment/specs/2026-12-27-merge-on-deviation-spec.md, by building-from-specs "Chains".`
-```
+Four edits from the merge-on-deviation spec's "Steps for Geoff's session" wait for Geoff's word: both
+`autoMode.allow` entries, the verdict-folder deny rule, and the wording in household-it's `CLAUDE.md`. After them,
+`Merge rule: deviation` goes into the header of dubplate's `docs/specs/2026-12-21-decision-queue.md`, which Geoff
+approved with the spec.
 
 Earlier items:
 
 1. The rounds built from 2026-12-04 to 06 are in workstation 310 to 324. #115, #89, and #164 to #166 came
-   out of them. The next cairn-cms and `dubplate` rounds start after the chain.
+   out of them.
 2. The 2026-12-21 process review, which stands as January's monthly review, is in
    `research/2026-12-21-process-review/` and wrote three specs. The January deadlines spec is done. On
    2026-12-22 the chains spec finished, in workstation 357 to 369. Chains now launch, merge and close out through
