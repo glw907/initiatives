@@ -21,10 +21,7 @@ The record of 2026-11-20 to 28 is in git history: `git show 245cae3:claude-confi
 
 ## Next action
 
-Four edits from the merge-on-deviation spec's "Steps for Geoff's session" wait for Geoff's word: both
-`autoMode.allow` entries, the verdict-folder deny rule, and the wording in household-it's `CLAUDE.md`. After them,
-`Merge rule: deviation` goes into the header of dubplate's `docs/specs/2026-12-21-decision-queue.md`, which Geoff
-approved with the spec.
+The merge-on-deviation spec's session steps are all made (2026-12-28). The items below are what's left.
 
 Earlier items:
 
