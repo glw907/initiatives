@@ -1,7 +1,7 @@
 # A task merges unless it left its spec, small work skips the pull request, and four lanes count task sessions
 
 Initiative: claude-config-alignment
-Status: approved 2026-12-27, Geoff: "go with your suggested answers on all three"
+Status: done 2026-12-28, approved 2026-12-27, Geoff: "go with your suggested answers on all three"
 
 Today a chain stops for Geoff when a task is large, touches a sensitive file, or was marked for his approval.
 Under this spec, approving a spec approves its merges. A task merges once its checks pass and a fresh reviewer
