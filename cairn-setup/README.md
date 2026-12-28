@@ -11,6 +11,8 @@ Status: proposed (2026-12-24). Round `setup-local` built the parts of `cairn new
 
 Status: proposed (2026-12-26). Round `setup-screens` built the screens of `cairn new` on sample data (13 cairn-cms pull requests, 484 to 495 and 497). Geoff approved two more rounds. `setup-format` gives the screens their final look, and `setup-live` then makes the command create a real site.
 
+Status: proposed (2026-12-28). Round `setup-format` gave the screens of `cairn new` their final look and an Esc key that goes back (13 cairn-cms pull requests, 501 to 513). `setup-live` is next.
+
 ## Motivation
 
 The 0.99.0-rc.4 setup of 907.life failed. Geoff called the wizard "way too manual, user-hostile,
