@@ -19,13 +19,24 @@ The full record of 2026-11-20 through 2026-11-28 is in git history:
 
 ## Next action
 
+The merge-on-deviation spec, `specs/2026-12-27-merge-on-deviation-spec.md`, was approved on 2026-12-27 with its three
+drafted answers. Its chain of six tasks in glw907/workstation is next, and each merge waits for Geoff. The
+settings edits in its "Steps for Geoff's session" are made in his session, on his word, after the task each names.
+Launch prompt:
+
+```text
+Start the chain for /home/glw907/Projects/initiatives/claude-config-alignment/specs/2026-12-27-merge-on-deviation-spec.md by building-from-specs "Chains": run the launch checks and the usage read, under 85 percent of the weekly usage, then arm `/loop 15m Run one chain tick for /home/glw907/Projects/initiatives/claude-config-alignment/specs/2026-12-27-merge-on-deviation-spec.md, by building-from-specs "Chains".`
+```
+
+Earlier items:
+
 1. The rounds built from 2026-12-04 to 06 are in workstation 310 to 324. #115, #89, and #164 to #166 came
    out of them. The next cairn-cms and `dubplate` rounds start after the chain.
 2. The 2026-12-21 process review, which stands as January's monthly review, is in
    `research/2026-12-21-process-review/` and wrote three specs. The January deadlines spec is done. On
    2026-12-22 the chains spec finished, in workstation 357 to 369. Chains now launch, merge and close out through
    scripts. Its follow-ups are workstation backlog items 188 to 198.
-   The light lane spec finished the same day, in workstation 370 to 372 and household-it 72. No chain is queued.
+   The light lane spec finished the same day, in workstation 370 to 372 and household-it 72.
    A household-it backlog sweep is due (57 items).
 3. Left from the January spec: pull `~/.dotfiles` on pavilion, then check that
    `grep -c -i advisor ~/.local/bin/claude-as` prints `0`; reword household-it #95 and file the two follow-ups
