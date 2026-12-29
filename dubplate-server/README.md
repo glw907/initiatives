@@ -23,6 +23,8 @@ Rounds `cleanup` and `engine` are merged, and so is `intake`: the server half (P
 
 Status: active (2026-12-28). The shared look (spec `docs/specs/2026-12-25-shared-look.md` in `dubplate`) is done, with all 9 tasks merged (PRs #185, #186, #188, #190, #193, #194, #196, #203, and #205).
 
+Status: active (2026-12-29). The decision queue (spec `docs/specs/2026-12-21-decision-queue.md` in `dubplate`) is merged, with all 15 tasks in. Its closeout (the spec's status, backlog items, and STATUS line) is still to be written.
+
 ## Where the work lives
 
 - `dubplate`: the code, its specs and plans, and its BACKLOG. The ROADMAP's "Path to 0.8" order moves to the repo's backlog and STATUS with this pass.
