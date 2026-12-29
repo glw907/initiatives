@@ -21,6 +21,8 @@ The group's system is not live until the server launches. Geoff's 2026-09-02 rul
 
 Rounds `cleanup` and `engine` are merged, and so is `intake`: the server half (PRs #46 to #49, 2026-12-09, spec `docs/specs/2026-12-08-intake-server.md`) and the web half with artist photos and album covers (PRs #50 to #84, 2026-12-10 to 2026-12-13, spec `docs/specs/2026-12-09-intake-web-and-pictures.md`, 24 tasks). The uploader pages, the setup pages, the picture store and its sources, and the retry walk are on master. What waits is Geoff's uploader sitting, two data and sign-in calls (BACKLOG #233 and #239), and the `catalog`, `library`, `playback`, `queue`, and `launch` milestones. `dubplate`'s `docs/STATUS.md` holds the current state.
 
+Status: active (2026-12-28). The shared look (spec `docs/specs/2026-12-25-shared-look.md` in `dubplate`) is done, with all 9 tasks merged (PRs #185, #186, #188, #190, #193, #194, #196, #203, and #205).
+
 ## Where the work lives
 
 - `dubplate`: the code, its specs and plans, and its BACKLOG. The ROADMAP's "Path to 0.8" order moves to the repo's backlog and STATUS with this pass.
