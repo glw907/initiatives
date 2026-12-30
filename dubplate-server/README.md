@@ -25,6 +25,8 @@ Status: active (2026-12-28). The shared look (spec `docs/specs/2026-12-25-shared
 
 Status: active (2026-12-29). The decision queue (spec `docs/specs/2026-12-21-decision-queue.md` in `dubplate`) is merged, with all 15 tasks in. Its closeout is written.
 
+Status: active (2026-12-30). The music safety fixes (spec `docs/specs/2026-12-29-music-safety.md` in `dubplate`) are done, with all 7 tasks merged (PRs #211, #212, #213, #214, #219, #220, and #221).
+
 ## Where the work lives
 
 - `dubplate`: the code, its specs and plans, and its BACKLOG. The ROADMAP's "Path to 0.8" order moves to the repo's backlog and STATUS with this pass.
