@@ -64,3 +64,4 @@ existed.
   after, once theme-garden G3 has merged, built on the package this round finished.
 - 2026-11-08: proposed, from the setup brainstorm.
 - 2026-12-17: `cairn new` should scaffold a `cf` project, since [`cf-cli-and-site-retirement`](../cf-cli-and-site-retirement/README.md) moves the engine onto `cf`.
+- 2026-12-30: round `setup-live` landed in cairn-cms (29 tasks), so `cairn new` creates a real site. Unreleased. Round `setup-agent` is next and waits for Geoff's word.
