@@ -29,6 +29,8 @@ Status: active (2026-12-30). The music safety fixes (spec `docs/specs/2026-12-29
 
 Status: active (2026-12-31). The queue pages (spec `docs/specs/2026-12-28-queue-pages.md` in `dubplate`) are merged, with all 13 tasks in (the last is PR #229).
 
+Status: active (2027-01-01). Operator backups (spec `docs/specs/2026-12-31-operator-backups.md` in `dubplate`) is done, with all 9 tasks merged (PRs #225, #226, #228, #230, #231, #236, #237, #238, and #240). The server writes a snapshot of the database and pictures, and backing it up is the operator's job.
+
 ## Where the work lives
 
 - `dubplate`: the code, its specs and plans, and its BACKLOG. The ROADMAP's "Path to 0.8" order moves to the repo's backlog and STATUS with this pass.
