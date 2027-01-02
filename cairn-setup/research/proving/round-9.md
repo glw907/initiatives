@@ -8,8 +8,8 @@ Every run graded **fail**. Setup itself published a live site in three of them, 
 | --- | --- | --- | --- |
 | 2701020640 | scripted | fail, other | setup refused the folder (H1) |
 | 2701020642 | scripted | fail, stall | no page opened (H2) |
-| 2701020657 | scripted | fail, page | site live, stand-in killed before it signed in (H3) |
-| 2701020704 | agent, no plugin | fail, page | site live, this computer's DNS hid it from the stand-in (H4) |
+| 2701020657 | scripted | fail, page | site live, DNS hid it, then the stand-in was killed (H4, H3) |
+| 2701020704 | agent, no plugin | fail, page | site live, DNS hid it from the stand-in (H4) |
 | 2701020726 | agent, plugin | fail, other | owner signed in, only the stale mail check failed (H5) |
 | 2701020736 | agent, no plugin | fail, other | agent gave up on `.claude/` and handed setup back (P1) |
 
@@ -58,6 +58,6 @@ $0.63, $0.45, and $0.42.
 
 - A stand-in for the desktop portal ran in 2701020657 and the agent runs. Without it no page opens on this workstation (H2).
 - The probe files were moved aside in 2701020642 and 2701020657 (H1).
-- The DNS name was looked up from this workstation before 2701020704, which probably caused its failed sign-in (H4).
+- The site's name was missing on this workstation in 2701020657 and 2701020704. What planted the stale answer is not known (H4).
 
 Nothing is filed from here. The next task, fix-1, takes each gap from the proof file.
